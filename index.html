@@ -3,376 +3,436 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071827">
-<title>Trans Fjord Crew Time</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#081827">
+<title>Trans Fjord Crew Time 3.0</title>
 <style>
-:root{--bg:#071827;--panel:#10283b;--panel2:#17364d;--gold:#f3bd55;--text:#f4f7fa;--muted:#a9bdca;--green:#55d69a;--red:#ff7373}
+:root{--bg:#081827;--card:#112b40;--card2:#193b52;--gold:#f3c15c;--white:#f5f7fa;--muted:#a9bdca;--green:#43ce91;--red:#ed7777}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#071827,#0b2638);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{padding:24px 18px 18px;text-align:center;background:#0b2031;border-bottom:1px solid #24445a}
-header h1{margin:0;color:var(--gold);font-size:23px}
-header p{color:var(--muted);margin:7px 0 0;font-size:13px}
-main{max-width:650px;margin:auto;padding:17px}
-.panel{background:var(--panel);border:1px solid #25465b;border-radius:17px;padding:17px;margin-bottom:15px}
-h2{font-size:20px;margin:0 0 13px}
-h3{margin:0 0 10px}
-button,input,select{font:inherit}
-button{border:0;border-radius:12px;padding:13px;background:var(--panel2);color:white;cursor:pointer;font-weight:bold}
-button:active{transform:scale(.98)}
-button.primary{background:var(--gold);color:#152331}
-button:disabled{opacity:.5}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #36576c;background:#071827;color:white;margin:7px 0}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.menu button{min-height:92px;font-size:15px;text-align:left;padding:15px}
-.menu button span{display:block;font-size:25px;margin-bottom:8px}
-.small{color:var(--muted);font-size:13px}
-.hidden{display:none!important}
-.back{margin-bottom:13px;background:#24445a}
-.answers{display:grid;gap:9px;margin-top:17px}
-.answers button{text-align:left;padding:15px}
-.answers button.correct{background:#176443}
-.answers button.wrong{background:#713535}
-#feedback{padding:12px;border-radius:10px;margin-top:12px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(130deg,#102e43,#081827);border-bottom:1px solid #28465a}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;color:var(--gold)}
+.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+select,input{background:#071827;color:white;border:1px solid #35566d;padding:12px;border-radius:11px;width:100%;margin:7px 0}
+#language{width:125px;margin:0}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid #29485d;border-radius:18px;padding:17px;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:17px}
+p{line-height:1.5}
+.small{font-size:12px;color:var(--muted)}
 .gold{color:var(--gold)}
-.statrow{display:flex;justify-content:space-between;gap:10px}
-.stat{background:#071827;padding:12px;border-radius:12px;flex:1;text-align:center}
-.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:5px}
-.progress{height:7px;background:#294355;border-radius:10px;overflow:hidden;margin:13px 0}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.game{background:linear-gradient(145deg,#193c53,#10283b);border:1px solid #31546b;border-radius:16px;padding:15px;min-height:103px;text-align:left;color:white}
+.game .emoji{font-size:27px;display:block;margin-bottom:10px}
+.game b{font-size:14px}
+button{border:0;border-radius:12px;padding:13px;background:var(--card2);color:white;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.primary{background:var(--gold);color:#142637}
+.back{background:#24455c;margin-bottom:12px}
+.wide{width:100%;margin-top:10px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#081c2c;padding:12px 5px;text-align:center;border-radius:12px;font-size:12px;color:var(--muted)}
+.stat strong{display:block;color:var(--gold);font-size:20px;margin-top:5px}
+.answers{display:grid;gap:9px;margin-top:16px}
+.answers button{text-align:left}
+.correct{background:#176443!important}
+.wrong{background:#743a3a!important}
+.feedback{padding:13px;border-radius:12px;margin-top:13px;background:#193b52;line-height:1.5}
+.progress{height:7px;background:#29485d;border-radius:9px;margin:12px 0;overflow:hidden}
 .progress div{height:100%;background:var(--gold);width:0}
-.listrow{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #294355}
-.slot{font-size:48px;text-align:center;letter-spacing:8px;padding:22px;background:#071827;border-radius:15px;margin:15px 0}
-footer{text-align:center;color:#718b9c;font-size:11px;padding:20px}
+.big{font-size:38px;text-align:center;margin:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tile{aspect-ratio:1;font-size:28px;background:#24455c}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.memory button{aspect-ratio:1;font-size:26px;padding:5px}
+.list{padding:12px 4px;border-bottom:1px solid #29485d;display:flex;justify-content:space-between}
+footer{text-align:center;color:#70899a;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<h1>⚓ TRANS FJORD</h1>
-<p>CREW TIME • ENTERTAINMENT & TRAINING</p>
+<div class="top">
+<div>
+<div class="logo">⚓ TRANS FJORD</div>
+<div class="sub">CREW TIME 3.0</div>
+</div>
+<select id="language" onchange="setLang(this.value)">
+<option value="en">🇬🇧 English</option>
+<option value="ro">🇷🇴 Română</option>
+<option value="tl">🇵🇭 Filipino</option>
+<option value="hr">🇭🇷 Hrvatski</option>
+<option value="pl">🇵🇱 Polski</option>
+</select>
+</div>
 </header>
 <main>
 
 <section id="home">
-<div class="panel">
-<h2>Welcome aboard!</h2>
-<p class="small">Choose your activity and enjoy your free time.</p>
-<label class="small">Crew member</label>
-<input id="playerName" placeholder="Enter your name">
-<button class="primary" onclick="saveName()">Save profile</button>
-<p id="welcome" class="small"></p>
+<div class="card">
+<h2 id="welcomeTitle">Welcome aboard!</h2>
+<p class="small" id="welcomeText">Your entertainment center at sea.</p>
+<input id="player" placeholder="Your name">
+<button class="primary wide" onclick="savePlayer()" id="saveBtn">Save profile</button>
 </div>
-<div class="panel">
-<div class="statrow">
-<div class="stat">Your points<strong id="homePoints">0</strong></div>
-<div class="stat">Your coins<strong id="homeCoins">100</strong></div>
+<div class="card">
+<div class="stats">
+<div class="stat"><span id="pointsLabel">POINTS</span><strong id="points">0</strong></div>
+<div class="stat"><span id="coinsLabel">COINS</span><strong id="coins">100</strong></div>
+<div class="stat"><span id="levelLabel">LEVEL</span><strong id="level">1</strong></div>
 </div>
 </div>
-<div class="menu">
-<button onclick="openPage('quiz')"><span>⚓</span>SIRE 2.0 Training</button>
-<button onclick="openPage('riddles')"><span>🧩</span>Riddles & Puzzles</button>
-<button onclick="openPage('memory')"><span>🃏</span>Memory Cards</button>
-<button onclick="openPage('casino')"><span>🎰</span>Royal Casino</button>
-<button onclick="openPage('leaderboard')"><span>🏆</span>Leaderboard</button>
-<button onclick="openPage('rules')"><span>📋</span>Rules</button>
-</div>
+<h2 id="gamesTitle">Choose your game</h2>
+<div class="menu" id="menu"></div>
 </section>
 
-<section id="quiz" class="hidden">
-<button class="back" onclick="home()">← Home</button>
-<div class="panel">
-<h2>⚓ SIRE 2.0 Inspection Training</h2>
-<p class="small">Original practice questions inspired by tanker inspection topics. Not official OCIMF questions.</p>
-<select id="category" onchange="startQuiz()">
-<option value="All">All categories</option>
-<option>Safety</option><option>Engine Room</option><option>Cargo Operations</option>
-<option>Pollution Prevention</option><option>Fire Safety</option><option>ISM & SMS</option>
-<option>Human Factors</option><option>Emergency Response</option>
-</select>
-<div class="statrow">
-<div class="stat">Question<strong id="qNumber">1/30</strong></div>
-<div class="stat">Score<strong id="qScore">0</strong></div>
-</div>
-<div class="progress"><div id="qProgress"></div></div>
-<h3 id="question">Question</h3>
-<div id="answers" class="answers"></div>
-<div id="feedback" class="hidden"></div>
-<button id="nextQuestion" class="primary hidden" style="width:100%;margin-top:13px" onclick="nextQ()">Next question →</button>
-</div>
-</section>
-
-<section id="riddles" class="hidden">
-<button class="back" onclick="home()">← Home</button>
-<div class="panel">
-<h2>🧩 Riddles & Puzzles</h2>
-<h3 id="riddleQuestion"></h3>
-<input id="riddleAnswer" placeholder="Your answer">
-<button class="primary" onclick="checkRiddle()">Submit answer</button>
-<button onclick="nextRiddle()">Next riddle</button>
-<p id="riddleFeedback"></p>
-</div>
-</section>
-
-<section id="memory" class="hidden">
-<button class="back" onclick="home()">← Home</button>
-<div class="panel">
-<h2>🃏 Memory Cards</h2>
-<p class="small">Find all matching pairs.</p>
-<p id="memoryScore" class="gold">Moves: 0</p>
-<div id="memoryGrid" class="menu"></div>
-<button onclick="newMemory()" style="margin-top:15px">Restart game</button>
-</div>
-</section>
-
-<section id="casino" class="hidden">
-<button class="back" onclick="home()">← Home</button>
-<div class="panel">
-<h2>🎰 Royal Casino</h2>
-<p class="small">Virtual coins only. No real money or prizes.</p>
-<p>Balance: <strong class="gold" id="casinoCoins">100</strong> coins</p>
-<div class="slot" id="slotDisplay">🍒 🍋 ⭐</div>
-<label>Bet amount</label>
-<select id="bet">
-<option value="5">5 coins</option><option value="10">10 coins</option>
-<option value="20">20 coins</option>
-</select>
-<button class="primary" style="width:100%" onclick="spin()">SPIN</button>
-<p id="slotResult"></p>
+<section id="game" class="hidden">
+<button class="back" onclick="home()" id="backBtn">← Home</button>
+<div class="card">
+<h2 id="gameTitle"></h2>
+<div id="gameContent"></div>
 </div>
 </section>
 
 <section id="leaderboard" class="hidden">
-<button class="back" onclick="home()">← Home</button>
-<div class="panel">
-<h2>🏆 Leaderboard</h2>
-<p class="small">Scores saved on this device.</p>
-<div id="leaderList"></div>
+<button class="back" onclick="home()" id="leaderBack">← Home</button>
+<div class="card">
+<h2 id="leaderTitle">🏆 Leaderboard</h2>
+<div id="leaderContent"></div>
+<p class="small" id="leaderNote"></p>
 </div>
 </section>
-
-<section id="rules" class="hidden">
-<button class="back" onclick="home()">← Home</button>
-<div class="panel">
-<h2>📋 Crew Time Rules</h2>
-<p>1. Respect every crew member.</p>
-<p>2. Games are for entertainment and training.</p>
-<p>3. Casino coins have no real monetary value.</p>
-<p>4. Do not use the app during working duties or watchkeeping.</p>
-<p>5. SIRE 2.0 questions are practice material, not official inspection guidance.</p>
-<p>6. Always follow the vessel's SMS and Master's instructions.</p>
-</div>
-</section>
-
 </main>
-<footer>TRANS FJORD CREW TIME • OFFLINE FRIENDLY</footer>
+<footer>TRANS FJORD CREW TIME • 2026</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let player=localStorage.getItem("tf_player")||"Crew member";
+const translations={
+en:{
+welcome:"Welcome aboard!",welcomeText:"Your entertainment center at sea.",save:"Save profile",points:"POINTS",coins:"COINS",level:"LEVEL",games:"Choose your game",back:"← Home",leader:"🏆 Leaderboard",leaderNote:"Scores saved on this device.",
+names:["SIRE 2.0 Training","Riddles & Puzzles","Memory Cards","Royal Casino","Number Challenge","Reaction Test","Word Scramble","Tic-Tac-Toe","Rock Paper Scissors","2048","Leaderboard"],
+play:"Play",next:"Next",check:"Check answer",correct:"Correct!",wrong:"Not quite. Try again!",won:"You won!",lost:"Try again!",score:"Score",restart:"Restart",answer:"Your answer",guess:"Guess a number from 1 to 100",submit:"Submit",start:"Start",wait:"Wait for green!",tap:"TAP NOW!",tooSoon:"Too soon! Try again.",moves:"Moves",bet:"Bet",spin:"SPIN",balance:"Balance",done:"Completed!",question:"Question",of:"of",explain:"Explanation",category:"Category",easy:"Easy",medium:"Medium",hard:"Hard",player2:"Player 2",draw:"It's a draw!",win:"Winner!",rules:"Practice material only. Always follow the vessel's SMS."
+},
+ro:{
+welcome:"Bine ai venit la bord!",welcomeText:"Centrul tău de divertisment pe mare.",save:"Salvează profilul",points:"PUNCTE",coins:"MONEDE",level:"NIVEL",games:"Alege jocul",back:"← Acasă",leader:"🏆 Clasament",leaderNote:"Scorurile sunt salvate pe acest telefon.",
+names:["Antrenament SIRE 2.0","Ghicitori și puzzle-uri","Cărți de memorie","Royal Casino","Ghicește numărul","Test de reacție","Cuvinte amestecate","X și 0","Piatră, hârtie, foarfecă","2048","Clasament"],
+play:"Joacă",next:"Următorul",check:"Verifică răspunsul",correct:"Corect!",wrong:"Nu chiar. Mai încearcă!",won:"Ai câștigat!",lost:"Mai încearcă!",score:"Scor",restart:"Reîncepe",answer:"Răspunsul tău",guess:"Ghicește un număr între 1 și 100",submit:"Trimite",start:"Start",wait:"Așteaptă culoarea verde!",tap:"APASĂ ACUM!",tooSoon:"Prea devreme! Încearcă din nou.",moves:"Mutări",bet:"Pariu",spin:"ÎNVÂRTE",balance:"Sold",done:"Terminat!",question:"Întrebarea",of:"din",explain:"Explicație",category:"Categorie",easy:"Ușor",medium:"Mediu",hard:"Greu",player2:"Jucătorul 2",draw:"Egalitate!",win:"Câștigător!",rules:"Material de pregătire. Respectă întotdeauna SMS-ul navei."
+},
+tl:{
+welcome:"Maligayang pagdating!",welcomeText:"Entertainment center mo sa barko.",save:"I-save ang profile",points:"PUNTOS",coins:"BARYA",level:"LEVEL",games:"Pumili ng laro",back:"← Home",leader:"🏆 Leaderboard",leaderNote:"Naka-save ang score sa device na ito.",
+names:["SIRE 2.0 Training","Mga Bugtong at Puzzle","Memory Cards","Royal Casino","Hulaan ang Numero","Reaction Test","Word Scramble","Tic-Tac-Toe","Bato, Papel, Gunting","2048","Leaderboard"],
+play:"Maglaro",next:"Susunod",check:"Suriin ang sagot",correct:"Tama!",wrong:"Subukan muli!",won:"Panalo ka!",lost:"Subukan muli!",score:"Score",restart:"Ulitin",answer:"Iyong sagot",guess:"Hulaan ang numero mula 1 hanggang 100",submit:"Isumite",start:"Simulan",wait:"Hintayin ang berde!",tap:"PINDUTIN NGAYON!",tooSoon:"Masyadong maaga!",moves:"Galaw",bet:"Taya",spin:"IKOT",balance:"Balanse",done:"Tapos na!",question:"Tanong",of:"sa",explain:"Paliwanag",category:"Kategorya",easy:"Madali",medium:"Katamtaman",hard:"Mahirap",player2:"Manlalaro 2",draw:"Tabla!",win:"Panalo!",rules:"Practice material lamang. Sundin palagi ang SMS ng barko."
+},
+hr:{
+welcome:"Dobro došli na brod!",welcomeText:"Vaš centar zabave na moru.",save:"Spremi profil",points:"BODOVI",coins:"NOVČIĆI",level:"RAZINA",games:"Odaberite igru",back:"← Početna",leader:"🏆 Poredak",leaderNote:"Rezultati su spremljeni na ovom uređaju.",
+names:["SIRE 2.0 obuka","Zagonetke i mozgalice","Igra pamćenja","Royal Casino","Pogodi broj","Test reakcije","Pomiješana slova","Križić-kružić","Kamen, škare, papir","2048","Poredak"],
+play:"Igraj",next:"Sljedeće",check:"Provjeri odgovor",correct:"Točno!",wrong:"Pokušaj ponovno!",won:"Pobijedili ste!",lost:"Pokušaj ponovno!",score:"Rezultat",restart:"Ponovno",answer:"Vaš odgovor",guess:"Pogodi broj od 1 do 100",submit:"Pošalji",start:"Počni",wait:"Pričekaj zeleno!",tap:"PRITISNI SADA!",tooSoon:"Prerano!",moves:"Potezi",bet:"Ulog",spin:"ZAVRTI",balance:"Stanje",done:"Završeno!",question:"Pitanje",of:"od",explain:"Objašnjenje",category:"Kategorija",easy:"Lako",medium:"Srednje",hard:"Teško",player2:"Igrač 2",draw:"Neriješeno!",win:"Pobjednik!",rules:"Materijal za vježbu. Uvijek slijedite brodski SMS."
+},
+pl:{
+welcome:"Witamy na pokładzie!",welcomeText:"Twoje centrum rozrywki na morzu.",save:"Zapisz profil",points:"PUNKTY",coins:"MONETY",level:"POZIOM",games:"Wybierz grę",back:"← Strona główna",leader:"🏆 Ranking",leaderNote:"Wyniki zapisane na tym urządzeniu.",
+names:["Szkolenie SIRE 2.0","Zagadki i łamigłówki","Karty pamięciowe","Royal Casino","Zgadnij liczbę","Test refleksu","Pomieszane słowa","Kółko i krzyżyk","Kamień, papier, nożyce","2048","Ranking"],
+play:"Graj",next:"Dalej",check:"Sprawdź odpowiedź",correct:"Dobrze!",wrong:"Spróbuj ponownie!",won:"Wygrana!",lost:"Spróbuj ponownie!",score:"Wynik",restart:"Zacznij od nowa",answer:"Twoja odpowiedź",guess:"Zgadnij liczbę od 1 do 100",submit:"Zatwierdź",start:"Start",wait:"Poczekaj na zielony!",tap:"KLIKNIJ TERAZ!",tooSoon:"Za wcześnie!",moves:"Ruchy",bet:"Zakład",spin:"ZAKRĘĆ",balance:"Saldo",done:"Ukończono!",question:"Pytanie",of:"z",explain:"Wyjaśnienie",category:"Kategoria",easy:"Łatwy",medium:"Średni",hard:"Trudny",player2:"Gracz 2",draw:"Remis!",win:"Zwycięzca!",rules:"Materiał szkoleniowy. Zawsze przestrzegaj SMS statku."
+}
+};
+
+let lang=localStorage.getItem("tf_lang")||"en";
+let player=localStorage.getItem("tf_player")||"";
 let points=Number(localStorage.getItem("tf_points")||0);
 let coins=Number(localStorage.getItem("tf_coins")||100);
+const $=id=>document.getElementById(id);
+const t=()=>translations[lang];
 
-function update(){
-$("homePoints").textContent=points;
-$("homeCoins").textContent=coins;
-$("casinoCoins").textContent=coins;
-$("welcome").textContent="Welcome, "+player+"!";
-}
-function saveName(){
-let n=$("playerName").value.trim();
-if(!n)return alert("Enter your name first.");
-player=n;localStorage.setItem("tf_player",player);update();
-}
-$("playerName").value=player;
-update();
+const icons=["⚓","🧩","🃏","🎰","🔢","⚡","🔤","❌","✊","🧠","🏆"];
+function setLang(l){lang=l;localStorage.setItem("tf_lang",l);renderHome();}
+$("language").value=lang;
 
-function openPage(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-$(id).classList.remove("hidden");
-if(id==="leaderboard")showLeaderboard();
-if(id==="quiz")startQuiz();
-if(id==="riddles")showRiddle();
-if(id==="memory")newMemory();
-if(id==="casino")$("casinoCoins").textContent=coins;
+function renderHome(){
+$("welcomeTitle").textContent=t().welcome;
+$("welcomeText").textContent=t().welcomeText;
+$("saveBtn").textContent=t().save;
+$("pointsLabel").textContent=t().points;
+$("coinsLabel").textContent=t().coins;
+$("levelLabel").textContent=t().level;
+$("gamesTitle").textContent=t().games;
+$("player").value=player;
+$("backBtn").textContent=t().back;
+$("leaderTitle").textContent=t().leader;
+$("leaderNote").textContent=t().leaderNote;
+$("menu").innerHTML="";
+t().names.forEach((name,i)=>{
+let b=document.createElement("button");b.className="game";
+b.innerHTML='<span class="emoji">'+icons[i]+'</span><b>'+name+'</b>';
+b.onclick=()=>i===10?showLeaderboard():openGame(i);
+$("menu").appendChild(b);
+});
+updateStats();
 }
-function home(){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-$("home").classList.remove("hidden");update();
+function updateStats(){
+$("points").textContent=points;$("coins").textContent=coins;
+$("level").textContent=Math.floor(points/100)+1;
+}
+function savePlayer(){
+let n=$("player").value.trim();
+if(!n)return alert("Enter your name");
+player=n;localStorage.setItem("tf_player",player);
 }
 function addPoints(n){
 points+=n;localStorage.setItem("tf_points",points);
-update();saveLeaderboard();
+let board=JSON.parse(localStorage.getItem("tf_board")||"{}");
+board[player||"Crew member"]=Math.max(board[player||"Crew member"]||0,points);
+localStorage.setItem("tf_board",JSON.stringify(board));
+updateStats();
 }
+function home(){
+$("game").classList.add("hidden");$("leaderboard").classList.add("hidden");$("home").classList.remove("hidden");renderHome();
+}
+function openGame(i){
+$("home").classList.add("hidden");$("leaderboard").classList.add("hidden");$("game").classList.remove("hidden");
+$("gameTitle").textContent=t().names[i];$("gameContent").innerHTML="";
+if(i===0)sire();
+if(i===1)riddles();
+if(i===2)memory();
+if(i===3)casino();
+if(i===4)numberGame();
+if(i===5)reaction();
+if(i===6)wordGame();
+if(i===7)tic();
+if(i===8)rps();
+if(i===9)game2048();
+}
+function showLeaderboard(){
+$("home").classList.add("hidden");$("game").classList.add("hidden");$("leaderboard").classList.remove("hidden");
+let b=JSON.parse(localStorage.getItem("tf_board")||"{}");
+$("leaderContent").innerHTML=Object.entries(b).sort((a,b)=>b[1]-a[1]).map((x,i)=>'<div class="list"><span>'+(i+1)+'. '+escapeHTML(x[0])+'</span><b class="gold">'+x[1]+'</b></div>').join("")||"No scores yet.";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-const questions=[
-["What is the main purpose of a pre-transfer cargo meeting?",["To discuss the weather","To agree on procedures, responsibilities and risks","To check crew salaries","To reduce cargo temperature"],1,"The meeting ensures that all personnel understand the operation, communication and safety precautions.","Cargo Operations"],
-["What should you do before entering an enclosed space?",["Enter quickly","Only wear gloves","Follow the permit and enclosed-space entry procedure","Ask another crew member to watch"],2,"Entry requires authorization, risk assessment, atmosphere testing, isolation and rescue arrangements.","Safety"],
-["What is the purpose of an Oil Record Book?",["Record crew hours","Record relevant oil and oily mixture operations","Record cargo temperature","Record maintenance hours"],1,"The Oil Record Book documents applicable oil operations and pollution-prevention activities.","Pollution Prevention"],
-["What should be checked before using portable electrical equipment?",["Only its colour","Its condition and suitability for the hazardous area","The manufacturer's logo","The weight"],1,"Equipment must be inspected and suitable for the area and task.","Safety"],
-["What does PPE stand for?",["Personal Protective Equipment","Portable Pump Equipment","Primary Protection Engine","Personnel Planning Equipment"],0,"PPE means Personal Protective Equipment.","Safety"],
-["What is the purpose of an engine-room bilge alarm?",["Measure fuel viscosity","Indicate a high bilge level","Control the steering gear","Measure sea temperature"],1,"A bilge alarm warns the watchkeeper about an abnormal bilge level.","Engine Room"],
-["What should you do if you discover an oil leak?",["Ignore it if it is small","Wash it overboard","Report it and take safe action to contain it","Wait until the next port"],2,"Report the leak promptly and follow the vessel's procedures to prevent pollution and hazards.","Pollution Prevention"],
-["What is the purpose of a purifier?",["Remove water and solid impurities from oil","Increase fuel temperature only","Increase engine speed","Produce compressed air"],0,"A centrifugal purifier separates contaminants from fuel or lubricating oil.","Engine Room"],
-["What should be done before maintenance on machinery?",["Start the machinery","Apply the relevant isolation and lockout procedures","Remove warning signs","Ask the next watch to do it"],1,"Machinery must be safely isolated against unexpected start-up or energy release.","Engine Room"],
-["What is the purpose of a Safety Management System?",["Manage ship safety and pollution prevention","Set crew entertainment schedules","Calculate cargo prices","Replace all certificates"],0,"The SMS provides procedures and responsibilities for safe ship operation and pollution prevention.","ISM & SMS"],
-["What should you do when an alarm sounds?",["Assume it is a false alarm","Follow the vessel's emergency procedures","Wait for someone else","Switch off all alarms"],1,"Identify the alarm and respond according to the vessel's procedures and your assigned duties.","Emergency Response"],
-["What is the purpose of a fire drill?",["Test the catering team","Practice emergency response and crew duties","Clean the fire station","Test the cargo pumps"],1,"Drills help crew understand their duties and improve emergency readiness.","Fire Safety"],
-["What is the purpose of a fixed CO2 fire-extinguishing system?",["Cool accommodation spaces","Extinguish fire by reducing oxygen concentration","Clean engine-room machinery","Pressurize fuel tanks"],1,"CO2 suppresses fire by reducing the oxygen available for combustion. Follow release safeguards.","Fire Safety"],
-["What should be checked during a routine lifeboat inspection?",["Only the paint","Readiness, equipment and condition according to the checklist","Only the seats","The crew's personal phones"],1,"Lifeboat readiness includes its equipment and condition, following the applicable checklist.","Safety"],
-["What does enclosed-space atmosphere testing normally include?",["Oxygen only in every situation","Oxygen, flammable gases and relevant toxic gases","Air temperature only","Humidity only"],1,"Testing must address oxygen, flammability and relevant toxic contaminants.","Safety"],
-["Why is communication important during cargo operations?",["It is not important","It helps coordinate operations and respond to abnormal conditions","It replaces risk assessment","It is only for the bridge"],1,"Clear communication helps prevent mistakes and supports safe coordination.","Cargo Operations"],
-["What should happen if cargo leakage is suspected?",["Continue without reporting","Stop or make the operation safe as appropriate and report immediately","Open another valve","Ignore the smell"],1,"Follow the ship-shore and onboard emergency procedures and notify the responsible officers.","Cargo Operations"],
-["What is the purpose of a risk assessment?",["Identify hazards and decide suitable control measures","Record fuel consumption","Replace toolbox talks","Calculate crew wages"],0,"Risk assessment identifies hazards, evaluates risks and establishes controls.","ISM & SMS"],
-["What should a crew member do if unsure about a task?",["Guess the procedure","Ask the responsible officer for clarification","Copy another ship","Continue quickly"],1,"Stop and clarify the task before proceeding. Never guess safety-critical procedures.","Human Factors"],
-["What is the purpose of a toolbox talk?",["Discuss sports","Review the task, hazards and control measures with the team","Replace the permit to work","Check the ship's internet"],1,"A toolbox talk ensures the team understands the work and associated risks.","Human Factors"],
-["What is the first priority when responding to a fire?",["Protect cargo documents","Raise the alarm and follow emergency procedures","Open all doors","Continue normal work"],1,"Raise the alarm and act according to the emergency plan and your training.","Fire Safety"],
-["What should be done with an oily rag?",["Leave it near hot machinery","Dispose of it in the designated container","Throw it overboard","Put it in a ventilation duct"],1,"Oily waste must be handled and stored correctly to reduce fire and pollution risks.","Fire Safety"],
-["Why are machinery guards fitted?",["To improve appearance","To prevent contact with moving or dangerous parts","To reduce noise only","To increase engine output"],1,"Guards protect personnel from moving machinery and other hazards.","Engine Room"],
-["What is the purpose of a planned maintenance system?",["Schedule and record maintenance tasks","Replace the engine-room logbook","Manage crew leave","Control cargo documents"],0,"A PMS supports planned maintenance and records completed work.","Engine Room"],
-["What should you do if a permit-to-work condition changes?",["Continue working","Stop and reassess the work with the responsible person","Ignore the change","Ask an untrained person"],1,"Changed conditions require reassessment and authorization before work continues.","Safety"],
-["What is the purpose of a SOPEP?",["Shipboard Oil Pollution Emergency Plan","Ship Operating Performance Evaluation","Safety Operations Personnel Entry Permit","Standard Oil Pump Engine Procedure"],0,"SOPEP provides procedures for responding to oil pollution incidents.","Pollution Prevention"],
-["What should be verified before starting a pump?",["That the discharge route and system lineup are correct","That the paint is dry","That the radio is off","That the pump is warm"],0,"Correct valve alignment and a safe system condition are essential before starting a pump.","Engine Room"],
-["What does a near-miss report help achieve?",["Punish the reporting crew member","Identify lessons and prevent future incidents","Replace all inspections","Reduce maintenance records"],1,"Near-miss reporting helps identify hazards before they cause harm.","Human Factors"],
-["What is the purpose of a ballast water management plan?",["Manage ballast water in accordance with applicable requirements","Increase cargo temperature","Control accommodation air","Record engine hours"],0,"The plan describes how the vessel manages ballast water under applicable requirements.","Pollution Prevention"],
-["What should a watchkeeper do when machinery parameters become abnormal?",["Ignore them until the end of watch","Investigate safely and inform the responsible engineer","Disable the alarm","Change settings without permission"],1,"Abnormal readings must be assessed, reported and handled under onboard procedures.","Engine Room"]
-];
-
-let quizSet=[],qIndex=0,qPoints=0,answered=false;
-function startQuiz(){
-let cat=$("category").value;
-quizSet=questions.filter(q=>cat==="All"||q[4]===cat);
-for(let i=quizSet.length-1;i>0;i--){
-let j=Math.floor(Math.random()*(i+1));[quizSet[i],quizSet[j]]=[quizSet[j],quizSet[i]];
-}
-qIndex=0;qPoints=0;showQuestion();
-}
-function showQuestion(){
-answered=false;
-let q=quizSet[qIndex];
-$("qNumber").textContent=(qIndex+1)+"/"+quizSet.length;
-$("qScore").textContent=qPoints;
-$("qProgress").style.width=(qIndex/quizSet.length*100)+"%";
-$("question").textContent=q[0];
-$("feedback").classList.add("hidden");
-$("nextQuestion").classList.add("hidden");
-$("answers").innerHTML="";
-q[1].forEach((a,i)=>{
-let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+a;
-b.onclick=()=>answer(i);$("answers").appendChild(b);
-});
-}
-function answer(i){
-if(answered)return;answered=true;
-let q=quizSet[qIndex],buttons=$("answers").children;
-[...buttons].forEach((b,j)=>{
-b.disabled=true;if(j===q[2])b.classList.add("correct");
-if(j===i&&i!==q[2])b.classList.add("wrong");
-});
-let good=i===q[2];
-if(good){qPoints+=10;addPoints(10);}
-$("qScore").textContent=qPoints;
-$("feedback").classList.remove("hidden");
-$("feedback").style.background=good?"#14523c":"#603434";
-$("feedback").innerHTML=(good?"✓ Correct!":"✗ Incorrect.")+"<br><br>"+q[3];
-$("nextQuestion").classList.remove("hidden");
-$("nextQuestion").textContent=qIndex===quizSet.length-1?"Finish training":"Next question →";
-}
-function nextQ(){
-if(!answered)return;
-qIndex++;
-if(qIndex>=quizSet.length){
-$("question").textContent="Training completed!";
-$("answers").innerHTML="";
-$("feedback").classList.remove("hidden");
-$("feedback").textContent="Your score: "+qPoints+" points out of "+quizSet.length*10+".";
-$("nextQuestion").classList.add("hidden");
-$("qProgress").style.width="100%";
-return;
-}
-showQuestion();
-}
-
+/* RIDDLES */
 const riddles=[
 ["What has keys but cannot open locks?","keyboard"],
 ["What gets wetter as it dries?","towel"],
-["What has a face and two hands but no arms or legs?","clock"],
-["What has many teeth but cannot bite?","comb"],
+["What has a face and hands but no arms?","clock"],
+["What has teeth but cannot bite?","comb"],
 ["What goes up but never comes down?","age"],
 ["What has one eye but cannot see?","needle"],
-["What can travel around the world while staying in one corner?","stamp"],
+["What travels around the world in one corner?","stamp"],
 ["What has a neck but no head?","bottle"],
-["What has cities but no houses and rivers but no water?","map"],
-["What belongs to you but other people use it more?","name"]
+["What has cities but no houses?","map"],
+["What belongs to you but others use it more?","name"],
+["What has legs but cannot walk?","table"],
+["What has a ring but no finger?","telephone"],
+["What can you catch but not throw?","cold"],
+["What has words but never speaks?","book"],
+["What runs but never walks?","river"],
+["What has a head and a tail but no body?","coin"],
+["What goes through glass without breaking it?","light"],
+["What has branches but no leaves?","bank"],
+["What is full of holes but holds water?","sponge"],
+["What has four wheels and flies?","garbage truck"],
+["What is always in front of you but cannot be seen?","future"],
+["What has many needles but does not sew?","pine tree"],
+["What can fill a room but takes no space?","light"],
+["What has a thumb and four fingers but is not alive?","glove"],
+["What gets bigger the more you take away?","hole"],
+["What has an end but no beginning?","stick"],
+["What has a bed but never sleeps?","river"],
+["What can be broken without being touched?","promise"],
+["What has ears but cannot hear?","corn"],
+["What has a spine but no bones?","book"],
+["What is easy to lift but hard to throw?","feather"],
+["What has a bottom at the top?","leg"],
+["What has a tongue but cannot talk?","shoe"],
+["What comes once in a minute, twice in a moment?","m"],
+["What has no life but can die?","battery"],
+["What can you serve but never eat?","tennis ball"],
+["What has a crown but is not a king?","tooth"],
+["What has a bark but no bite?","tree"],
+["What is black when clean and white when dirty?","blackboard"],
+["What has a heart that doesn't beat?","artichoke"],
+["What has a mouth but cannot eat?","river"],
+["What has a lock but no key?","hair"],
+["What can fly without wings?","time"],
+["What has a foot but no legs?","ruler"],
+["What can you hear but not touch?","sound"],
+["What has a shell but no body?","egg"],
+["What goes up and down but stays in place?","stairs"],
+["What has no beginning, middle or end?","circle"],
+["What can be cracked, made, told and played?","joke"],
+["What has one head, one foot and four legs?","bed"]
 ];
 let ri=0;
-function showRiddle(){$("riddleQuestion").textContent=riddles[ri][0];$("riddleAnswer").value="";$("riddleFeedback").textContent="";}
-function checkRiddle(){
-let a=$("riddleAnswer").value.trim().toLowerCase();
-if(a===riddles[ri][1]){$("riddleFeedback").textContent="Correct! +10 points";addPoints(10);}
-else $("riddleFeedback").textContent="Not quite. Try again!";
+function riddles(){
+let q=riddles[ri%riddles.length];
+$("gameContent").innerHTML='<p class="small">'+t().question+' '+(ri+1)+' / 50</p><h3>'+q[0]+'</h3><input id="rAnswer" placeholder="'+t().answer+'"><button class="primary wide" onclick="checkRiddle()">'+t().check+'</button><div id="rFeedback" class="feedback hidden"></div><button class="wide" onclick="nextRiddle()">'+t().next+'</button>';
 }
-function nextRiddle(){ri=(ri+1)%riddles.length;showRiddle();}
+function checkRiddle(){
+let q=riddles[ri%riddles.length],a=$("rAnswer").value.trim().toLowerCase();
+$("rFeedback").classList.remove("hidden");
+if(a===q[1]){$("rFeedback").textContent=t().correct+" +10";addPoints(10);}
+else $("rFeedback").textContent=t().wrong;
+}
+function nextRiddle(){ri++;riddles();}
 
-let cards=[],first=null,lock=false,moves=0;
-function newMemory(){
+/* MEMORY */
+function memory(){
 let icons=["⚓","🚢","🔥","🛟","⚙️","🌊","🧭","🚨"];
-cards=[...icons,...icons].sort(()=>Math.random()-.5);
-first=null;lock=false;moves=0;$("memoryScore").textContent="Moves: 0";
-$("memoryGrid").innerHTML="";
-cards.forEach((v,i)=>{
-let b=document.createElement("button");b.textContent="❔";b.dataset.value=v;b.dataset.index=i;
-b.onclick=()=>flip(b);$("memoryGrid").appendChild(b);
+let a=[...icons,...icons].sort(()=>Math.random()-.5),first=null,lock=false,moves=0,matched=0;
+$("gameContent").innerHTML='<p id="memMoves">'+t().moves+': 0</p><div class="memory" id="memGrid"></div><button class="wide" onclick="openGame(2)">'+t().restart+'</button>';
+a.forEach(v=>{
+let b=document.createElement("button");b.textContent="❔";
+b.onclick=()=>{
+if(lock||b.disabled||b===first)return;
+b.textContent=v;
+if(!first){first=b;return;}
+moves++;$("memMoves").textContent=t().moves+": "+moves;
+if(first.textContent===b.textContent){
+first.disabled=true;b.disabled=true;matched+=2;first=null;
+if(matched===16){$("memMoves").textContent=t().done+" +30";addPoints(30);}
+}else{lock=true;let old=first;first=null;setTimeout(()=>{old.textContent="❔";b.textContent="❔";lock=false;},700);}
+};
+$("memGrid").appendChild(b);
 });
 }
-function flip(b){
-if(lock||b.disabled||b===first)return;
-b.textContent=b.dataset.value;
-if(!first){first=b;return;}
-moves++;$("memoryScore").textContent="Moves: "+moves;
-if(first.dataset.value===b.dataset.value){
-first.disabled=true;b.disabled=true;first=null;
-if([...$("memoryGrid").children].every(x=>x.disabled)){
-$("memoryScore").textContent="Completed in "+moves+" moves! +30 points";
-addPoints(30);
-}
-}else{
-lock=true;let old=first;first=null;
-setTimeout(()=>{old.textContent="❔";b.textContent="❔";lock=false;},700);
-}
-}
 
+/* CASINO */
+function casino(){
+$("gameContent").innerHTML='<p>'+t().balance+': <b class="gold" id="casinoBalance">'+coins+'</b></p><p>'+t().bet+'</p><select id="bet"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select><div class="big" id="slot">🍒 🍋 ⭐</div><button class="primary wide" onclick="spin()">'+t().spin+'</button><p id="casinoResult"></p>';
+}
 function spin(){
-let bet=Number($("bet").value);
-if(coins<bet){$("slotResult").textContent="Not enough coins!";return;}
-coins-=bet;
-let symbols=["🍒","🍋","⭐","🔔","7️⃣","💎"];
-let result=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
-$("slotDisplay").textContent=result.join(" ");
-let win=0;
-if(result.every(x=>x===result[0]))win=bet*8;
-else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2])win=bet*2;
-coins+=win;
-localStorage.setItem("tf_coins",coins);
-$("casinoCoins").textContent=coins;
-$("slotResult").textContent=win?"You won "+win+" coins!":"No win this time. Try again!";
-update();
+let bet=Number($("bet").value);if(coins<bet){$("casinoResult").textContent=t().lost;return;}
+coins-=bet;let s=["🍒","🍋","⭐","🔔","7️⃣","💎"];
+let a=Array.from({length:3},()=>s[Math.floor(Math.random()*s.length)]);
+$("slot").textContent=a.join(" ");
+let win=a.every(x=>x===a[0])?bet*8:(a[0]===a[1]||a[1]===a[2]||a[0]===a[2])?bet*2:0;
+coins+=win;localStorage.setItem("tf_coins",coins);
+$("casinoBalance").textContent=coins;$("casinoResult").textContent=win?t().won+" +"+win:t().lost;updateStats();
 }
 
-function saveLeaderboard(){
-let board=JSON.parse(localStorage.getItem("tf_board")||"{}");
-board[player]=Math.max(board[player]||0,points);
-localStorage.setItem("tf_board",JSON.stringify(board));
+/* NUMBER GAME */
+function numberGame(){
+let target=Math.floor(Math.random()*100)+1,tries=0;
+$("gameContent").innerHTML='<p>'+t().guess+'</p><input id="numberGuess" type="number" min="1" max="100"><button class="primary wide" onclick="checkNumber()">'+t().submit+'</button><div id="numberFeedback" class="feedback"></div>';
+window.checkNumber=()=>{
+let n=Number($("numberGuess").value);tries++;
+if(n===target){$("numberFeedback").textContent=t().won+" +20";addPoints(20);}
+else $("numberFeedback").textContent=n<target?"Too low!":"Too high!";
+};
 }
-function showLeaderboard(){
-saveLeaderboard();
-let board=JSON.parse(localStorage.getItem("tf_board")||"{}");
-let sorted=Object.entries(board).sort((a,b)=>b[1]-a[1]);
-$("leaderList").innerHTML=sorted.length?sorted.map((x,i)=>
-'<div class="listrow"><span>'+(i+1)+'. '+escapeHTML(x[0])+'</span><strong class="gold">'+x[1]+' pts</strong></div>'
-).join(""):"No scores yet.";
+
+/* REACTION TEST */
+let reactionTimer=null,reactionStart=0;
+function reaction(){
+$("gameContent").innerHTML='<p id="reactionInfo">'+t().start+'</p><button id="reactionButton" class="wide" style="height:150px;background:#24455c;font-size:22px" onclick="reactionClick()">'+t().start+'</button>';
+window.reactionClick=()=>{
+let b=$("reactionButton"),info=$("reactionInfo");
+if(b.dataset.state==="wait"){
+clearTimeout(reactionTimer);b.dataset.state="early";b.textContent=t().tooSoon;info.textContent=t().tooSoon;return;
 }
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(b.dataset.state==="ready"){
+let ms=Date.now()-reactionStart;b.dataset.state="done";b.textContent=ms+" ms";info.textContent="Reaction time: "+ms+" ms";
+if(ms<300)addPoints(20);else addPoints(5);return;
 }
+b.dataset.state="wait";b.style.background="#a13b3b";b.textContent=t().wait;
+reactionTimer=setTimeout(()=>{b.dataset.state="ready";b.style.background="#16814e";b.textContent=t().tap;reactionStart=Date.now();},1500+Math.random()*3000);
+};
+}
+
+/* WORD SCRAMBLE */
+const words=["CAPTAIN","ENGINE","ANCHOR","VESSEL","CARGO","SAFETY","MARINE","OCEAN","PILOT","TANKER","PUMP","BOILER","VALVE","BRIDGE","DECK"];
+function wordGame(){
+let word=words[Math.floor(Math.random()*words.length)];
+let mixed=word.split("").sort(()=>Math.random()-.5).join("");
+$("gameContent").innerHTML='<p>'+mixed+'</p><input id="wordAnswer" placeholder="'+t().answer+'"><button class="primary wide" onclick="checkWord()"> '+t().check+'</button><div id="wordFeedback"></div>';
+window.checkWord=()=>{if($("wordAnswer").value.trim().toUpperCase()===word){$("wordFeedback").textContent=t().correct;addPoints(10);}else $("wordFeedback").textContent=t().wrong;};
+}
+
+/* TIC TAC TOE */
+function tic(){
+let board=Array(9).fill(""),turn="X";
+$("gameContent").innerHTML='<p id="ticInfo">X — O</p><div class="grid3" id="ticGrid"></div><button class="wide" onclick="openGame(7)">'+t().restart+'</button>';
+board.forEach((_,i)=>{
+let b=document.createElement("button");b.className="tile";b.onclick=()=>{
+if(board[i]||checkWin())return;board[i]=turn;b.textContent=turn;
+if(checkWin()){ $("ticInfo").textContent=turn+" "+t().win;addPoints(10);return;}
+if(board.every(Boolean)){$("ticInfo").textContent=t().draw;return;}
+turn=turn==="X"?"O":"X";$("ticInfo").textContent=turn+" turn";
+};$("ticGrid").appendChild(b);
+});
+function checkWin(){
+return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(c=>board[c[0]]&&board[c[0]]===board[c[1]]&&board[c[1]]===board[c[2]]);
+}
+}
+
+/* ROCK PAPER SCISSORS */
+function rps(){
+$("gameContent").innerHTML='<p id="rpsResult">Choose your move</p><div class="menu"><button onclick="playRPS(0)">✊</button><button onclick="playRPS(1)">✋</button><button onclick="playRPS(2)">✌️</button></div>';
+window.playRPS=(n)=>{
+let c=Math.floor(Math.random()*3),names=["✊","✋","✌️"];
+let result=n===c?t().draw:(n-c+3)%3===1?t().won:t().lost;
+$("rpsResult").textContent=names[n]+" vs "+names[c]+" — "+result;
+if(result===t().won)addPoints(10);
+};
+}
+
+/* 2048 */
+function game2048(){
+let board=Array(16).fill(0);
+function spawn(){let e=board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);if(e.length)board[e[Math.floor(Math.random()*e.length)]]=2;}
+function draw(){
+$("gameContent").innerHTML='<div class="grid3" style="grid-template-columns:repeat(4,1fr)" id="grid2048"></div><p>Use arrow keys or buttons.</p><div class="menu"><button onclick="move2048(0)">⬆️</button><button onclick="move2048(1)">⬅️</button><button onclick="move2048(2)">➡️</button><button onclick="move2048(3)">⬇️</button></div><button class="wide" onclick="openGame(9)">'+t().restart+'</button>';
+board.forEach(v=>{let b=document.createElement("button");b.className="tile";b.style.fontSize="18px";b.textContent=v||"";$("grid2048").appendChild(b);});
+}
+window.move2048=(dir)=>{
+let lines=[];
+for(let i=0;i<4;i++){
+let ids=dir===1?[0,1,2,3].map(x=>i*4+x):dir===2?[3,2,1,0].map(x=>i*4+x):dir===0?[0,1,2,3].map(x=>x*4+i):[3,2,1,0].map(x=>x*4+i);
+let vals=ids.map(x=>board[x]).filter(Boolean);
+for(let j=0;j<vals.length-1;j++)if(vals[j]===vals[j+1]){vals[j]*=2;addPoints(vals[j]);vals.splice(j+1,1);}
+while(vals.length<4)vals.push(0);ids.forEach((id,j)=>board[id]=vals[j]);
+}
+spawn();draw();
+};
+spawn();spawn();draw();
+}
+
+/* SIRE PRACTICE */
+const sireQuestions=[
+["What is the purpose of a pre-transfer meeting?",["Discuss procedures and risks","Discuss salaries","Check entertainment","Choose meals"],0,"It ensures that everyone understands the operation and responsibilities."],
+["What is required before enclosed-space entry?",["Permission and atmosphere testing","Only gloves","A flashlight only","Nothing"],0,"Follow the enclosed-space entry procedure, including testing and rescue arrangements."],
+["What does PPE mean?",["Personal Protective Equipment","Portable Pump Engine","Primary Personnel Entry","Pressure Protection Equipment"],0,"PPE protects personnel from workplace hazards."],
+["What should happen before machinery maintenance?",["Safe isolation","Start the machine","Remove guards","Ignore warning signs"],0,"Isolate energy sources and follow lockout procedures."],
+["What is the purpose of SOPEP?",["Oil pollution emergency response","Crew entertainment","Cargo heating","Engine starting"],0,"SOPEP describes the shipboard response to oil pollution incidents."],
+["What is a near miss?",["An event that could have caused harm","A completed inspection","A normal operation","A maintenance schedule"],0,"Near misses are reported to help prevent future accidents."],
+["What does a purifier do?",["Separates water and solids from oil","Increases engine speed","Makes fresh water","Cools exhaust gas"],0,"Centrifugal separation removes contaminants."],
+["What should you do when an alarm sounds?",["Follow the emergency procedure","Ignore it","Disable it","Wait until next watch"],0,"Respond according to the alarm and the vessel's emergency procedures."],
+["What is a toolbox talk?",["A safety discussion before work","A cargo document","An engine alarm","A radio test"],0,"It reviews hazards, responsibilities and control measures."],
+["What is the purpose of an SMS?",["Manage safety and pollution prevention","Manage entertainment","Replace certificates","Calculate wages"],0,"The Safety Management System provides procedures for safe operations."],
+["What should be checked before starting a pump?",["Correct system lineup","Crew meal schedule","Paint colour","Cabin temperature"],0,"Verify the correct suction and discharge arrangements."],
+["What should you do if you discover an oil leak?",["Report and contain it safely","Ignore it","Wash it overboard","Wait until port"],0,"Prompt action helps prevent pollution and further hazards."],
+["What is the purpose of a fire drill?",["Practice emergency duties","Clean the deck","Test the internet","Check food supplies"],0,"Drills improve emergency readiness."],
+["What does ISM stand for?",["International Safety Management","Internal Ship Maintenance","International Sea Monitoring","Inspection Safety Manual"],0,"ISM is the International Safety Management Code."],
+["What should you do if a permit condition changes?",["Stop and reassess the work","Continue anyway","Ignore the change","Remove the permit"],0,"Changed conditions require reassessment and authorization."]
+];
+let si=0,ss=0;
+function sire(){
+si=0;ss=0;showSire();
+}
+function showSire(){
+let q=sireQuestions[si];
+$("gameContent").innerHTML='<p class="small">'+t().question+' '+(si+1)+' '+t().of+' '+sireQuestions.length+'</p><div class="progress"><div style="width:'+(si/sireQuestions.length*100)+'%"></div></div><h3>'+q[0]+'</h3><div class="answers" id="sireAnswers"></div><div id="sireFeedback"></div>';
+q[1].forEach((a,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>{
+[...$("sireAnswers").children].forEach(x=>x.disabled=true);
+if(i===q[2]){b.classList.add("correct");ss+=10;addPoints(10);}
+else{$("sireAnswers").children[q[2]].classList.add("correct");b.classList.add("wrong");}
+$("sireFeedback").className="feedback";$("sireFeedback").textContent=q[3];
+let n=document.createElement("button");n.className="primary wide";n.textContent=si===sireQuestions.length-1?t().done:t().next;
+n.onclick=()=>{si++;if(si>=sireQuestions.length){$("gameContent").innerHTML="<h3>"+t().done+"</h3><p>"+t().score+": "+ss+"</p>";}else showSire();};
+$("gameContent").appendChild(n);
+};$("sireAnswers").appendChild(b);});
+}
+renderHome();
 </script>
 </body>
 </html>
+
