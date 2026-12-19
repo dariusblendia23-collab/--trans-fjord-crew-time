@@ -3,519 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07182c">
-<title>TRANS FJORD CREW TIME 6.0</title>
+<meta name="theme-color" content="#071629">
+<title>TRANS FJORD ARCADE 9.1</title>
 <style>
 :root{
---bg:#07182c;
---card:#123653;
---card2:#194766;
---orange:#ff982f;
---white:#f4f9ff;
---muted:#a8bfd0;
---green:#38d49b;
---red:#ff7474;
+--bg:#061629;--side:#0b253c;--card:#123653;
+--blue:#1e5273;--orange:#ff982e;--gold:#ffd47d;
+--text:#f3f8ff;--muted:#a8c2d4;--line:#35627f;
+--green:#35d69b
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(ellipse at top,#174566,#07182c 65%);
-color:var(--white);
-font-family:Arial,sans-serif;
-min-height:100vh;
-}
+body{margin:0;background:var(--bg);color:var(--text);
+font:15px/1.5 system-ui,Arial,sans-serif}
 button,input,select{font:inherit}
-button{cursor:pointer;border:0;color:white}
-button:disabled{opacity:.6;cursor:default}
+button{cursor:pointer;color:inherit;border:0;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{
-outline:3px solid var(--orange);
-}
-.container{max-width:900px;margin:auto;padding:16px}
-header{
-display:flex;justify-content:space-between;
-align-items:center;gap:10px;padding:15px 0 25px;
-}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:var(--orange)}
-.subtitle{font-size:11px;letter-spacing:2px;color:var(--muted)}
-input,select{
-background:#081e33;border:1px solid #37617d;
-border-radius:12px;padding:13px;color:white;
-width:100%;margin:7px 0;
-}
-#language{width:135px}
-.hero{
-background:linear-gradient(125deg,#20587a,#0d2947);
-border:1px solid #3a6c89;border-radius:23px;
-padding:24px;margin-bottom:16px;
-}
-.hero h1{font-size:30px;margin:5px 0 10px}
-.hero p{color:#d5e3ed}
-.card{
-background:linear-gradient(145deg,#123653,#0d2944);
-border:1px solid #315b78;border-radius:19px;
-padding:18px;margin-bottom:15px;
-}
-h2{font-size:21px;margin:0 0 15px}
-h3{font-size:18px}
-p{line-height:1.5}
-.small{color:var(--muted);font-size:13px}
-.orange{color:var(--orange)}
-.btn{
-background:#245375;border:1px solid #3e7394;
-border-radius:12px;padding:13px 17px;font-weight:bold;
-}
-.btn:active{transform:scale(.97)}
-.primary{
-background:linear-gradient(120deg,#ffb34d,#ff8522);
-color:#14263b;border-color:#ffc170;
-}
-.wide{width:100%;margin-top:10px}
+outline:3px solid var(--gold);outline-offset:2px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.side{background:linear-gradient(#123b58,#071b2f);
+padding:20px 12px;border-right:1px solid var(--line)}
+.logo{font-size:23px;font-weight:950;line-height:1.1;margin-bottom:28px}
+.logo em{font-style:normal;color:var(--orange)}
+.logo small{display:block;font-size:10px;letter-spacing:2px;
+color:var(--muted);margin-top:8px}
+.nav{display:grid;gap:7px}
+.nav button{background:transparent;text-align:left;
+border-radius:12px;padding:13px;font-weight:800}
+.nav button.active{background:var(--orange);color:#10263b}
+.main{width:100%;max-width:1200px;padding:24px;margin:auto;min-width:0}
+.top{display:flex;justify-content:space-between;gap:12px;
+align-items:center;margin-bottom:22px}
+.top h1{margin:0;font-size:clamp(21px,4vw,30px)}
+.top p{margin:3px 0;color:var(--muted);font-size:13px}
+.pill{background:#1a405d;border:1px solid var(--line);
+border-radius:99px;padding:9px 12px;white-space:nowrap;
+color:var(--orange);font-weight:800}
+.hero{border-radius:23px;background:
+radial-gradient(circle at 88% 22%,#32799d,transparent 36%),
+linear-gradient(120deg,#1a5277,#0b2947);
+padding:28px;border:1px solid #42728f;position:relative;overflow:hidden}
+.hero:after{content:"🚢";position:absolute;right:6%;top:12%;
+font-size:clamp(70px,13vw,150px);opacity:.3;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h2{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:8px 0}
+.hero p{max-width:430px;color:#d4e4f0}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}
+.btn{background:#265674;border:1px solid #487b97;
+border-radius:12px;padding:12px 17px;font-weight:800}
+.btn:active,.game:active{transform:scale(.97)}
+.primary{background:linear-gradient(120deg,#ffc16a,#ff8b24);
+color:#12283e;border-color:#ffd18c}
+.wide{width:100%;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;margin:18px 0}
+.stat,.panel{background:linear-gradient(145deg,#143b58,#0d2943);
+border:1px solid var(--line);border-radius:18px;padding:19px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:clamp(21px,4vw,30px);
+color:var(--orange);margin-top:6px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.game{background:linear-gradient(145deg,#205473,#11314e);
+border:1px solid #41718d;border-radius:17px;padding:17px;
+min-height:142px;text-align:left}
+.game .icon{display:block;font-size:35px;margin-bottom:13px}
+.game strong{display:block}
+.game small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.panel{margin-top:17px}.panel h2{margin:0 0 15px}
 .hidden{display:none!important}
-.stats{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:10px;margin-bottom:20px;
-}
-.stat{
-background:#102e4a;border:1px solid #315b78;
-border-radius:16px;padding:16px 5px;text-align:center;
-}
-.stat small{display:block;color:var(--muted);font-size:11px}
-.stat strong{
-display:block;color:var(--orange);
-font-size:27px;margin-top:7px;
-}
-.games{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;margin-bottom:20px;
-}
-.game{
-background:linear-gradient(145deg,#1a4969,#0f304d);
-border:1px solid #356582;border-radius:17px;
-padding:17px;min-height:120px;text-align:left;
-}
-.game .icon{display:block;font-size:32px;margin-bottom:12px}
-.game strong{display:block;font-size:14px}
-.game small{color:var(--muted);font-size:12px}
-.answers{display:grid;gap:10px}
-.answer{
-background:#204762;border:1px solid #3d6b87;
-border-radius:12px;padding:14px;text-align:left;
-}
-.correct{background:#12654b!important}
-.wrong{background:#8b3445!important}
-.feedback{
-background:#08243a;border-left:4px solid var(--orange);
-border-radius:10px;padding:13px;margin:13px 0;
-}
-.progress{
-height:9px;background:#09243b;border-radius:20px;
-overflow:hidden;margin:15px 0;
-}
-.progress div{height:100%;background:var(--orange)}
-.grid3{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
-}
-.grid4{
-display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
-}
-.tile{
-aspect-ratio:1;background:#235474;
-border:1px solid #44738f;border-radius:12px;
-display:grid;place-items:center;
-font-size:clamp(17px,5vw,30px);font-weight:bold;
-}
-.reels{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:10px;margin:20px 0;
-}
-.reel{
-background:linear-gradient(#fff8ee,#e5edf4);
-color:#142b41;border:4px solid var(--orange);
-border-radius:15px;height:110px;
-display:grid;place-items:center;font-size:50px;
-}
-.spinning{animation:shake .15s infinite alternate}
-@keyframes shake{
-from{transform:translateY(-4px)}
-to{transform:translateY(4px)}
-}
-.paytable{
-display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
-}
-.paytable div{
-background:#09243b;border-radius:10px;padding:11px;font-size:13px;
-}
-.leader-row{
-display:flex;justify-content:space-between;
-padding:13px 3px;border-bottom:1px solid #315b78;
-}
-.notice{color:var(--green);font-size:13px;min-height:20px}
+.input{background:#071e33;border:1px solid #416c87;
+border-radius:12px;padding:13px;color:white;width:100%;min-width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-footer{text-align:center;color:#829db0;padding:30px;font-size:11px}
-@media(max-width:400px){
-.logo{font-size:19px}
-.hero h1{font-size:25px}
-.game{padding:12px}
-.reel{height:85px;font-size:38px}
-.stat strong{font-size:22px}
+.row input{flex:1;min-width:150px}
+.notice{color:var(--green);min-height:20px;margin-top:10px;font-size:13px}
+.muted{color:var(--muted)}
+.options{display:grid;gap:10px}
+.option{background:#214b69;border:1px solid #45728e;
+border-radius:12px;padding:14px;text-align:left}
+.correct{background:#146b50!important}
+.wrong{background:#853948!important}
+.feedback{background:#09263d;border-left:4px solid var(--orange);
+border-radius:10px;padding:13px;margin:14px 0;white-space:pre-line}
+.progress{height:9px;background:#082238;border-radius:20px;
+overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:var(--orange)}
+.grid3,.grid4{display:grid;gap:9px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{aspect-ratio:1;background:#285a79;border:1px solid #4c7b97;
+border-radius:12px;display:grid;place-items:center;
+font-size:clamp(19px,5vw,33px);font-weight:900;min-width:0}
+
+/* CASINO */
+.casino-machine{border-radius:25px;padding:12px;
+background:linear-gradient(145deg,#ffe18b,#a65a1b 24%,
+#ffcf64 52%,#a75b1a 82%,#ffd77b);
+border:3px solid #774016;box-shadow:0 15px 40px #0008,0 0 25px #ff982e44}
+.casino-inner{background:radial-gradient(circle at top,#285577,#06182d 75%);
+border:3px solid #79451e;border-radius:19px;padding:15px}
+.casino-title{text-align:center}
+.casino-title h2{font-size:clamp(24px,5vw,43px);color:#ffe18a;
+text-shadow:0 3px #763914,0 0 15px #ff982e;margin:3px 0}
+.casino-title p{color:var(--gold);font-size:11px;
+font-weight:900;letter-spacing:2px}
+.casino-frame{position:relative;padding:8px;background:#07182a;
+border:4px solid #e5a640;border-radius:17px;margin-top:16px}
+.casino-reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.casino-column{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}
+.casino-symbol{height:clamp(58px,10vw,105px);display:grid;
+place-items:center;background:linear-gradient(145deg,#fffdf4,#d9e3eb);
+color:#142c43;border:2px solid #c5cdd5;border-radius:8px;
+font-size:clamp(26px,5vw,58px);font-weight:900}
+.casino-symbol.win{background:linear-gradient(135deg,#fff6b4,#ffb12d);
+border-color:#fff7a3;box-shadow:0 0 15px #ffce51;
+animation:winGlow .5s infinite alternate}
+@keyframes winGlow{to{filter:brightness(1.35)}}
+.casino-symbol.rolling{animation:reelMove .12s infinite alternate}
+@keyframes reelMove{
+from{transform:translateY(-4px);filter:blur(1px)}
+to{transform:translateY(4px);filter:blur(2px)}
+}
+.line-overlay{position:absolute;inset:8px;pointer-events:none}
+.line-overlay svg{width:100%;height:100%;overflow:visible}
+.line-overlay polyline{fill:none;stroke:#ffec75;stroke-width:1.2;
+stroke-dasharray:2 1;filter:drop-shadow(0 0 2px #ff8000)}
+.casino-display{background:#020e1c;border:2px solid #a66c2e;
+border-radius:12px;margin:15px 0;padding:13px;
+text-align:center;min-height:75px}
+.casino-display small{color:#a6bfd1;font-size:10px;letter-spacing:2px}
+.casino-display strong{display:block;color:var(--gold);
+font-size:clamp(17px,4vw,26px);margin-top:5px}
+.casino-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.casino-info div{background:#04172a;border:1px solid #47708a;
+border-radius:11px;padding:10px 3px;text-align:center}
+.casino-info small{display:block;color:#a8c3d4;font-size:9px}
+.casino-info strong{display:block;color:#ffca65;font-size:clamp(14px,3vw,22px)}
+.casino-controls{display:grid;grid-template-columns:1fr 1fr 1.5fr;
+gap:8px;margin-top:13px}
+.casino-controls button{border-radius:12px;padding:14px 5px;
+font-weight:900;background:linear-gradient(#326587,#123a59);
+border:2px solid #5a86a2}
+.casino-controls .spin{color:#142536;
+background:linear-gradient(#ffe28a,#ff9a2b);
+border-color:#fff0a3;font-size:19px}
+.casino-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;margin-top:10px}
+.casino-extra button{background:#173d5b;border:1px solid #47718d;
+padding:11px 4px;border-radius:10px;font-size:12px}
+.casino-paytable{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;margin-top:12px}
+.casino-paytable div{background:#09243b;padding:10px;
+border-radius:9px;text-align:center;font-size:12px}
+.leader-row{display:flex;justify-content:space-between;
+gap:10px;padding:13px;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:#809caf;padding:30px;font-size:11px}
+@media(max-width:800px){
+.layout{grid-template-columns:75px minmax(0,1fr)}
+.side{padding:15px 7px}.logo{font-size:13px;text-align:center}
+.nav button{font-size:0;text-align:center;padding:12px 5px}
+.nav button span{font-size:22px}
+.games{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.layout{display:block}
+.side{position:sticky;top:0;z-index:10;display:flex;
+justify-content:space-between;align-items:center;padding:10px;
+border-right:0;border-bottom:1px solid var(--line)}
+.logo{margin:0;font-size:15px;text-align:left}
+.nav{display:flex;gap:3px}.nav button{padding:9px}
+.nav button span{font-size:19px}
+.main{padding:12px}.hero{padding:20px}
+.hero:after{font-size:85px;right:0;top:35px}
+.game{padding:13px;min-height:125px}
+.game .icon{font-size:29px}.stats{gap:8px}
+.stat{padding:12px 6px}
+.casino-machine{padding:5px}.casino-inner{padding:7px}
+.casino-frame{padding:4px;border-width:3px}
+.casino-reels,.casino-column{gap:3px}
+.casino-symbol{border-width:1px;border-radius:5px}
+.line-overlay{inset:4px}.casino-controls{gap:5px}
+.casino-controls button{font-size:12px;padding:12px 3px}
+.casino-controls .spin{font-size:15px}
+.casino-info{gap:4px}
 }
 </style>
 </head>
 <body>
-<div class="container">
 
-<header>
+<div class="layout">
+<aside class="side">
+<div class="logo">⚓ TRANS<br><em>FJORD</em>
+<small>ARCADE 9.1</small></div>
+<nav class="nav">
+<button id="navHome" class="active"><span>🏠</span> Dashboard</button>
+<button id="navGames"><span>🎮</span> Games</button>
+<button id="navCasino"><span>🎰</span> Casino</button>
+<button id="navAcademy"><span>⚓</span> Academy</button>
+<button id="navLeader"><span>🏆</span> Leaderboard</button>
+</nav>
+</aside>
+
+<main class="main">
+<div class="top">
 <div>
-<div class="logo">⚓ TRANS <span>FJORD</span></div>
-<div class="subtitle">CREW TIME 6.0 ULTIMATE</div>
+<h1 id="pageTitle">Dashboard</h1>
+<p id="pageSubtitle">Your entertainment hub at sea</p>
 </div>
-<select id="language">
-<option value="ro">🇷🇴 Română</option>
-<option value="en">🇬🇧 English</option>
-<option value="tl">🇵🇭 Filipino</option>
-<option value="hr">🇭🇷 Hrvatski</option>
-<option value="pl">🇵🇱 Polski</option>
-</select>
-</header>
+<div class="pill">🪙 <span id="topCoins">1000</span></div>
+</div>
 
-<section id="home">
+<section id="homeScreen">
 <div class="hero">
-<div class="subtitle">WELCOME ON BOARD</div>
-<h1 id="welcome">Bine ai venit la bord!</h1>
-<p id="description">Antrenament, jocuri și distracție pentru echipaj.</p>
-<input id="playerName" placeholder="Numele tău" maxlength="32">
-<button class="btn primary wide" id="saveProfile">Salvează profilul</button>
-<p id="profileNotice" class="notice"></p>
+<div class="eyebrow">WELCOME TO TRANS FJORD</div>
+<h2>YOUR OCEAN.<br>YOUR ADVENTURE.</h2>
+<p>Maritime training, arcade games and Royal Crown Casino.</p>
+<button id="heroPlay" class="btn primary">EXPLORE GAMES →</button>
 </div>
-
 <div class="stats">
-<div class="stat"><small id="pointsLabel">PUNCTE</small><strong id="points">0</strong></div>
-<div class="stat"><small id="coinsLabel">MONEDE</small><strong id="coins">500</strong></div>
-<div class="stat"><small id="levelLabel">NIVEL</small><strong id="level">1</strong></div>
+<div class="stat"><small>TOTAL XP</small><strong id="homePoints">0</strong></div>
+<div class="stat"><small>VIRTUAL COINS</small><strong id="homeCoins">1000</strong></div>
+<div class="stat"><small>LEVEL</small><strong id="homeLevel">1</strong></div>
 </div>
-
-<h2 id="gamesTitle">Alege jocul</h2>
-<div id="gamesMenu" class="games"></div>
-
-<div class="card">
-<h2>🎁 Bonus zilnic</h2>
-<p class="small">Primește 200 de monede virtuale în fiecare zi.</p>
-<button id="dailyBonus" class="btn primary wide">PRIMEȘTE BONUS</button>
-<p id="bonusMessage" class="notice"></p>
-</div>
-
-<div class="card">
-<h2>🏅 Realizări</h2>
-<div id="achievements"></div>
+<h2>Featured Games</h2>
+<div id="featuredGames" class="games"></div>
+<div class="panel">
+<h2>👤 Crew Profile</h2>
 <div class="row">
-<button id="exportSave" class="btn">⬇ Export progres</button>
-<label class="btn" style="cursor:pointer">
-⬆ Import progres
-<input id="importSave" type="file" accept=".json" style="display:none">
-</label>
+<input id="playerName" class="input" placeholder="Your crew name" maxlength="32">
+<button id="saveProfile" class="btn primary">SAVE PROFILE</button>
 </div>
-<button id="soundToggle" class="btn wide">🔇 Sunet oprit</button>
+<div id="profileNotice" class="notice"></div>
+</div>
+<div class="panel">
+<h2>🎁 Daily Bonus</h2>
+<p class="muted">Claim 250 virtual coins every day.</p>
+<button id="dailyBonus" class="btn primary">CLAIM BONUS</button>
+<div id="bonusNotice" class="notice"></div>
 </div>
 </section>
 
-<section id="gameScreen" class="hidden">
-<button id="backButton" class="btn">← Acasă</button>
-<div class="card">
+<section id="gamesScreen" class="hidden">
+<h2>🎮 Game Library</h2>
+<div id="allGames" class="games"></div>
+</section>
+
+<section id="playScreen" class="hidden">
+<button id="backButton" class="btn">← BACK TO GAMES</button>
+<div class="panel">
 <h2 id="gameTitle"></h2>
 <div id="gameArea"></div>
 </div>
 </section>
 
 <section id="leaderScreen" class="hidden">
-<button id="leaderBack" class="btn">← Acasă</button>
-<div class="card">
-<h2>🏆 Clasament local</h2>
+<div class="panel">
+<h2>🏆 Crew Leaderboard</h2>
 <div id="leaderArea"></div>
-<p class="small">Scorurile sunt salvate pe acest dispozitiv.</p>
+<p class="muted">Scores are saved locally.</p>
 </div>
 </section>
 
-<footer>⚓ TRANS FJORD CREW TIME 6.0 • VIRTUAL COINS ONLY</footer>
+<footer>TRANS FJORD ARCADE 9.1<br>
+MARITIME ENTERTAINMENT • VIRTUAL COINS ONLY</footer>
+</main>
 </div>
 
 <script>
 "use strict";
 
+/* CORE */
+
 const $=id=>document.getElementById(id);
 
-function create(tag,text,cls){
+function el(tag,text,cls){
 const e=document.createElement(tag);
 if(text!==undefined)e.textContent=text;
 if(cls)e.className=cls;
 return e;
 }
 
-function btn(text,action,cls="btn"){
-const b=create("button",text,cls);
+function button(text,fn,cls="btn"){
+const b=el("button",text,cls);
 b.type="button";
-b.addEventListener("click",action);
+b.addEventListener("click",fn);
 return b;
 }
 
-function load(key,def){
+function load(key,fallback){
 try{
-const value=localStorage.getItem(key);
-return value===null?def:JSON.parse(value);
-}catch{return def;}
+const raw=localStorage.getItem(key);
+return raw===null?fallback:JSON.parse(raw);
+}catch{return fallback;}
 }
 
 function save(key,value){
 try{localStorage.setItem(key,JSON.stringify(value));}catch{}
-}
-
-const defaults={
-name:"",points:0,coins:500,games:0,wins:0,
-bonus:"",leaderboard:{}
-};
-
-let state=load("TF6_DATA",null);
-if(!state||typeof state!=="object")state={...defaults};
-
-for(const key in defaults){
-if(state[key]===undefined)state[key]=defaults[key];
-}
-
-for(const key of ["points","coins","games","wins"]){
-const n=Number(state[key]);
-state[key]=Number.isFinite(n)?Math.max(0,Math.floor(n)):defaults[key];
-}
-
-if(!state.leaderboard||typeof state.leaderboard!=="object"){
-state.leaderboard={};
-}
-
-let language=load("TF6_LANG","ro");
-let activeGame=-1;
-let cleanup=()=>{};
-let soundEnabled=false;
-
-const translations={
-ro:{
-welcome:"Bine ai venit la bord!",
-description:"Antrenament, jocuri și distracție pentru echipaj.",
-save:"Salvează profilul",saved:"Profil salvat!",
-points:"PUNCTE",coins:"MONEDE",level:"NIVEL",
-games:"Alege jocul",back:"← Acasă",
-next:"Următorul",restart:"Joacă din nou",
-correct:"Corect!",wrong:"Mai încearcă!",
-win:"Ai câștigat!",lose:"Ai pierdut!",
-draw:"Egalitate!",check:"Verifică",
-answer:"Răspunsul tău",start:"START",
-wait:"Așteaptă verde!",tap:"APASĂ!",
-early:"Prea devreme!",low:"Prea mic!",
-high:"Prea mare!",done:"Terminat!",
-names:[
-"SIRE 2.0 Academy","Ghicitori","Memory Match",
-"Casino Deluxe","Ghicește numărul","Reaction Pro",
-"Word Scramble","X și 0","Piatră, hârtie, foarfecă",
-"2048","Sea Battle","Sudoku","Snake Ocean",
-"Lucky Wheel","Clasament"
-]
-},
-en:{
-welcome:"Welcome aboard!",
-description:"Training, games and fun for the crew.",
-save:"Save profile",saved:"Profile saved!",
-points:"POINTS",coins:"COINS",level:"LEVEL",
-games:"Choose your game",back:"← Home",
-next:"Next",restart:"Play again",
-correct:"Correct!",wrong:"Try again!",
-win:"You won!",lose:"You lost!",
-draw:"Draw!",check:"Check",
-answer:"Your answer",start:"START",
-wait:"Wait for green!",tap:"TAP!",
-early:"Too early!",low:"Too low!",
-high:"Too high!",done:"Completed!",
-names:[
-"SIRE 2.0 Academy","Riddles","Memory Match",
-"Casino Deluxe","Guess the Number","Reaction Pro",
-"Word Scramble","Tic-Tac-Toe","Rock Paper Scissors",
-"2048","Sea Battle","Sudoku","Snake Ocean",
-"Lucky Wheel","Leaderboard"
-]
-}
-};
-
-translations.tl={...translations.en,welcome:"Maligayang pagdating!",save:"I-save ang profile",points:"PUNTOS",coins:"BARYA"};
-translations.hr={...translations.en,welcome:"Dobro došli na brod!",save:"Spremi profil",points:"BODOVI",coins:"NOVČIĆI"};
-translations.pl={...translations.en,welcome:"Witamy na pokładzie!",save:"Zapisz profil",points:"PUNKTY",coins:"MONETY"};
-
-if(!translations[language])language="ro";
-
-function T(key){
-return translations[language][key]??translations.en[key];
-}
-
-function persist(){
-save("TF6_DATA",state);
-updateStats();
-}
-
-function updateStats(){
-$("points").textContent=state.points.toLocaleString();
-$("coins").textContent=state.coins.toLocaleString();
-$("level").textContent=Math.floor(state.points/200)+1;
-}
-
-function reward(points,coins=0){
-state.points+=points;
-state.coins+=coins;
-state.wins++;
-const name=state.name||"Crew member";
-state.leaderboard[name]=Math.max(
-Number(state.leaderboard[name])||0,state.points
-);
-persist();
-}
-
-function spend(amount){
-if(state.coins<amount)return false;
-state.coins-=amount;
-persist();
-return true;
-}
-
-function updateAchievements(){
-const box=$("achievements");
-box.replaceChildren();
-[
-[state.games>=1,"🎮 First Voyage"],
-[state.wins>=5,"⭐ Rising Star"],
-[state.points>=500,"🏅 500 XP"],
-[state.points>=2000,"🏆 2000 XP"]
-].forEach(([ok,name])=>{
-box.append(create("p",(ok?"✅ ":"🔒 ")+name));
-});
-}
-
-const icons=[
-"⚓","🧩","🃏","🎰","🔢","⚡","🔤",
-"❌","✊","🧠","🚢","🔲","🐍","🎡","🏆"
-];
-
-function renderHome(){
-$("language").value=language;
-$("welcome").textContent=T("welcome");
-$("description").textContent=T("description");
-$("saveProfile").textContent=T("save");
-$("pointsLabel").textContent=T("points");
-$("coinsLabel").textContent=T("coins");
-$("levelLabel").textContent=T("level");
-$("gamesTitle").textContent=T("games");
-$("backButton").textContent=T("back");
-$("leaderBack").textContent=T("back");
-$("playerName").value=state.name;
-
-const menu=$("gamesMenu");
-menu.replaceChildren();
-
-T("names").forEach((name,index)=>{
-const b=btn("",()=>index===14?showLeaderboard():openGame(index),"game");
-b.append(create("span",icons[index],"icon"),create("strong",name));
-menu.append(b);
-});
-
-updateStats();
-updateAchievements();
-}
-
-function showScreen(id){
-["home","gameScreen","leaderScreen"].forEach(s=>{
-$(s).classList.toggle("hidden",s!==id);
-});
-}
-
-function clearGame(){
-cleanup();
-cleanup=()=>{};
-$("gameArea").replaceChildren();
-}
-
-function area(){return $("gameArea");}
-
-function home(){
-clearGame();
-activeGame=-1;
-showScreen("home");
-renderHome();
-}
-
-function openGame(index){
-clearGame();
-activeGame=index;
-state.games++;
-persist();
-showScreen("gameScreen");
-$("gameTitle").textContent=icons[index]+" "+T("names")[index];
-
-const games=[
-sireGame,riddleGame,memoryGame,casinoGame,
-numberGame,reactionGame,wordGame,ticGame,
-rpsGame,game2048,seaBattle,sudokuGame,
-snakeGame,luckyWheel
-];
-games[index]();
-}
-
-$("saveProfile").onclick=()=>{
-const name=$("playerName").value.trim();
-if(!name)return;
-state.name=name;
-state.leaderboard[name]=Math.max(
-Number(state.leaderboard[name])||0,state.points
-);
-persist();
-$("profileNotice").textContent=T("saved");
-};
-
-$("backButton").onclick=home;
-$("leaderBack").onclick=home;
-
-$("language").onchange=e=>{
-language=e.target.value;
-save("TF6_LANG",language);
-if(activeGame>=0)openGame(activeGame);
-else renderHome();
-};
-
-$("dailyBonus").onclick=()=>{
-const d=new Date();
-const today=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
-if(state.bonus===today){
-$("bonusMessage").textContent="Bonusul a fost deja primit.";
-return;
-}
-state.bonus=today;
-state.coins+=200;
-persist();
-$("bonusMessage").textContent="🎁 +200 monede!";
-};
-
-function showLeaderboard(){
-clearGame();
-activeGame=-1;
-showScreen("leaderScreen");
-const box=$("leaderArea");
-box.replaceChildren();
-
-Object.entries(state.leaderboard)
-.filter(x=>Number.isFinite(Number(x[1])))
-.sort((a,b)=>b[1]-a[1])
-.forEach(([name,score],i)=>{
-const row=create("div",undefined,"leader-row");
-row.append(
-create("span",(i+1)+". "+name),
-create("strong",String(score),"orange")
-);
-box.append(row);
-});
 }
 
 function shuffle(a){
@@ -526,165 +308,909 @@ const j=Math.floor(Math.random()*(i+1));
 return a;
 }
 
-function beep(freq=600){
-if(!soundEnabled)return;
+const defaults={
+name:"",points:0,coins:1000,games:0,bonus:"",board:{}
+};
+
+let state=load("TF_ARCADE_91",null);
+
+if(!state||typeof state!=="object"||Array.isArray(state)){
+state={...defaults};
+}
+
+for(const key in defaults){
+if(state[key]===undefined)state[key]=defaults[key];
+}
+
+for(const key of ["points","coins","games"]){
+const n=Number(state[key]);
+state[key]=Number.isSafeInteger(n)&&n>=0?n:defaults[key];
+}
+
+if(!state.board||typeof state.board!=="object"||
+Array.isArray(state.board))state.board={};
+
+let activeGame=-1;
+let cleanup=()=>{};
+
+const names=[
+"SIRE Academy PRO","Royal Crown Casino","Memory Master",
+"Ocean Riddles","Reaction Pro","Word Challenge",
+"Tic-Tac-Toe","Rock Paper Scissors","2048 Ocean","Number Hunt"
+];
+
+const icons=["⚓","👑","🃏","🧩","⚡","🔤","❌","✊","🧠","🔢"];
+
+const descriptions=[
+"80 maritime practice questions","20 paylines · 5 reels",
+"Find matching cards","Brain challenges","Test your reflexes",
+"Maritime word puzzles","Two-player strategy",
+"Against the computer","Merge the numbers","Guess the secret number"
+];
+
+function area(){return $("gameArea")}
+
+function updateStats(){
+$("homePoints").textContent=state.points.toLocaleString();
+$("homeCoins").textContent=state.coins.toLocaleString();
+$("homeLevel").textContent=Math.floor(state.points/250)+1;
+$("topCoins").textContent=state.coins.toLocaleString();
+}
+
+function persist(){
+save("TF_ARCADE_91",state);
+updateStats();
+}
+
+function reward(xp,coins=0){
+state.points+=xp;
+state.coins+=coins;
+const name=state.name||"Crew member";
+state.board[name]=Math.max(Number(state.board[name])||0,state.points);
+persist();
+}
+
+function spend(amount){
+if(state.coins<amount)return false;
+state.coins-=amount;
+persist();
+return true;
+}
+
+function clearGame(){
+cleanup();
+cleanup=()=>{};
+area().replaceChildren();
+}
+
+function showScreen(id){
+["homeScreen","gamesScreen","playScreen","leaderScreen"]
+.forEach(s=>$(s).classList.toggle("hidden",s!==id));
+}
+
+function setNav(id){
+["navHome","navGames","navCasino","navAcademy","navLeader"]
+.forEach(n=>$(n).classList.toggle("active",n===id));
+}
+
+function renderCards(id,indices){
+const box=$(id);
+box.replaceChildren();
+
+indices.forEach(index=>{
+const card=button("",()=>openGame(index),"game");
+const info=el("div");
+info.append(el("strong",names[index]),el("small",descriptions[index]));
+card.append(el("span",icons[index],"icon"),info);
+box.append(card);
+});
+}
+
+function dashboard(){
+clearGame();
+activeGame=-1;
+showScreen("homeScreen");
+setNav("navHome");
+$("pageTitle").textContent="Dashboard";
+$("pageSubtitle").textContent="Your entertainment hub at sea";
+$("playerName").value=state.name;
+updateStats();
+}
+
+function gamesPage(){
+clearGame();
+activeGame=-1;
+showScreen("gamesScreen");
+setNav("navGames");
+$("pageTitle").textContent="Game Library";
+$("pageSubtitle").textContent="Choose your next adventure";
+}
+
+function openGame(index){
+clearGame();
+
+const games=[
+sireGame,casinoGame,memoryGame,riddleGame,reactionGame,
+wordGame,ticGame,rpsGame,game2048,numberGame
+];
+
+if(!Number.isInteger(index)||index<0||index>=games.length)return;
+
+activeGame=index;
+state.games++;
+persist();
+showScreen("playScreen");
+
+$("pageTitle").textContent=names[index];
+$("pageSubtitle").textContent=descriptions[index];
+$("gameTitle").textContent=icons[index]+" "+names[index];
+
 try{
-const C=window.AudioContext||window.webkitAudioContext;
-if(!C)return;
-const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();
+games[index]();
+}catch(error){
+console.error(error);
+area().replaceChildren(
+el("p","Game error: "+error.message,"feedback"),
+button("BACK",gamesPage)
+);
+}
+}
+
+function leaderboard(){
+clearGame();
+activeGame=-1;
+showScreen("leaderScreen");
+setNav("navLeader");
+$("pageTitle").textContent="Leaderboard";
+$("pageSubtitle").textContent="Local crew scores";
+
+const box=$("leaderArea");
+box.replaceChildren();
+
+const entries=Object.entries(state.board)
+.filter(x=>Number.isFinite(Number(x[1])))
+.sort((a,b)=>Number(b[1])-Number(a[1]));
+
+if(!entries.length)box.append(el("p","No scores yet."));
+
+entries.forEach(([name,score],i)=>{
+const row=el("div",undefined,"leader-row");
+row.append(el("span",(i+1)+". "+name),el("strong",String(score)));
+box.append(row);
+});
+}
+
+/* NAVIGATION */
+
+$("navHome").addEventListener("click",dashboard);
+$("navGames").addEventListener("click",gamesPage);
+$("navCasino").addEventListener("click",()=>{
+openGame(1);setNav("navCasino");
+});
+$("navAcademy").addEventListener("click",()=>{
+openGame(0);setNav("navAcademy");
+});
+$("navLeader").addEventListener("click",leaderboard);
+$("heroPlay").addEventListener("click",gamesPage);
+$("backButton").addEventListener("click",gamesPage);
+
+$("saveProfile").addEventListener("click",()=>{
+const name=$("playerName").value.trim();
+if(!name){
+$("profileNotice").textContent="Enter your name.";
+return;
+}
+state.name=name;
+state.board[name]=Math.max(Number(state.board[name])||0,state.points);
+persist();
+$("profileNotice").textContent="Profile saved!";
+});
+
+$("dailyBonus").addEventListener("click",()=>{
+const d=new Date();
+const day=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+
+if(state.bonus===day){
+$("bonusNotice").textContent="Already claimed today.";
+return;
+}
+state.bonus=day;
+state.coins+=250;
+persist();
+$("bonusNotice").textContent="🎁 +250 virtual coins!";
+});
+
+/* =====================================
+   ROYAL CROWN CASINO
+===================================== */
+
+const SLOT_SYMBOLS=[
+{id:"seven",icon:"7️⃣",weight:3,pay:[0,0,0,30,100,300]},
+{id:"diamond",icon:"💎",weight:5,pay:[0,0,0,20,70,200]},
+{id:"crown",icon:"👑",weight:7,pay:[0,0,0,15,50,150]},
+{id:"bell",icon:"🔔",weight:10,pay:[0,0,0,10,30,100]},
+{id:"star",icon:"⭐",weight:12,pay:[0,0,0,8,25,80]},
+{id:"cherry",icon:"🍒",weight:17,pay:[0,0,0,5,15,50]},
+{id:"lemon",icon:"🍋",weight:20,pay:[0,0,0,4,12,40]},
+{id:"orange",icon:"🍊",weight:22,pay:[0,0,0,3,10,30]}
+];
+
+const PAYLINES=[
+[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],
+[0,1,2,1,0],[2,1,0,1,2],[0,0,1,0,0],
+[2,2,1,2,2],[1,0,0,0,1],[1,2,2,2,1],
+[0,1,1,1,0],[2,1,1,1,2],[1,0,1,0,1],
+[1,2,1,2,1],[0,1,0,1,0],[2,1,2,1,2],
+[1,1,0,1,1],[1,1,2,1,1],[0,2,0,2,0],
+[2,0,2,0,2],[0,2,1,2,0]
+];
+
+const BET_OPTIONS=[1,2,5,10,20,50,100];
+
+function randomSymbol(){
+const total=SLOT_SYMBOLS.reduce((s,x)=>s+x.weight,0);
+let random=Math.random()*total;
+for(const symbol of SLOT_SYMBOLS){
+random-=symbol.weight;
+if(random<0)return symbol;
+}
+return SLOT_SYMBOLS[SLOT_SYMBOLS.length-1];
+}
+
+function generateMatrix(){
+return Array.from({length:5},
+()=>Array.from({length:3},randomSymbol));
+}
+
+function evaluateCasino(matrix,betPerLine){
+let total=0;
+const wins=[];
+
+PAYLINES.forEach((line,lineIndex)=>{
+const first=matrix[0][line[0]];
+let count=1;
+
+for(let col=1;col<5;col++){
+if(matrix[col][line[col]].id===first.id)count++;
+else break;
+}
+
+if(count>=3){
+const amount=first.pay[count]*betPerLine;
+if(amount>0){
+total+=amount;
+wins.push({line,lineIndex,count,amount});
+}
+}
+});
+
+return {total,wins};
+}
+
+function casinoGame(){
+let betIndex=0;
+let spinning=false;
+let auto=false;
+let sound=true;
+let timer=null;
+let autoTimer=null;
+let lastWin=0;
+let lastXP=0;
+let matrix=generateMatrix();
+
+const machine=el("div",undefined,"casino-machine");
+const inner=el("div",undefined,"casino-inner");
+
+const title=el("div",undefined,"casino-title");
+title.append(
+el("div","👑"),
+el("h2","ROYAL CROWN"),
+el("p","20 LINES • 5 REELS • 3 ROWS")
+);
+
+const frame=el("div",undefined,"casino-frame");
+const reels=el("div",undefined,"casino-reels");
+const overlay=el("div",undefined,"line-overlay");
+const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+
+svg.setAttribute("viewBox","0 0 100 100");
+svg.setAttribute("preserveAspectRatio","none");
+overlay.append(svg);
+frame.append(reels,overlay);
+
+const display=el("div",undefined,"casino-display");
+const message=el("strong","PLACE YOUR BET");
+display.append(el("small","CASINO DISPLAY"),message);
+
+const info=el("div",undefined,"casino-info");
+const balanceValue=el("strong");
+const betValue=el("strong");
+const totalValue=el("strong");
+const winValue=el("strong");
+
+[
+["BALANCE",balanceValue],
+["BET / LINE",betValue],
+["TOTAL BET",totalValue],
+["LAST WIN",winValue]
+].forEach(([label,value])=>{
+const box=el("div");
+box.append(el("small",label),value);
+info.append(box);
+});
+
+const controls=el("div",undefined,"casino-controls");
+const minus=button("− BET",()=>changeBet(-1));
+const plus=button("+ BET",()=>changeBet(1));
+const spin=button("▶ SPIN",startSpin,"spin");
+controls.append(minus,plus,spin);
+
+const extra=el("div",undefined,"casino-extra");
+
+const max=button("MAX BET",()=>{
+if(spinning)return;
+betIndex=BET_OPTIONS.length-1;
+update();
+});
+
+const autoButton=button("AUTO: OFF",()=>{
+auto=!auto;
+
+if(!auto&&autoTimer){
+clearTimeout(autoTimer);
+autoTimer=null;
+}
+
+update();
+if(auto&&!spinning)startSpin();
+});
+
+const soundButton=button("🔊 SOUND ON",()=>{
+sound=!sound;
+soundButton.textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
+});
+
+extra.append(max,autoButton,soundButton);
+
+const paytable=el("div",undefined,"casino-paytable");
+
+SLOT_SYMBOLS.forEach(symbol=>{
+paytable.append(
+el("div",
+symbol.icon+"  3×"+symbol.pay[3]+
+" | 4×"+symbol.pay[4]+
+" | 5×"+symbol.pay[5])
+);
+});
+
+inner.append(
+title,frame,display,info,controls,extra,
+el("h3","PAYTABLE"),paytable,
+el("p",
+"20 active paylines. Wins are calculated left to right. "+
+"Virtual coins only. XP increases with the size of a winning payout.",
+"muted")
+);
+
+machine.append(inner);
+area().append(machine);
+
+function playTone(freq){
+if(!sound)return;
+try{
+const Audio=window.AudioContext||window.webkitAudioContext;
+if(!Audio)return;
+const ctx=new Audio();
+const osc=ctx.createOscillator();
+const gain=ctx.createGain();
 osc.frequency.value=freq;
-gain.gain.value=.04;
+gain.gain.value=.035;
 osc.connect(gain);
 gain.connect(ctx.destination);
 osc.start();
-osc.stop(ctx.currentTime+.1);
+osc.stop(ctx.currentTime+.12);
 osc.onended=()=>ctx.close();
 }catch{}
 }
 
-$("soundToggle").onclick=()=>{
-soundEnabled=!soundEnabled;
-$("soundToggle").textContent=soundEnabled?"🔊 Sunet pornit":"🔇 Sunet oprit";
-beep();
-};
+function totalBet(){
+return BET_OPTIONS[betIndex]*PAYLINES.length;
+}
 
-$("exportSave").onclick=()=>{
-const blob=new Blob(
-[JSON.stringify(state,null,2)],
-{type:"application/json"}
+function update(){
+balanceValue.textContent=state.coins.toLocaleString();
+betValue.textContent=BET_OPTIONS[betIndex];
+totalValue.textContent=totalBet();
+winValue.textContent=lastWin.toLocaleString();
+
+minus.disabled=spinning;
+plus.disabled=spinning;
+max.disabled=spinning;
+spin.disabled=spinning;
+
+spin.textContent=spinning?"SPINNING...":"▶ SPIN";
+autoButton.textContent=auto?"AUTO: ON":"AUTO: OFF";
+}
+
+function changeBet(direction){
+if(spinning)return;
+betIndex=Math.max(0,
+Math.min(BET_OPTIONS.length-1,betIndex+direction));
+update();
+}
+
+function render(){
+reels.replaceChildren();
+
+matrix.forEach((column,col)=>{
+const reel=el("div",undefined,"casino-column");
+
+column.forEach((symbol,row)=>{
+const cell=el("div",symbol.icon,"casino-symbol");
+cell.dataset.col=col;
+cell.dataset.row=row;
+reel.append(cell);
+});
+
+reels.append(reel);
+});
+}
+
+function highlight(wins){
+svg.replaceChildren();
+
+wins.forEach((win,index)=>{
+const points=[];
+
+for(let col=0;col<5;col++){
+const row=win.line[col];
+points.push(`${10+col*20},${(row+.5)/3*100}`);
+
+if(col<win.count){
+const cell=reels.querySelector(
+`[data-col="${col}"][data-row="${row}"]`
 );
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="TransFjord_Save.json";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-
-$("importSave").onchange=async e=>{
-const file=e.target.files[0];
-if(!file)return;
-try{
-const data=JSON.parse(await file.text());
-if(!data||typeof data!=="object")throw Error();
-for(const key of ["points","coins","games","wins"]){
-if(!Number.isSafeInteger(data[key])||data[key]<0)throw Error();
+if(cell)cell.classList.add("win");
 }
-if(typeof data.name!=="string"||data.name.length>32)throw Error();
-if(!data.leaderboard||typeof data.leaderboard!=="object")throw Error();
-state=data;
+}
+
+const line=document.createElementNS(
+"http://www.w3.org/2000/svg","polyline"
+);
+line.setAttribute("points",points.join(" "));
+line.style.stroke=index%2?"#56fff0":"#ffec75";
+svg.append(line);
+});
+}
+
+/*
+ XP calculation:
+ - The coin payout is based on bet per line.
+ - XP is proportional to the actual payout.
+ - Higher bets therefore award more XP
+   when the same winning combination occurs.
+ - A cap protects the level system from
+   excessively large rewards in one spin.
+*/
+function calculateCasinoXP(payout){
+if(payout<=0)return 0;
+return Math.min(1000,Math.max(1,Math.floor(payout/10)));
+}
+
+function startSpin(){
+if(spinning)return;
+
+const wager=totalBet();
+
+if(!spend(wager)){
+message.textContent="NOT ENOUGH COINS";
+auto=false;
+update();
+return;
+}
+
+spinning=true;
+lastWin=0;
+lastXP=0;
+message.textContent="GOOD LUCK!";
+svg.replaceChildren();
+update();
+playTone(350);
+
+let frames=0;
+
+timer=setInterval(()=>{
+matrix=generateMatrix();
+render();
+
+reels.querySelectorAll(".casino-symbol").forEach(cell=>{
+cell.classList.add("rolling");
+});
+
+frames++;
+
+if(frames>=22){
+clearInterval(timer);
+timer=null;
+finishSpin();
+}
+},65);
+}
+
+function finishSpin(){
+matrix=generateMatrix();
+render();
+
+const result=evaluateCasino(matrix,BET_OPTIONS[betIndex]);
+
+lastWin=result.total;
+lastXP=calculateCasinoXP(lastWin);
+
+state.coins+=lastWin;
+
+if(lastWin>0){
+highlight(result.wins);
+
+const multiplier=lastWin/totalBet();
+
+message.textContent=
+(multiplier>=20?"👑 MEGA WIN! ":
+multiplier>=5?"🎉 BIG WIN! ":"WIN! ")+
+"+"+lastWin+" COINS • +"+lastXP+" XP";
+
+reward(lastXP);
+playTone(850);
+}else{
+message.textContent="TRY YOUR LUCK!";
 persist();
-renderHome();
-$("profileNotice").textContent="Progres importat!";
-}catch{
-$("profileNotice").textContent="Fișier invalid.";
 }
-e.target.value="";
+
+spinning=false;
+update();
+
+if(auto){
+autoTimer=setTimeout(()=>{
+autoTimer=null;
+if(auto)startSpin();
+},1300);
+}
+}
+
+cleanup=()=>{
+auto=false;
+if(timer)clearInterval(timer);
+if(autoTimer)clearTimeout(autoTimer);
 };
 
-/* SIRE ACADEMY */
+render();
+update();
+}
 
-const sireQuestions=[
-["What does PPE stand for?","Personal Protective Equipment","Portable Pump Engine","Primary Personnel Entry","Pressure Protection Equipment"],
-["What does SMS stand for?","Safety Management System","Ship Maintenance Schedule","Sea Monitoring Service","Safety Manual System"],
-["What does SOPEP relate to?","Oil pollution emergency response","Engine speed","Crew accommodation","Cargo heating"],
-["What is a near miss?","An event that could have caused harm","A completed repair","A routine inspection","A cargo document"],
-["What is the purpose of a toolbox talk?","Discuss work hazards and controls","Discuss salaries","Choose meals","Check entertainment"],
-["What is required before enclosed-space entry?","Permit, testing and safety precautions","Only a flashlight","Only gloves","Nothing"],
-["Why isolate machinery before maintenance?","To control hazardous energy","To increase RPM","To reduce paperwork","To avoid inspections"],
-["What is the purpose of a fire drill?","Practice emergency duties","Clean the deck","Test Wi-Fi","Check food"],
-["What does ISM stand for?","International Safety Management","Internal Ship Maintenance","International Sea Monitoring","Inspection Safety Manual"],
-["What should you do after discovering an oil leak?","Report and respond safely","Ignore it","Wash it overboard","Wait until port"],
-["What does MARPOL address?","Prevention of pollution from ships","Crew salaries","Shipbuilding costs","Port tourism"],
-["What does SOLAS address?","Safety of life at sea","Cargo prices","Crew uniforms","Port fees"],
-["What is the purpose of risk assessment?","Identify hazards and controls","Replace all training","Predict salaries","Choose meals"],
-["What is a muster list?","A list of emergency duties","A menu","A payroll document","A cargo invoice"],
-["What is the purpose of a lifeboat drill?","Practice emergency response","Test internet","Inspect paint","Heat cargo"],
-["What does LOTO mean?","Lockout/Tagout","Load On Tank Only","Low Oil Temperature","Local Operation Test"],
-["What should you do with defective PPE?","Report or replace it","Use it anyway","Hide it","Ignore it"],
-["Why keep escape routes clear?","For safe evacuation","For decoration","For cargo storage","To reduce noise"],
-["What should happen if permit conditions change?","Stop and reassess","Continue normally","Ignore changes","Remove warning signs"],
-["What is the purpose of a purifier?","Separate contaminants from oil","Increase engine speed","Test radios","Paint tanks"],
-["Before starting a pump, what should be checked?","Correct system line-up","Crew meal time","Cabin lights","Paint color"],
-["What is the purpose of a lookout?","Observe and report hazards","Monitor payroll","Check cabins","Inspect meals"],
-["What is a passage plan used for?","Planning safe navigation","Scheduling meals","Ordering uniforms","Testing pumps"],
-["What is the bridge watch responsible for?","Safe navigation and watchkeeping","Cabin cleaning","Food supplies","Painting"],
-["What should you do when an alarm sounds?","Follow emergency procedures","Ignore it","Disable it","Wait until tomorrow"],
-["What is a safe response to a spill?","Report and follow response procedures","Wash it into the sea","Ignore it","Hide it"],
-["What should be checked before hot work?","Authorization and fire precautions","Only the weather","Only the calendar","Nothing"],
-["Why test the atmosphere of an enclosed space?","To identify hazardous conditions","To measure ship speed","To check internet","To measure noise"],
-["What should you do with unsafe conditions?","Report them promptly","Ignore them","Hide them","Wait until next year"],
-["What is the purpose of emergency drills?","Improve emergency readiness","Replace maintenance","Increase cargo capacity","Reduce paperwork"]
-];
+/* =====================================
+   SIRE ACADEMY PRO
+===================================== */
+
+/*
+ Original practice questions.
+ Format:
+ [category, question, correct, wrong1, wrong2, wrong3, explanation]
+*/
+
+const SIRE_BANK=[];
+
+function addQ(cat,q,a,b,c,d,ex){
+SIRE_BANK.push({
+category:cat,
+question:q,
+answers:[a,b,c,d],
+correct:0,
+explanation:ex
+});
+}
+
+const SIRE_DATA={
+"Safety":[
+["What does SMS stand for?","Safety Management System","Ship Maintenance Schedule","Safety Monitoring Signal","Sea Management Standard","The SMS supports safe operations and pollution prevention."],
+["What does ISM stand for?","International Safety Management","Internal Ship Maintenance","International Security Monitoring","Inspection Safety Manual","The ISM Code addresses safe ship management."],
+["What is a near miss?","An event that could have caused harm","A completed repair","A routine inspection","A scheduled drill","Near-miss reporting supports accident prevention."],
+["What is a toolbox talk?","A pre-job safety discussion","A cargo invoice","A radio test","A meal meeting","Toolbox talks review hazards and controls."],
+["What should happen when work conditions change?","Stop and reassess risks","Continue automatically","Ignore the change","Remove warning signs","Changed conditions require reassessment."],
+["What does PPE mean?","Personal Protective Equipment","Portable Pump Engine","Primary Personnel Entry","Pressure Protection Equipment","PPE helps protect against workplace hazards."],
+["What should you do with damaged PPE?","Report and replace it","Use it anyway","Hide it","Give it away","Defective PPE may not provide protection."],
+["What is a risk assessment for?","Identifying hazards and controls","Calculating salaries","Replacing training","Selecting meals","Risk assessment supports safe work planning."],
+["What is a permit-to-work system?","A control for specified hazardous work","A payroll system","A cargo invoice","A watch schedule","Permits document authorization and precautions."],
+["What should you do with unsafe conditions?","Report them promptly","Ignore them","Hide them","Wait until next year","Prompt reporting supports corrective action."]
+],
+"Enclosed Space":[
+["How should an unassessed enclosed space be treated?","As potentially unsafe","As automatically safe","As safe when lit","As safe when open","Atmospheric hazards may exist."],
+["What is required before entry?","Authorization, assessment and testing","Only gloves","Only a lamp","Nothing","Entry requires appropriate controls."],
+["Why test the atmosphere?","To identify hazardous conditions","To check internet","To measure speed","To measure noise","Testing helps identify atmospheric hazards."],
+["What is a key enclosed-space hazard?","Oxygen deficiency or hazardous gases","Low Wi-Fi speed","Excess daylight","High cargo prices","Atmospheric conditions can be dangerous."],
+["What should be planned before entry?","Emergency and rescue arrangements","Crew meals","Paint work","Entertainment","Rescue planning is essential."],
+["What if a gas detector alarms?","Stop and follow procedures","Ignore it","Disable it","Continue working","Alarms require appropriate action."],
+["Why check gas detectors?","To ensure reliable operation","To increase weight","To change colour","To reduce battery life","Testing depends on suitable instruments."],
+["What is an enclosed-space register?","A record of identified spaces","A salary register","A meal list","A cargo invoice","Registers support hazard identification."],
+["Should an unplanned rescue entry be attempted?","No, follow the rescue plan","Yes, alone","Yes, without equipment","Yes, immediately","Unplanned rescue can endanger others."],
+["What if entry conditions become unsafe?","Stop and follow exit procedures","Continue","Ignore it","Disable alarms","Safe conditions must be maintained."]
+],
+"Emergency":[
+["What is a muster list?","A list of emergency duties","A meal list","A payroll document","A cargo invoice","Muster lists identify emergency assignments."],
+["What should you do when an alarm sounds?","Follow emergency procedures","Ignore it","Disable it","Wait until tomorrow","Respond according to assigned duties."],
+["Why conduct fire drills?","To practise emergency duties","To clean decks","To test Wi-Fi","To replace inspections","Drills improve preparedness."],
+["Why keep escape routes clear?","For safe evacuation","For storage","For decoration","For cargo","Clear routes support evacuation."],
+["What is fire detection for?","Warning of potential fire","Increasing RPM","Measuring cargo","Replacing training","Detection supports timely response."],
+["What should be checked on emergency equipment?","Condition and readiness","Only colour","Only price","Only brand","Equipment must remain ready."],
+["What is emergency lighting for?","Visibility during power loss","Decoration","Cargo heating","Speed measurement","Lighting supports evacuation."],
+["Why evaluate drills?","To identify improvements","To calculate salaries","To replace certificates","To select meals","Reviews improve readiness."],
+["Why practise lifeboat duties?","To improve emergency readiness","To test Wi-Fi","To heat cargo","To inspect paint","Drills build familiarity."],
+["What if emergency equipment is defective?","Report and manage the defect","Ignore it","Hide it","Wait a year","Defects require corrective action."]
+],
+"Engine":[
+["Why isolate machinery?","To control hazardous energy","To increase RPM","To avoid maintenance","To reduce crew","Isolation reduces unexpected energization."],
+["What is LOTO?","Lockout/Tagout","Load On Tank Only","Low Oil Temperature","Local Operation Test","LOTO controls hazardous energy."],
+["What before starting a pump?","Check line-up and conditions","Check meals","Check cabin lights","Check paint","Follow operating procedures."],
+["What does an oil purifier do?","Separates contaminants from oil","Generates electricity","Measures speed","Produces air","Purifiers use separation."],
+["What if abnormal vibration occurs?","Assess and report it","Ignore it","Increase speed","Disable alarms","Vibration can indicate defects."],
+["Why are machinery alarms important?","They warn of abnormal conditions","They replace maintenance","They increase speed","They eliminate risks","Alarms support monitoring."],
+["Why use planned maintenance?","To support reliability and safety","To avoid inspections","To increase paperwork","To replace procedures","Maintenance supports reliability."],
+["What if critical equipment fails?","Report and manage the defect","Ignore it","Delete records","Continue without review","Critical defects require assessment."],
+["What is an emergency generator for?","Emergency electrical power","Cargo heating","Entertainment","Replacing the main engine","It supports essential services."],
+["Why monitor machinery parameters?","To detect abnormal trends","To calculate wages","To replace records","To reduce navigation","Monitoring supports safe operation."]
+],
+"Cargo":[
+["Why hold a pre-transfer meeting?","To agree procedures and precautions","To discuss meals","To choose entertainment","To calculate wages","Coordination supports safe transfer."],
+["Why is ship-shore communication important?","To coordinate operations","To reduce paperwork","To replace alarms","To increase density","Communication supports safe operations."],
+["What before cargo transfer?","Complete relevant checks","Disable alarms","Stop communication","Ignore procedures","Preparation supports safe transfer."],
+["Why monitor tank levels?","To prevent unsafe conditions","To calculate wages","To test lights","To measure RPM","Level monitoring supports safe operations."],
+["What is emergency shutdown for?","To stop operations when required","To increase rates","To replace communication","To avoid inspections","Shutdown systems are safeguards."],
+["Why verify cargo line-ups?","To confirm correct flow paths","To reduce cabin heat","To test radios","To calculate wages","Incorrect line-ups create hazards."],
+["What if cargo operations become unsafe?","Stop or suspend as required","Increase rate","Ignore alarms","Disable monitoring","Unsafe conditions require action."],
+["Why keep cargo records?","To document operations","To replace training","To avoid inspections","To track meals","Records support review."],
+["Why review cargo hazards?","To establish suitable controls","To reduce meetings","To avoid checks","To replace plans","Cargo hazards vary."],
+["Why agree an emergency stop procedure?","To coordinate safe stopping","To increase speed","To avoid communication","To reduce records","Personnel need clear procedures."]
+],
+"Mooring":[
+["What is a snap-back hazard?","Sudden release of stored tension","A navigation alarm","Cargo heating","Engine cooling","Mooring lines store energy."],
+["Why inspect mooring equipment?","To identify damage","To improve colour","To reduce radio traffic","To replace training","Equipment condition affects safety."],
+["What matters in mooring risk assessment?","Equipment, people and conditions","Only weather","Only vessel name","Only schedule","Mooring has multiple hazards."],
+["Why communicate during mooring?","To coordinate actions","To increase tension","To eliminate hazards","To avoid procedures","Clear communication supports teamwork."],
+["What if mooring becomes unsafe?","Stop and reassess","Ignore it","Continue automatically","Remove PPE","Unsafe conditions require review."],
+["What is a mooring plan for?","Safe mooring arrangements","Meal records","Replacing navigation","Calculating wages","Planning supports safe mooring."],
+["Why monitor mooring lines?","To identify tension changes","To test radar","To calculate cargo heat","To reduce records","Conditions affect line loads."],
+["What is dangerous near tensioned lines?","Stored energy and movement","Low Wi-Fi","Payroll issues","Excess paperwork","Loaded lines can move suddenly."],
+["What before using a mooring winch?","Check equipment and arrangements","Check paint","Check meals","Check flag","Preparation supports safe use."],
+["Why maintain mooring equipment?","For safe reliable operation","To reduce crew","To increase speed","To avoid records","Maintenance supports integrity."]
+],
+"Navigation":[
+["What is a passage plan for?","Safe voyage planning","Crew wages","Cargo invoices","Entertainment","Planning supports safe navigation."],
+["Why maintain a lookout?","To identify navigational hazards","To monitor payroll","To clean cabins","To replace radar","Lookout supports situational awareness."],
+["What does bridge resource management support?","Teamwork and decisions","Only paperwork","Only purchasing","Only recreation","BRM supports coordinated navigation."],
+["Why report navigation equipment defects?","They may affect safe navigation","They improve speed","They replace training","They reduce communication","Defects may require controls."],
+["What if the vessel deviates from the plan?","Assess and manage it","Ignore it","Disable equipment","Delete records","Deviations require review."],
+["Why conduct watch handover?","To transfer relevant information","To replace planning","To calculate wages","To avoid communication","Handover supports continuity."],
+["Why monitor vessel position?","To verify progress and location","To measure cargo quality","To replace lookout","To calculate salaries","Position monitoring supports safety."],
+["What matters when assessing collision risk?","The developing traffic situation","Only paint colour","Only cargo","Only crew age","Risk assessment needs awareness."],
+["What are navigational alarms for?","To alert the bridge team","To replace watchkeeping","To increase speed","To eliminate procedures","Alarms support watchkeeping."],
+["Why follow bridge procedures?","For consistent safe practices","To eliminate judgment","To avoid communication","To skip planning","Procedures support safe operations."]
+],
+"Environment":[
+["What does MARPOL address?","Prevention of pollution from ships","Crew wages","Shipbuilding finance","Tourism","MARPOL addresses pollution prevention."],
+["What is SOPEP for?","Oil pollution emergency response","Engine maintenance","Meal planning","Cargo prices","SOPEP supports spill response."],
+["What after discovering an oil spill?","Report and follow procedures","Wash it overboard","Ignore it","Hide it","Prompt response helps prevent pollution."],
+["Why conduct pollution drills?","To improve preparedness","To replace maintenance","To reduce records","To avoid inspections","Drills improve response."],
+["What is the Oil Record Book for?","Recording applicable oil operations","Crew salaries","Replacing certificates","Meal planning","Records support accountability."],
+["What if pollution equipment fails?","Report and manage the defect","Ignore it","Disable alarms","Continue without review","Defects require management."],
+["Why segregate waste?","For proper waste management","To increase speed","To replace drills","To reduce navigation","Segregation supports pollution prevention."],
+["What is a Garbage Management Plan?","Arrangements for shipboard garbage","A payroll system","A muster list","Cargo heating","It supports garbage management."],
+["Why document pollution incidents?","For reporting and corrective action","To avoid review","To replace response","To eliminate maintenance","Documentation supports learning."],
+["What is the goal of pollution prevention?","To reduce environmental harm","To increase cargo rate","To reduce communication","To avoid inspections","Prevention reduces environmental risks."]
+]
+};
+
+Object.entries(SIRE_DATA).forEach(([category,questions])=>{
+questions.forEach(q=>addQ(category,...q));
+});
 
 function sireGame(){
-const questions=shuffle([...sireQuestions]);
-let index=0,score=0;
+let category="All";
+let length=20;
+let exam=[];
+let index=0;
+let score=0;
+let mistakes=[];
 
-function show(){
-const q=questions[index];
-let answered=false;
+function menu(){
 area().replaceChildren();
 
-const progress=create("div",undefined,"progress");
-const fill=create("div");
-fill.style.width=(index/questions.length*100)+"%";
-progress.append(fill);
+const cat=el("select",undefined,"input");
+["All",...Object.keys(SIRE_DATA)].forEach(c=>{
+const o=el("option",c);
+o.value=c;
+cat.append(o);
+});
+cat.value=category;
 
-const answers=create("div",undefined,"answers");
-const feedback=create("div");
+const len=el("select",undefined,"input");
+[10,20,40,80].forEach(n=>{
+const o=el("option",n+" QUESTIONS");
+o.value=n;
+len.append(o);
+});
+len.value=String(length);
 
 area().append(
-create("p",`Question ${index+1}/${questions.length}`,"small"),
-progress,create("h3",q[0]),answers,feedback
+el("h2","⚓ SIRE ACADEMY PRO"),
+el("p",SIRE_BANK.length+" original practice questions","muted"),
+el("h3","CATEGORY"),
+cat,
+el("h3","EXAM LENGTH"),
+len,
+el("p","🏆 Best score: "+load("TF_SIRE_BEST_91",0)+"%","muted"),
+button("▶ START TRAINING",()=>{
+category=cat.value;
+length=Number(len.value);
+
+const pool=SIRE_BANK.filter(q=>
+category==="All"||q.category===category
 );
 
-const options=shuffle(q.slice(1).map((answer,i)=>({
-answer,correct:i===0
+exam=shuffle([...pool]).slice(0,Math.min(length,pool.length));
+index=0;
+score=0;
+mistakes=[];
+show();
+},"btn primary wide"),
+el("p",
+"Original practice material, not official OCIMF examination questions. "+
+"Always follow your vessel's approved procedures.",
+"muted")
+);
+}
+
+function show(){
+if(index>=exam.length){
+results();
+return;
+}
+
+const q=exam[index];
+let answered=false;
+
+const progress=el("div",undefined,"progress");
+const fill=el("div");
+fill.style.width=(index/exam.length*100)+"%";
+progress.append(fill);
+
+const options=el("div",undefined,"options");
+const feedback=el("div");
+
+area().replaceChildren(
+el("p",`QUESTION ${index+1}/${exam.length} • ${q.category}`,"muted"),
+progress,
+el("h2",q.question),
+options,
+feedback
+);
+
+const answers=shuffle(q.answers.map((answer,i)=>({
+answer,correct:i===q.correct
 })));
 
-options.forEach(option=>{
-const b=btn(option.answer,()=>{
+answers.forEach(choice=>{
+const b=button(choice.answer,()=>{
 if(answered)return;
 answered=true;
 
-[...answers.children].forEach(x=>x.disabled=true);
-options.forEach((o,i)=>{
-if(o.correct)answers.children[i].classList.add("correct");
+[...options.children].forEach(x=>x.disabled=true);
+
+answers.forEach((a,i)=>{
+if(a.correct)options.children[i].classList.add("correct");
 });
 
-if(option.correct){
-score+=10;
+if(choice.correct){
+score++;
 reward(10,3);
-feedback.textContent=T("correct");
-beep(750);
+feedback.textContent="✅ CORRECT! +10 XP\n"+q.explanation;
 }else{
 b.classList.add("wrong");
-feedback.textContent=T("wrong");
+mistakes.push(q);
+feedback.textContent="❌ INCORRECT\n"+q.explanation;
 }
 
 feedback.className="feedback";
 
-area().append(btn(T("next"),()=>{
+area().append(
+button(index===exam.length-1?"VIEW RESULTS":"NEXT QUESTION →",()=>{
 index++;
-if(index>=questions.length){
-area().replaceChildren(
-create("h2",T("done")),
-create("h3",`Score: ${score}/${questions.length*10}`),
-btn(T("restart"),sireGame,"btn primary wide")
+show();
+},"btn primary wide")
 );
-}else show();
-},"btn primary wide"));
-},"answer");
-answers.append(b);
+},"option");
+
+options.append(b);
 });
 }
-show();
+
+function results(){
+const percentage=Math.round(score/exam.length*100);
+const best=load("TF_SIRE_BEST_91",0);
+
+if(percentage>best)save("TF_SIRE_BEST_91",percentage);
+
+area().replaceChildren(
+el("h2","🏆 TRAINING COMPLETED"),
+el("h3",`Score: ${score}/${exam.length} (${percentage}%)`),
+el("p",`Questions to review: ${mistakes.length}`,"muted")
+);
+
+mistakes.forEach(q=>{
+area().append(
+el("h3",q.question),
+el("div",
+"Correct answer: "+q.answers[q.correct]+"\n"+q.explanation,
+"feedback")
+);
+});
+
+area().append(button("NEW TRAINING",menu,"btn primary wide"));
 }
 
-/* RIDDLES */
+menu();
+}
 
-const riddles=[
+/* =====================================
+   OTHER ARCADE GAMES
+===================================== */
+
+function memoryGame(){
+const symbols=["⚓","🚢","🛟","🌊","🧭","🚨","🐬","⚙️"];
+const deck=shuffle([...symbols,...symbols]);
+let first=null,locked=false,matched=0,moves=0,timer=null;
+cleanup=()=>clearTimeout(timer);
+
+const info=el("h3","Moves: 0");
+const grid=el("div",undefined,"grid4");
+
+area().append(info,grid,
+button("NEW GAME",()=>openGame(2),"btn primary wide"));
+
+deck.forEach(symbol=>{
+const card=button("?",()=>{
+if(locked||card.disabled||card===first)return;
+card.textContent=symbol;
+
+if(!first){first=card;return;}
+
+moves++;
+info.textContent="Moves: "+moves;
+const previous=first;
+first=null;
+
+if(previous.textContent===card.textContent){
+previous.disabled=true;
+card.disabled=true;
+previous.classList.add("correct");
+card.classList.add("correct");
+matched+=2;
+
+if(matched===16){
+info.textContent="🏆 PERFECT MATCH! +50 XP";
+reward(50,30);
+}
+}else{
+locked=true;
+timer=setTimeout(()=>{
+previous.textContent="?";
+card.textContent="?";
+locked=false;
+},700);
+}
+},"tile");
+grid.append(card);
+});
+}
+
+const RIDDLES=[
 ["What has keys but cannot open locks?","keyboard"],
 ["What gets wetter as it dries?","towel"],
 ["What has hands but cannot clap?","clock"],
@@ -708,29 +1234,29 @@ const riddles=[
 ];
 
 function riddleGame(){
-const deck=shuffle([...riddles]);
+const deck=shuffle([...RIDDLES]);
 let index=0;
 
 function show(){
 const q=deck[index];
 let done=false;
-const input=create("input");
-input.placeholder=T("answer");
-const feedback=create("div");
+const input=el("input",undefined,"input");
+input.placeholder="Type your answer";
+const feedback=el("div");
 
-const check=btn(T("check"),()=>{
+const check=button("CHECK",()=>{
 if(done)return;
 const answer=input.value.trim().toLowerCase()
 .replace(/^(a|an|the)\s+/,"");
 
+feedback.className="feedback";
+
 if(answer===q[1]){
 done=true;
 reward(10,2);
-feedback.textContent=T("correct")+" +10 XP";
+feedback.textContent="Correct! +10 XP";
 check.disabled=true;
-}else feedback.textContent=T("wrong");
-
-feedback.className="feedback";
+}else feedback.textContent="Try again!";
 },"btn primary wide");
 
 input.addEventListener("keydown",e=>{
@@ -738,9 +1264,9 @@ if(e.key==="Enter")check.click();
 });
 
 area().replaceChildren(
-create("p",`${index+1}/${deck.length}`,"small"),
-create("h3",q[0]),input,check,feedback,
-btn(T("next"),()=>{
+el("p",`${index+1}/${deck.length}`,"muted"),
+el("h2",q[0]),input,check,feedback,
+button("NEXT →",()=>{
 index=(index+1)%deck.length;
 show();
 },"btn wide")
@@ -749,251 +1275,57 @@ show();
 show();
 }
 
-/* MEMORY */
-
-function memoryGame(){
-const symbols=["⚓","🚢","🛟","🌊","🧭","🚨","🐬","⚙️"];
-const deck=shuffle([...symbols,...symbols]);
-let first=null,locked=false,matched=0,moves=0,timer=null;
-
-cleanup=()=>clearTimeout(timer);
-const info=create("p","Moves: 0");
-const grid=create("div",undefined,"grid4");
-
-area().append(info,grid,btn(T("restart"),()=>openGame(2),"btn wide"));
-
-deck.forEach(symbol=>{
-const card=btn("?",()=>{
-if(locked||card.disabled||card===first)return;
-card.textContent=symbol;
-
-if(!first){first=card;return;}
-
-moves++;
-info.textContent="Moves: "+moves;
-const previous=first;
-first=null;
-
-if(previous.textContent===card.textContent){
-previous.disabled=true;
-card.disabled=true;
-matched+=2;
-if(matched===deck.length){
-info.textContent=T("win")+" +50 XP";
-reward(50,30);
-beep(800);
-}
-}else{
-locked=true;
-timer=setTimeout(()=>{
-previous.textContent="?";
-card.textContent="?";
-locked=false;
-},700);
-}
-},"tile");
-grid.append(card);
-});
-}
-
-/* CASINO DELUXE */
-
-function casinoGame(){
-let bet=10,spinning=false,spins=0,timer=null;
-cleanup=()=>clearInterval(timer);
-
-const symbols=["🍒","🍋","🔔","⭐","💎","7️⃣"];
-const balance=create("h3");
-const betInfo=create("p");
-const spinInfo=create("p");
-const reels=Array.from({length:3},()=>create("div","🎰","reel"));
-const reelBox=create("div",undefined,"reels");
-reelBox.append(...reels);
-
-const betSelect=create("select");
-[5,10,25,50,100,250].forEach(n=>{
-const o=create("option",n+" coins");
-o.value=n;
-betSelect.append(o);
-});
-betSelect.value="10";
-betSelect.onchange=()=>{bet=Number(betSelect.value);update();};
-
-const result=create("div");
-
-function update(){
-balance.textContent="🪙 Balance: "+state.coins;
-betInfo.textContent="🎯 Bet: "+bet;
-spinInfo.textContent="🎰 Spins: "+spins;
-}
-
-const spinButton=btn("🎰 SPIN",()=>{
-if(spinning)return;
-
-if(!spend(bet)){
-result.textContent="Not enough coins. Claim your daily bonus.";
-result.className="feedback";
-return;
-}
-
-spinning=true;
-spinButton.disabled=true;
-betSelect.disabled=true;
-result.textContent="Spinning...";
-result.className="feedback";
-
-reels.forEach(r=>r.classList.add("spinning"));
-let ticks=0;
-
-timer=setInterval(()=>{
-reels.forEach(r=>{
-r.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-});
-ticks++;
-
-if(ticks>=15){
-clearInterval(timer);
-timer=null;
-
-const values=Array.from({length:3},
-()=>symbols[Math.floor(Math.random()*symbols.length)]);
-
-reels.forEach((r,i)=>{
-r.textContent=values[i];
-r.classList.remove("spinning");
-});
-
-let prize=0;
-if(values.every(x=>x===values[0])){
-prize=bet*(values[0]==="7️⃣"?25:values[0]==="💎"?15:10);
-}else if(new Set(values).size===2){
-prize=bet*2;
-}
-
-state.coins+=prize;
-if(prize>0){reward(5);beep(850);}
-else persist();
-
-spins++;
-result.textContent=prize
-?"🎉 WIN! +"+prize+" COINS"
-:"No win this time!";
-
-spinning=false;
-spinButton.disabled=false;
-betSelect.disabled=false;
-update();
-}
-},75);
-},"btn primary wide");
-
-const paytable=create("div",undefined,"paytable");
-[
-"7️⃣ 7️⃣ 7️⃣ = x25",
-"💎 💎 💎 = x15",
-"🍒 🍒 🍒 = x10",
-"Any 3 equal = x10",
-"Any 2 equal = x2",
-"No match = x0"
-].forEach(x=>paytable.append(create("div",x)));
-
-area().append(
-create("p","CASINO DELUXE • Virtual coins only","small"),
-balance,betInfo,spinInfo,reelBox,
-create("p","Choose your bet"),
-betSelect,spinButton,result,
-create("h3","PAYTABLE"),paytable
-);
-update();
-}
-
-/* NUMBER GAME */
-
-function numberGame(){
-const target=Math.floor(Math.random()*100)+1;
-let attempts=0,done=false;
-const input=create("input");
-input.type="number";
-input.min=1;
-input.max=100;
-input.placeholder="1 - 100";
-const feedback=create("div");
-
-const check=btn(T("check"),()=>{
-if(done)return;
-const n=Number(input.value);
-if(!input.value.trim()||!Number.isInteger(n)||n<1||n>100){
-feedback.textContent="Enter 1 - 100";
-return;
-}
-attempts++;
-if(n===target){
-done=true;
-reward(30,10);
-feedback.textContent=T("win")+" Attempts: "+attempts;
-check.disabled=true;
-}else feedback.textContent=n<target?T("low"):T("high");
-feedback.className="feedback";
-},"btn primary wide");
-
-input.addEventListener("keydown",e=>{
-if(e.key==="Enter")check.click();
-});
-
-area().append(
-create("h3","Guess a number between 1 and 100"),
-input,check,feedback,
-btn(T("restart"),()=>openGame(4),"btn wide")
-);
-}
-
-/* REACTION PRO */
-
 function reactionGame(){
-let status="idle",timer=null,startTime=0;
+let status="idle",timer=null,start=0;
 cleanup=()=>clearTimeout(timer);
-const info=create("p",T("start"));
 
-const reactionButton=btn(T("start"),()=>{
+const info=el("h3","Test your reaction speed");
+
+const b=button("START TEST",()=>{
 if(status==="wait"){
 clearTimeout(timer);
 status="idle";
-reactionButton.textContent=T("start");
-reactionButton.style.background="";
-info.textContent=T("early");
+b.textContent="START TEST";
+b.style.background="";
+info.textContent="Too early!";
 return;
 }
+
+if(status==="done"){
+info.textContent="Press RESTART for another attempt.";
+return;
+}
+
 if(status==="ready"){
-const ms=Math.round(performance.now()-startTime);
+const ms=Math.round(performance.now()-start);
 status="done";
-reactionButton.textContent=ms+" ms";
+b.textContent=ms+" ms";
 info.textContent="Reaction: "+ms+" ms";
 reward(ms<300?30:10,5);
 return;
 }
+
 status="wait";
-reactionButton.textContent=T("wait");
-reactionButton.style.background="#963c45";
-info.textContent=T("wait");
+b.textContent="WAIT FOR GREEN";
+b.style.background="#963c45";
+info.textContent="Get ready...";
+
 timer=setTimeout(()=>{
 status="ready";
-reactionButton.textContent=T("tap");
-reactionButton.style.background="#168a57";
-startTime=performance.now();
+b.textContent="TAP NOW!";
+b.style.background="#168a57";
+start=performance.now();
 },1500+Math.random()*3000);
 },"btn primary wide");
 
-reactionButton.style.height="150px";
-reactionButton.style.fontSize="24px";
-area().append(
-info,reactionButton,
-btn(T("restart"),()=>openGame(5),"btn wide")
-);
+b.style.height="160px";
+b.style.fontSize="24px";
+
+area().append(info,b,
+button("RESTART",()=>openGame(4),"btn wide"));
 }
 
-/* WORD SCRAMBLE */
-
-const words=[
+const WORDS=[
 "CAPTAIN","ENGINE","ANCHOR","VESSEL","CARGO",
 "SAFETY","MARINE","OCEAN","PILOT","TANKER",
 "PUMP","BOILER","VALVE","BRIDGE","DECK",
@@ -1001,25 +1333,28 @@ const words=[
 ];
 
 function wordGame(){
-const word=words[Math.floor(Math.random()*words.length)];
-let scrambled=word;
-for(let i=0;i<20&&scrambled===word;i++){
-scrambled=shuffle(word.split("")).join("");
-}
-let done=false;
-const input=create("input");
-input.placeholder=T("answer");
-const feedback=create("div");
+const word=WORDS[Math.floor(Math.random()*WORDS.length)];
+let mixed=word;
 
-const check=btn(T("check"),()=>{
+for(let i=0;i<20&&mixed===word;i++){
+mixed=shuffle(word.split("")).join("");
+}
+
+let done=false;
+const input=el("input",undefined,"input");
+input.placeholder="Unscramble the word";
+const feedback=el("div");
+
+const check=button("CHECK WORD",()=>{
 if(done)return;
+feedback.className="feedback";
+
 if(input.value.trim().toUpperCase()===word){
 done=true;
 reward(15,5);
-feedback.textContent=T("correct")+" +15 XP";
+feedback.textContent="Correct! +15 XP";
 check.disabled=true;
-}else feedback.textContent=T("wrong");
-feedback.className="feedback";
+}else feedback.textContent="Try again!";
 },"btn primary wide");
 
 input.addEventListener("keydown",e=>{
@@ -1027,88 +1362,86 @@ if(e.key==="Enter")check.click();
 });
 
 area().replaceChildren(
-create("h2",scrambled,"orange"),
-input,check,feedback,
-btn(T("next"),wordGame,"btn wide")
+el("h2",mixed),input,check,feedback,
+button("NEXT WORD",wordGame,"btn wide")
 );
 }
-
-/* TIC TAC TOE */
 
 function ticGame(){
 const board=Array(9).fill("");
 let turn="X",done=false;
-const info=create("h3","Turn: X");
-const grid=create("div",undefined,"grid3");
+
+const info=el("h3","Player X turn");
+const grid=el("div",undefined,"grid3");
+
 const lines=[
 [0,1,2],[3,4,5],[6,7,8],
 [0,3,6],[1,4,7],[2,5,8],
 [0,4,8],[2,4,6]
 ];
 
-board.forEach((_,index)=>{
-const tile=btn("",()=>{
-if(done||board[index])return;
-board[index]=turn;
-tile.textContent=turn;
-tile.disabled=true;
+board.forEach((_,i)=>{
+const b=button("",()=>{
+if(done||board[i])return;
+board[i]=turn;
+b.textContent=turn;
+b.disabled=true;
 
-if(lines.some(line=>line.every(i=>board[i]===turn))){
+if(lines.some(line=>line.every(x=>board[x]===turn))){
 done=true;
-info.textContent=T("win")+" "+turn;
+info.textContent="🏆 PLAYER "+turn+" WINS!";
 reward(20,5);
-return;
-}
-if(board.every(Boolean)){
+}else if(board.every(Boolean)){
 done=true;
-info.textContent=T("draw");
-return;
-}
+info.textContent="DRAW!";
+}else{
 turn=turn==="X"?"O":"X";
-info.textContent="Turn: "+turn;
+info.textContent="Player "+turn+" turn";
+}
 },"tile");
-grid.append(tile);
+grid.append(b);
 });
 
 area().append(info,grid,
-btn(T("restart"),()=>openGame(7),"btn wide"));
+button("NEW MATCH",()=>openGame(6),"btn primary wide"));
 }
-
-/* ROCK PAPER SCISSORS */
 
 function rpsGame(){
 const symbols=["✊","✋","✌️"];
-const info=create("h3","Choose your move");
-const grid=create("div",undefined,"grid3");
+const info=el("h3","Choose your move");
+const grid=el("div",undefined,"grid3");
 
-symbols.forEach((symbol,index)=>{
-grid.append(btn(symbol,()=>{
-const computer=Math.floor(Math.random()*3);
-const draw=index===computer;
-const win=!draw&&(index-computer+3)%3===1;
+symbols.forEach((symbol,i)=>{
+grid.append(button(symbol,()=>{
+const c=Math.floor(Math.random()*3);
+const win=(i-c+3)%3===1;
+
 info.textContent=
-symbols[index]+" vs "+symbols[computer]+" - "+
-(draw?T("draw"):win?T("win"):T("lose"));
+`${symbols[i]} vs ${symbols[c]} · ${
+i===c?"DRAW":win?"YOU WIN":"YOU LOSE"
+}`;
+
 if(win)reward(10,3);
 },"tile"));
 });
+
 area().append(info,grid);
 }
-
-/* 2048 */
 
 function game2048(){
 const board=Array(16).fill(0);
 let done=false,reached=false;
-const grid=create("div",undefined,"grid4");
-const info=create("p","Use arrows or buttons");
-const controls=create("div",undefined,"grid4");
+
+const grid=el("div",undefined,"grid4");
+const info=el("h3","2048 Ocean Challenge");
+const controls=el("div",undefined,"grid4");
 
 function spawn(){
 const empty=board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
-if(!empty.length)return;
+if(empty.length){
 board[empty[Math.floor(Math.random()*empty.length)]]=
 Math.random()<.9?2:4;
+}
 }
 
 function canMove(){
@@ -1122,30 +1455,37 @@ return false;
 
 function draw(){
 grid.replaceChildren();
-board.forEach(value=>{
-const tile=create("div",value?String(value):"","tile");
-tile.style.background=value?"#ff982f":"#235474";
-tile.style.color=value?"#14263b":"white";
+
+board.forEach(v=>{
+const tile=el("div",v?String(v):"","tile");
+tile.style.background=v?"#ff982f":"#235474";
+tile.style.color=v?"#14263b":"white";
 tile.style.fontSize="clamp(13px,4vw,24px)";
 grid.append(tile);
 });
+
 if(!reached&&board.some(v=>v>=2048)){
 reached=true;
 reward(200,100);
-info.textContent="🏆 2048!";
-}
-if(!canMove()){done=true;info.textContent="GAME OVER";}
+info.textContent="🏆 2048 REACHED!";
 }
 
-function move(direction){
+if(!canMove()){
+done=true;
+info.textContent="GAME OVER";
+}
+}
+
+function move(d){
 if(done)return;
 const old=board.join(",");
 
 for(let i=0;i<4;i++){
 let ids;
-if(direction===1)ids=[0,1,2,3].map(x=>i*4+x);
-else if(direction===2)ids=[3,2,1,0].map(x=>i*4+x);
-else if(direction===0)ids=[0,1,2,3].map(x=>x*4+i);
+
+if(d===1)ids=[0,1,2,3].map(x=>i*4+x);
+else if(d===2)ids=[3,2,1,0].map(x=>i*4+x);
+else if(d===0)ids=[0,1,2,3].map(x=>x*4+i);
 else ids=[3,2,1,0].map(x=>x*4+i);
 
 const values=ids.map(id=>board[id]).filter(Boolean);
@@ -1159,6 +1499,7 @@ reward(value);
 j++;
 }else merged.push(values[j]);
 }
+
 while(merged.length<4)merged.push(0);
 ids.forEach((id,j)=>board[id]=merged[j]);
 }
@@ -1170,7 +1511,7 @@ draw();
 [
 ["⬆️",0],["⬅️",1],["➡️",2],["⬇️",3]
 ].forEach(([symbol,d])=>{
-controls.append(btn(symbol,()=>move(d),"btn"));
+controls.append(button(symbol,()=>move(d)));
 });
 
 function onKey(e){
@@ -1178,7 +1519,8 @@ const directions={
 ArrowUp:0,ArrowLeft:1,ArrowRight:2,ArrowDown:3
 };
 const d=directions[e.key];
-if(d!==undefined&&activeGame===9){
+
+if(d!==undefined&&activeGame===8){
 e.preventDefault();
 move(d);
 }
@@ -1187,254 +1529,69 @@ move(d);
 document.addEventListener("keydown",onKey);
 cleanup=()=>document.removeEventListener("keydown",onKey);
 
-area().append(grid,info,controls,
-btn(T("restart"),()=>openGame(9),"btn wide"));
+area().append(
+info,grid,
+el("p","Use arrow keys or buttons","muted"),
+controls,
+button("NEW GAME",()=>openGame(8),"btn primary wide")
+);
+
 spawn();
 spawn();
 draw();
 }
 
-/* SEA BATTLE */
+function numberGame(){
+const target=1+Math.floor(Math.random()*100);
+let tries=0,done=false;
 
-function seaBattle(){
-const ships=new Set();
-while(ships.size<5)ships.add(Math.floor(Math.random()*25));
-
-let shots=0,hits=0;
-const grid=create("div",undefined,"grid4");
-grid.style.gridTemplateColumns="repeat(5,minmax(0,1fr))";
-const info=create("p","Find 5 hidden ships in 15 shots.");
-
-for(let i=0;i<25;i++){
-const cell=btn("🌊",()=>{
-if(cell.disabled)return;
-cell.disabled=true;
-shots++;
-
-if(ships.has(i)){
-hits++;
-cell.textContent="🚢";
-cell.classList.add("correct");
-beep(750);
-}else cell.textContent="💦";
-
-info.textContent=`Ships: ${hits}/5 | Shots: ${shots}/15`;
-
-if(hits===5||shots>=15){
-grid.querySelectorAll("button").forEach(b=>b.disabled=true);
-info.textContent=hits===5?"🏆 Fleet found! +60 XP":"Mission over!";
-if(hits===5)reward(60,30);
-}
-},"tile");
-grid.append(cell);
-}
-
-area().append(info,grid,
-btn(T("restart"),()=>openGame(10),"btn wide"));
-}
-
-/* SUDOKU 4x4 */
-
-function sudokuGame(){
-const base=[
-[1,2,3,4],
-[3,4,1,2],
-[2,1,4,3],
-[4,3,2,1]
-];
-
-const digits=shuffle([1,2,3,4]);
-const solution=base.map(row=>row.map(v=>digits[v-1]));
-const puzzle=solution.map(row=>[...row]);
-
-shuffle([...Array(16).keys()]).slice(0,8).forEach(i=>{
-puzzle[Math.floor(i/4)][i%4]=0;
-});
-
-const grid=create("div",undefined,"grid4");
-const info=create("p","Completează cu numere de la 1 la 4.");
-const inputs=[];
-
-for(let r=0;r<4;r++){
-for(let c=0;c<4;c++){
-const value=puzzle[r][c];
-const input=create("input");
+const input=el("input",undefined,"input");
 input.type="number";
-input.min=1;
-input.max=4;
-input.value=value||"";
-input.disabled=!!value;
-input.style.textAlign="center";
-input.style.margin="0";
-input.style.padding="8px";
-input.style.aspectRatio="1";
-grid.append(input);
-inputs.push(input);
-}
-}
+input.min="1";
+input.max="100";
+input.placeholder="Number from 1 to 100";
 
-const check=btn(T("check"),()=>{
-const values=inputs.map(x=>Number(x.value));
-const correct=values.every((v,i)=>
-v===solution[Math.floor(i/4)][i%4]
-);
+const feedback=el("div");
 
-if(correct){
-info.textContent="🏆 Sudoku solved! +50 XP";
-reward(50,20);
-check.disabled=true;
-}else info.textContent=T("wrong");
-},"btn primary wide");
+const check=button("CHECK NUMBER",()=>{
+if(done)return;
 
-area().append(info,grid,check,
-btn(T("restart"),()=>openGame(11),"btn wide"));
-}
+const n=Number(input.value);
+feedback.className="feedback";
 
-/* SNAKE OCEAN */
-
-function snakeGame(){
-let body=[42,41,40];
-let food=60,dir=1,next=1,alive=true,score=0,timer=null;
-
-const grid=create("div",undefined,"grid4");
-grid.style.gridTemplateColumns="repeat(10,minmax(0,1fr))";
-grid.style.gap="3px";
-
-const info=create("p","Eat the oranges!");
-const controls=create("div",undefined,"grid4");
-
-function spawnFood(){
-const empty=[...Array(100).keys()].filter(i=>!body.includes(i));
-food=empty.length?empty[Math.floor(Math.random()*empty.length)]:-1;
-}
-
-function draw(){
-grid.replaceChildren();
-for(let i=0;i<100;i++){
-const cell=create(
-"div",
-i===food?"🍊":body.includes(i)?"🟦":"",
-"tile"
-);
-cell.style.fontSize="clamp(7px,2vw,15px)";
-cell.style.borderRadius="4px";
-cell.style.background=body.includes(i)?"#ff982f":"#123753";
-grid.append(cell);
-}
-}
-
-function step(){
-if(!alive)return;
-dir=next;
-
-const head=body[0];
-const r=Math.floor(head/10),c=head%10;
-const nr=r+(dir===10?1:dir===-10?-1:0);
-const nc=c+(dir===1?1:dir===-1?-1:0);
-const newHead=nr*10+nc;
-const eat=newHead===food;
-
-if(nr<0||nr>9||nc<0||nc>9||
-body.slice(0,eat?undefined:-1).includes(newHead)){
-alive=false;
-clearInterval(timer);
-info.textContent="Game over! Score: "+score;
+if(!input.value.trim()||!Number.isInteger(n)||n<1||n>100){
+feedback.textContent="Enter an integer from 1 to 100.";
 return;
 }
 
-body.unshift(newHead);
-if(eat){
-score++;
-reward(5,2);
-spawnFood();
-beep(650);
-}else body.pop();
+tries++;
 
-info.textContent="🍊 Score: "+score;
-draw();
+if(n===target){
+done=true;
+reward(30,10);
+feedback.textContent="🏆 YOU FOUND IT! Attempts: "+tries;
+check.disabled=true;
+}else{
+feedback.textContent=n<target?"TOO LOW!":"TOO HIGH!";
 }
-
-function setDirection(d){
-if(d!==-dir)next=d;
-}
-
-[
-["⬆️",-10],["⬅️",-1],["➡️",1],["⬇️",10]
-].forEach(([symbol,d])=>{
-controls.append(btn(symbol,()=>setDirection(d),"btn"));
-});
-
-function onKey(e){
-const directions={
-ArrowUp:-10,ArrowDown:10,ArrowLeft:-1,ArrowRight:1
-};
-const d=directions[e.key];
-if(d!==undefined){
-e.preventDefault();
-setDirection(d);
-}
-}
-
-document.addEventListener("keydown",onKey);
-cleanup=()=>{
-clearInterval(timer);
-document.removeEventListener("keydown",onKey);
-};
-
-area().append(info,grid,controls,
-btn(T("restart"),()=>openGame(12),"btn wide"));
-
-spawnFood();
-draw();
-timer=setInterval(step,250);
-}
-
-/* LUCKY WHEEL */
-
-function luckyWheel(){
-const prizes=[0,10,20,30,50,100,200,500];
-let used=false,timer=null;
-
-cleanup=()=>clearInterval(timer);
-
-const display=create("div","🎡","reel");
-const info=create("p","Spin the virtual prize wheel.");
-
-const spin=btn("🎡 SPIN",()=>{
-if(used)return;
-used=true;
-spin.disabled=true;
-
-let ticks=0;
-timer=setInterval(()=>{
-display.textContent="🪙 "+
-prizes[Math.floor(Math.random()*prizes.length)];
-
-ticks++;
-
-if(ticks>=18){
-clearInterval(timer);
-const prize=prizes[Math.floor(Math.random()*prizes.length)];
-display.textContent="🪙 "+prize;
-state.coins+=prize;
-persist();
-info.textContent=prize
-?"You won "+prize+" virtual coins!"
-:"No prize this spin.";
-beep(850);
-}
-},75);
 },"btn primary wide");
 
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter")check.click();
+});
+
 area().append(
-display,info,spin,
-btn(T("restart"),()=>openGame(13),"btn wide")
+el("h2","Find the secret number"),
+input,check,feedback,
+button("NEW NUMBER",()=>openGame(9),"btn wide")
 );
 }
 
 /* START */
 
-renderHome();
+renderCards("featuredGames",[1,0,2,4,8,5]);
+renderCards("allGames",[0,1,2,3,4,5,6,7,8,9]);
+dashboard();
 
 </script>
 </body>
