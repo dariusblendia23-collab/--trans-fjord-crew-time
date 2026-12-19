@@ -1,2053 +1,1438 @@
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071a31">
-<title>TRANS FJORD CREW TIME 5.0</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182c">
+<title>TRANS FJORD CREW TIME 6.0</title>
 <style>
-:root {
-  --bg:#07182c;
-  --card:#102e4a;
-  --card2:#194463;
-  --orange:#ff982f;
-  --white:#f3f8ff;
-  --muted:#a8bfd0;
-  --green:#35d49b;
-  --red:#ff7474;
+:root{
+--bg:#07182c;
+--card:#123653;
+--card2:#194766;
+--orange:#ff982f;
+--white:#f4f9ff;
+--muted:#a8bfd0;
+--green:#38d49b;
+--red:#ff7474;
 }
-
-* {
-  box-sizing:border-box;
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#174566,#07182c 65%);
+color:var(--white);
+font-family:Arial,sans-serif;
+min-height:100vh;
 }
-
-body {
-  margin:0;
-  background:radial-gradient(
-    ellipse at top,
-    #174566,
-    #07182c 65%
-  );
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;color:white}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{
+outline:3px solid var(--orange);
 }
-
-button,input,select {
-  font:inherit;
+.container{max-width:900px;margin:auto;padding:16px}
+header{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;padding:15px 0 25px;
 }
-
-button {
-  cursor:pointer;
-  border:0;
-  color:white;
+.logo{font-size:25px;font-weight:900}
+.logo span{color:var(--orange)}
+.subtitle{font-size:11px;letter-spacing:2px;color:var(--muted)}
+input,select{
+background:#081e33;border:1px solid #37617d;
+border-radius:12px;padding:13px;color:white;
+width:100%;margin:7px 0;
 }
-
-button:disabled {
-  opacity:.6;
-  cursor:default;
+#language{width:135px}
+.hero{
+background:linear-gradient(125deg,#20587a,#0d2947);
+border:1px solid #3a6c89;border-radius:23px;
+padding:24px;margin-bottom:16px;
 }
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline:3px solid var(--orange);
+.hero h1{font-size:30px;margin:5px 0 10px}
+.hero p{color:#d5e3ed}
+.card{
+background:linear-gradient(145deg,#123653,#0d2944);
+border:1px solid #315b78;border-radius:19px;
+padding:18px;margin-bottom:15px;
 }
-
-.container {
-  max-width:850px;
-  margin:auto;
-  padding:16px;
+h2{font-size:21px;margin:0 0 15px}
+h3{font-size:18px}
+p{line-height:1.5}
+.small{color:var(--muted);font-size:13px}
+.orange{color:var(--orange)}
+.btn{
+background:#245375;border:1px solid #3e7394;
+border-radius:12px;padding:13px 17px;font-weight:bold;
 }
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:15px 0 25px;
+.btn:active{transform:scale(.97)}
+.primary{
+background:linear-gradient(120deg,#ffb34d,#ff8522);
+color:#14263b;border-color:#ffc170;
 }
-
-.logo {
-  font-size:25px;
-  font-weight:900;
+.wide{width:100%;margin-top:10px}
+.hidden{display:none!important}
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:10px;margin-bottom:20px;
 }
-
-.logo span {
-  color:var(--orange);
+.stat{
+background:#102e4a;border:1px solid #315b78;
+border-radius:16px;padding:16px 5px;text-align:center;
 }
-
-.subtitle {
-  font-size:11px;
-  letter-spacing:2px;
-  color:var(--muted);
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{
+display:block;color:var(--orange);
+font-size:27px;margin-top:7px;
 }
-
-select,input {
-  background:#081e33;
-  border:1px solid #37617d;
-  border-radius:12px;
-  padding:13px;
-  color:white;
-  width:100%;
-  margin:7px 0;
+.games{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;margin-bottom:20px;
 }
-
-#language {
-  width:135px;
+.game{
+background:linear-gradient(145deg,#1a4969,#0f304d);
+border:1px solid #356582;border-radius:17px;
+padding:17px;min-height:120px;text-align:left;
 }
-
-.hero {
-  background:linear-gradient(
-    125deg,
-    #20587a,
-    #0d2947
-  );
-  border:1px solid #3a6c89;
-  border-radius:23px;
-  padding:24px;
-  margin-bottom:16px;
+.game .icon{display:block;font-size:32px;margin-bottom:12px}
+.game strong{display:block;font-size:14px}
+.game small{color:var(--muted);font-size:12px}
+.answers{display:grid;gap:10px}
+.answer{
+background:#204762;border:1px solid #3d6b87;
+border-radius:12px;padding:14px;text-align:left;
 }
-
-.hero h1 {
-  font-size:30px;
-  margin:5px 0 10px;
+.correct{background:#12654b!important}
+.wrong{background:#8b3445!important}
+.feedback{
+background:#08243a;border-left:4px solid var(--orange);
+border-radius:10px;padding:13px;margin:13px 0;
 }
-
-.hero p {
-  color:#d5e3ed;
+.progress{
+height:9px;background:#09243b;border-radius:20px;
+overflow:hidden;margin:15px 0;
 }
-
-.card {
-  background:linear-gradient(
-    145deg,
-    #123653,
-    #0d2944
-  );
-  border:1px solid #315b78;
-  border-radius:19px;
-  padding:18px;
-  margin-bottom:15px;
+.progress div{height:100%;background:var(--orange)}
+.grid3{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
 }
-
-h2 {
-  font-size:21px;
-  margin:0 0 15px;
+.grid4{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
 }
-
-h3 {
-  font-size:18px;
+.tile{
+aspect-ratio:1;background:#235474;
+border:1px solid #44738f;border-radius:12px;
+display:grid;place-items:center;
+font-size:clamp(17px,5vw,30px);font-weight:bold;
 }
-
-p {
-  line-height:1.5;
+.reels{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:10px;margin:20px 0;
 }
-
-.small {
-  color:var(--muted);
-  font-size:13px;
+.reel{
+background:linear-gradient(#fff8ee,#e5edf4);
+color:#142b41;border:4px solid var(--orange);
+border-radius:15px;height:110px;
+display:grid;place-items:center;font-size:50px;
 }
-
-.orange {
-  color:var(--orange);
+.spinning{animation:shake .15s infinite alternate}
+@keyframes shake{
+from{transform:translateY(-4px)}
+to{transform:translateY(4px)}
 }
-
-.btn {
-  background:#245375;
-  border:1px solid #3e7394;
-  border-radius:12px;
-  padding:13px 17px;
-  font-weight:bold;
+.paytable{
+display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
 }
-
-.btn:active {
-  transform:scale(.97);
+.paytable div{
+background:#09243b;border-radius:10px;padding:11px;font-size:13px;
 }
-
-.primary {
-  background:linear-gradient(
-    120deg,
-    #ffb34d,
-    #ff8522
-  );
-  color:#14263b;
-  border-color:#ffc170;
+.leader-row{
+display:flex;justify-content:space-between;
+padding:13px 3px;border-bottom:1px solid #315b78;
 }
-
-.wide {
-  width:100%;
-  margin-top:10px;
-}
-
-.hidden {
-  display:none!important;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-bottom:20px;
-}
-
-.stat {
-  background:#102e4a;
-  border:1px solid #315b78;
-  border-radius:16px;
-  padding:16px 5px;
-  text-align:center;
-}
-
-.stat small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.stat strong {
-  display:block;
-  color:var(--orange);
-  font-size:27px;
-  margin-top:7px;
-}
-
-.games {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-bottom:20px;
-}
-
-.game {
-  background:linear-gradient(
-    145deg,
-    #1a4969,
-    #0f304d
-  );
-  border:1px solid #356582;
-  border-radius:17px;
-  padding:17px;
-  min-height:120px;
-  text-align:left;
-}
-
-.game .icon {
-  display:block;
-  font-size:32px;
-  margin-bottom:12px;
-}
-
-.game strong {
-  display:block;
-  font-size:14px;
-}
-
-.game small {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.answers {
-  display:grid;
-  gap:10px;
-}
-
-.answer {
-  background:#204762;
-  border:1px solid #3d6b87;
-  border-radius:12px;
-  padding:14px;
-  text-align:left;
-}
-
-.correct {
-  background:#12654b!important;
-}
-
-.wrong {
-  background:#8b3445!important;
-}
-
-.feedback {
-  background:#08243a;
-  border-left:4px solid var(--orange);
-  border-radius:10px;
-  padding:13px;
-  margin:13px 0;
-}
-
-.progress {
-  height:9px;
-  background:#09243b;
-  border-radius:20px;
-  overflow:hidden;
-  margin:15px 0;
-}
-
-.progress div {
-  height:100%;
-  background:var(--orange);
-}
-
-.grid3 {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px;
-}
-
-.grid4 {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;
-}
-
-.tile {
-  aspect-ratio:1;
-  background:#235474;
-  border:1px solid #44738f;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  font-size:clamp(17px,5vw,30px);
-  font-weight:bold;
-}
-
-.reels {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:20px 0;
-}
-
-.reel {
-  background:linear-gradient(
-    #fff8ee,
-    #e5edf4
-  );
-  color:#142b41;
-  border:4px solid var(--orange);
-  border-radius:15px;
-  height:110px;
-  display:grid;
-  place-items:center;
-  font-size:50px;
-}
-
-.spinning {
-  animation:shake .15s infinite alternate;
-}
-
-@keyframes shake {
-  from {transform:translateY(-4px)}
-  to {transform:translateY(4px)}
-}
-
-.paytable {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:8px;
-}
-
-.paytable div {
-  background:#09243b;
-  border-radius:10px;
-  padding:11px;
-  font-size:13px;
-}
-
-.leader-row {
-  display:flex;
-  justify-content:space-between;
-  padding:13px 3px;
-  border-bottom:1px solid #315b78;
-}
-
-.notice {
-  color:var(--green);
-  font-size:13px;
-  min-height:20px;
-}
-
-footer {
-  text-align:center;
-  color:#829db0;
-  padding:30px;
-  font-size:11px;
-}
-
-@media(max-width:400px) {
-  .logo {font-size:19px}
-  .hero h1 {font-size:25px}
-  .game {padding:12px}
-  .reel {height:85px;font-size:38px}
-  .stat strong {font-size:22px}
+.notice{color:var(--green);font-size:13px;min-height:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+footer{text-align:center;color:#829db0;padding:30px;font-size:11px}
+@media(max-width:400px){
+.logo{font-size:19px}
+.hero h1{font-size:25px}
+.game{padding:12px}
+.reel{height:85px;font-size:38px}
+.stat strong{font-size:22px}
 }
 </style>
 </head>
-
 <body>
-
 <div class="container">
 
 <header>
-  <div>
-    <div class="logo">⚓ TRANS <span>FJORD</span></div>
-    <div class="subtitle">CREW TIME 5.0</div>
-  </div>
-
-  <select id="language">
-    <option value="ro">🇷🇴 Română</option>
-    <option value="en">🇬🇧 English</option>
-    <option value="tl">🇵🇭 Filipino</option>
-    <option value="hr">🇭🇷 Hrvatski</option>
-    <option value="pl">🇵🇱 Polski</option>
-  </select>
+<div>
+<div class="logo">⚓ TRANS <span>FJORD</span></div>
+<div class="subtitle">CREW TIME 6.0 ULTIMATE</div>
+</div>
+<select id="language">
+<option value="ro">🇷🇴 Română</option>
+<option value="en">🇬🇧 English</option>
+<option value="tl">🇵🇭 Filipino</option>
+<option value="hr">🇭🇷 Hrvatski</option>
+<option value="pl">🇵🇱 Polski</option>
+</select>
 </header>
 
 <section id="home">
-
 <div class="hero">
-  <div class="subtitle">WELCOME ON BOARD</div>
-  <h1 id="welcome">Bine ai venit la bord!</h1>
-  <p id="description">
-    Antrenament, jocuri și distracție pentru echipaj.
-  </p>
-
-  <input id="playerName"
-         placeholder="Numele tău"
-         maxlength="32">
-
-  <button class="btn primary wide" id="saveProfile">
-    Salvează profilul
-  </button>
-
-  <p id="profileNotice" class="notice"></p>
+<div class="subtitle">WELCOME ON BOARD</div>
+<h1 id="welcome">Bine ai venit la bord!</h1>
+<p id="description">Antrenament, jocuri și distracție pentru echipaj.</p>
+<input id="playerName" placeholder="Numele tău" maxlength="32">
+<button class="btn primary wide" id="saveProfile">Salvează profilul</button>
+<p id="profileNotice" class="notice"></p>
 </div>
 
 <div class="stats">
-  <div class="stat">
-    <small id="pointsLabel">PUNCTE</small>
-    <strong id="points">0</strong>
-  </div>
-
-  <div class="stat">
-    <small id="coinsLabel">MONEDE</small>
-    <strong id="coins">500</strong>
-  </div>
-
-  <div class="stat">
-    <small id="levelLabel">NIVEL</small>
-    <strong id="level">1</strong>
-  </div>
+<div class="stat"><small id="pointsLabel">PUNCTE</small><strong id="points">0</strong></div>
+<div class="stat"><small id="coinsLabel">MONEDE</small><strong id="coins">500</strong></div>
+<div class="stat"><small id="levelLabel">NIVEL</small><strong id="level">1</strong></div>
 </div>
 
 <h2 id="gamesTitle">Alege jocul</h2>
 <div id="gamesMenu" class="games"></div>
 
 <div class="card">
-  <h2>🎁 Bonus zilnic</h2>
-  <p class="small">
-    Primește 200 de monede virtuale în fiecare zi.
-  </p>
-  <button id="dailyBonus" class="btn primary wide">
-    PRIMEȘTE BONUS
-  </button>
-  <p id="bonusMessage" class="notice"></p>
+<h2>🎁 Bonus zilnic</h2>
+<p class="small">Primește 200 de monede virtuale în fiecare zi.</p>
+<button id="dailyBonus" class="btn primary wide">PRIMEȘTE BONUS</button>
+<p id="bonusMessage" class="notice"></p>
 </div>
 
 <div class="card">
-  <h2>🏅 Realizări</h2>
-  <div id="achievements"></div>
+<h2>🏅 Realizări</h2>
+<div id="achievements"></div>
+<div class="row">
+<button id="exportSave" class="btn">⬇ Export progres</button>
+<label class="btn" style="cursor:pointer">
+⬆ Import progres
+<input id="importSave" type="file" accept=".json" style="display:none">
+</label>
 </div>
-
+<button id="soundToggle" class="btn wide">🔇 Sunet oprit</button>
+</div>
 </section>
 
 <section id="gameScreen" class="hidden">
-  <button id="backButton" class="btn">
-    ← Acasă
-  </button>
-
-  <div class="card">
-    <h2 id="gameTitle"></h2>
-    <div id="gameArea"></div>
-  </div>
+<button id="backButton" class="btn">← Acasă</button>
+<div class="card">
+<h2 id="gameTitle"></h2>
+<div id="gameArea"></div>
+</div>
 </section>
 
 <section id="leaderScreen" class="hidden">
-  <button id="leaderBack" class="btn">
-    ← Acasă
-  </button>
-
-  <div class="card">
-    <h2>🏆 Clasament local</h2>
-    <div id="leaderArea"></div>
-    <p class="small">
-      Scorurile sunt salvate pe acest dispozitiv.
-    </p>
-  </div>
+<button id="leaderBack" class="btn">← Acasă</button>
+<div class="card">
+<h2>🏆 Clasament local</h2>
+<div id="leaderArea"></div>
+<p class="small">Scorurile sunt salvate pe acest dispozitiv.</p>
+</div>
 </section>
 
-<footer>
-⚓ TRANS FJORD CREW TIME 5.0 • 2026
-</footer>
-
+<footer>⚓ TRANS FJORD CREW TIME 6.0 • VIRTUAL COINS ONLY</footer>
 </div>
 
 <script>
 "use strict";
 
-/* =================================
-   ELEMENTS AND STORAGE
-================================= */
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-
-function create(tag,text,cls) {
-  const e=document.createElement(tag);
-  if(text!==undefined)e.textContent=text;
-  if(cls)e.className=cls;
-  return e;
+function create(tag,text,cls){
+const e=document.createElement(tag);
+if(text!==undefined)e.textContent=text;
+if(cls)e.className=cls;
+return e;
 }
 
-function btn(text,action,cls="btn") {
-  const b=create("button",text,cls);
-  b.type="button";
-  b.addEventListener("click",action);
-  return b;
+function btn(text,action,cls="btn"){
+const b=create("button",text,cls);
+b.type="button";
+b.addEventListener("click",action);
+return b;
 }
 
-function load(key,defaultValue) {
-  try {
-    const value=localStorage.getItem(key);
-    return value===null
-      ? defaultValue
-      : JSON.parse(value);
-  } catch {
-    return defaultValue;
-  }
+function load(key,def){
+try{
+const value=localStorage.getItem(key);
+return value===null?def:JSON.parse(value);
+}catch{return def;}
 }
 
-function save(key,value) {
-  try {
-    localStorage.setItem(key,JSON.stringify(value));
-  } catch {}
+function save(key,value){
+try{localStorage.setItem(key,JSON.stringify(value));}catch{}
 }
 
 const defaults={
-  name:"",
-  points:0,
-  coins:500,
-  games:0,
-  wins:0,
-  bonus:"",
-  leaderboard:{}
+name:"",points:0,coins:500,games:0,wins:0,
+bonus:"",leaderboard:{}
 };
 
-let state=load("TF5_DATA",null);
+let state=load("TF6_DATA",null);
+if(!state||typeof state!=="object")state={...defaults};
 
-if(!state || typeof state!=="object") {
-  state={...defaults};
+for(const key in defaults){
+if(state[key]===undefined)state[key]=defaults[key];
 }
 
-for(const key in defaults) {
-  if(state[key]===undefined) {
-    state[key]=defaults[key];
-  }
+for(const key of ["points","coins","games","wins"]){
+const n=Number(state[key]);
+state[key]=Number.isFinite(n)?Math.max(0,Math.floor(n)):defaults[key];
 }
 
-if(!state.leaderboard ||
-   typeof state.leaderboard!=="object") {
-  state.leaderboard={};
+if(!state.leaderboard||typeof state.leaderboard!=="object"){
+state.leaderboard={};
 }
 
-for(const key of ["points","coins","games","wins"]) {
-  const n=Number(state[key]);
-  state[key]=Number.isFinite(n)
-    ? Math.max(0,Math.floor(n))
-    : defaults[key];
-}
-
-let language=load("TF5_LANG","ro");
+let language=load("TF6_LANG","ro");
 let activeGame=-1;
 let cleanup=()=>{};
-
-/* =================================
-   LANGUAGE SYSTEM
-================================= */
+let soundEnabled=false;
 
 const translations={
 ro:{
-  welcome:"Bine ai venit la bord!",
-  description:"Antrenament, jocuri și distracție pentru echipaj.",
-  save:"Salvează profilul",
-  saved:"Profil salvat!",
-  points:"PUNCTE",
-  coins:"MONEDE",
-  level:"NIVEL",
-  games:"Alege jocul",
-  back:"← Acasă",
-  next:"Următorul",
-  restart:"Joacă din nou",
-  correct:"Corect!",
-  wrong:"Mai încearcă!",
-  win:"Ai câștigat!",
-  lose:"Ai pierdut!",
-  draw:"Egalitate!",
-  check:"Verifică",
-  answer:"Răspunsul tău",
-  start:"START",
-  wait:"Așteaptă verde!",
-  tap:"APASĂ!",
-  early:"Prea devreme!",
-  low:"Prea mic!",
-  high:"Prea mare!",
-  done:"Terminat!",
-  names:[
-    "SIRE 2.0 Academy",
-    "Ghicitori",
-    "Memory Match",
-    "Casino Deluxe",
-    "Ghicește numărul",
-    "Reaction Pro",
-    "Word Scramble",
-    "X și 0",
-    "Piatră, hârtie, foarfecă",
-    "2048",
-    "Clasament"
-  ]
+welcome:"Bine ai venit la bord!",
+description:"Antrenament, jocuri și distracție pentru echipaj.",
+save:"Salvează profilul",saved:"Profil salvat!",
+points:"PUNCTE",coins:"MONEDE",level:"NIVEL",
+games:"Alege jocul",back:"← Acasă",
+next:"Următorul",restart:"Joacă din nou",
+correct:"Corect!",wrong:"Mai încearcă!",
+win:"Ai câștigat!",lose:"Ai pierdut!",
+draw:"Egalitate!",check:"Verifică",
+answer:"Răspunsul tău",start:"START",
+wait:"Așteaptă verde!",tap:"APASĂ!",
+early:"Prea devreme!",low:"Prea mic!",
+high:"Prea mare!",done:"Terminat!",
+names:[
+"SIRE 2.0 Academy","Ghicitori","Memory Match",
+"Casino Deluxe","Ghicește numărul","Reaction Pro",
+"Word Scramble","X și 0","Piatră, hârtie, foarfecă",
+"2048","Sea Battle","Sudoku","Snake Ocean",
+"Lucky Wheel","Clasament"
+]
 },
 en:{
-  welcome:"Welcome aboard!",
-  description:"Training, games and fun for the crew.",
-  save:"Save profile",
-  saved:"Profile saved!",
-  points:"POINTS",
-  coins:"COINS",
-  level:"LEVEL",
-  games:"Choose your game",
-  back:"← Home",
-  next:"Next",
-  restart:"Play again",
-  correct:"Correct!",
-  wrong:"Try again!",
-  win:"You won!",
-  lose:"You lost!",
-  draw:"Draw!",
-  check:"Check",
-  answer:"Your answer",
-  start:"START",
-  wait:"Wait for green!",
-  tap:"TAP!",
-  early:"Too early!",
-  low:"Too low!",
-  high:"Too high!",
-  done:"Completed!",
-  names:[
-    "SIRE 2.0 Academy",
-    "Riddles",
-    "Memory Match",
-    "Casino Deluxe",
-    "Guess the Number",
-    "Reaction Pro",
-    "Word Scramble",
-    "Tic-Tac-Toe",
-    "Rock Paper Scissors",
-    "2048",
-    "Leaderboard"
-  ]
+welcome:"Welcome aboard!",
+description:"Training, games and fun for the crew.",
+save:"Save profile",saved:"Profile saved!",
+points:"POINTS",coins:"COINS",level:"LEVEL",
+games:"Choose your game",back:"← Home",
+next:"Next",restart:"Play again",
+correct:"Correct!",wrong:"Try again!",
+win:"You won!",lose:"You lost!",
+draw:"Draw!",check:"Check",
+answer:"Your answer",start:"START",
+wait:"Wait for green!",tap:"TAP!",
+early:"Too early!",low:"Too low!",
+high:"Too high!",done:"Completed!",
+names:[
+"SIRE 2.0 Academy","Riddles","Memory Match",
+"Casino Deluxe","Guess the Number","Reaction Pro",
+"Word Scramble","Tic-Tac-Toe","Rock Paper Scissors",
+"2048","Sea Battle","Sudoku","Snake Ocean",
+"Lucky Wheel","Leaderboard"
+]
 }
 };
 
-translations.tl={
-  ...translations.en,
-  welcome:"Maligayang pagdating!",
-  save:"I-save ang profile",
-  points:"PUNTOS",
-  coins:"BARYA"
-};
-
-translations.hr={
-  ...translations.en,
-  welcome:"Dobro došli na brod!",
-  save:"Spremi profil",
-  points:"BODOVI",
-  coins:"NOVČIĆI"
-};
-
-translations.pl={
-  ...translations.en,
-  welcome:"Witamy na pokładzie!",
-  save:"Zapisz profil",
-  points:"PUNKTY",
-  coins:"MONETY"
-};
+translations.tl={...translations.en,welcome:"Maligayang pagdating!",save:"I-save ang profile",points:"PUNTOS",coins:"BARYA"};
+translations.hr={...translations.en,welcome:"Dobro došli na brod!",save:"Spremi profil",points:"BODOVI",coins:"NOVČIĆI"};
+translations.pl={...translations.en,welcome:"Witamy na pokładzie!",save:"Zapisz profil",points:"PUNKTY",coins:"MONETY"};
 
 if(!translations[language])language="ro";
 
-function T(key) {
-  return translations[language][key] ??
-         translations.en[key];
+function T(key){
+return translations[language][key]??translations.en[key];
 }
 
-/* =================================
-   PLAYER SYSTEM
-================================= */
-
-function persist() {
-  save("TF5_DATA",state);
-  updateStats();
+function persist(){
+save("TF6_DATA",state);
+updateStats();
 }
 
-function updateStats() {
-  $("points").textContent=state.points;
-  $("coins").textContent=state.coins;
-  $("level").textContent=
-    Math.floor(state.points/200)+1;
+function updateStats(){
+$("points").textContent=state.points.toLocaleString();
+$("coins").textContent=state.coins.toLocaleString();
+$("level").textContent=Math.floor(state.points/200)+1;
 }
 
-function reward(points,coins=0) {
-  state.points+=points;
-  state.coins+=coins;
-  state.wins++;
-
-  const name=state.name||"Crew member";
-
-  state.leaderboard[name]=Math.max(
-    Number(state.leaderboard[name])||0,
-    state.points
-  );
-
-  persist();
+function reward(points,coins=0){
+state.points+=points;
+state.coins+=coins;
+state.wins++;
+const name=state.name||"Crew member";
+state.leaderboard[name]=Math.max(
+Number(state.leaderboard[name])||0,state.points
+);
+persist();
 }
 
-function spend(amount) {
-  if(state.coins<amount)return false;
-  state.coins-=amount;
-  persist();
-  return true;
+function spend(amount){
+if(state.coins<amount)return false;
+state.coins-=amount;
+persist();
+return true;
 }
 
-function updateAchievements() {
-  const box=$("achievements");
-  box.replaceChildren();
-
-  const list=[
-    [state.games>=1,"🎮 First Voyage"],
-    [state.wins>=5,"⭐ Rising Star"],
-    [state.points>=500,"🏅 500 XP"],
-    [state.points>=2000,"🏆 2000 XP"]
-  ];
-
-  list.forEach(([unlocked,name])=>{
-    const p=create(
-      "p",
-      (unlocked?"✅ ":"🔒 ")+name
-    );
-    box.append(p);
-  });
+function updateAchievements(){
+const box=$("achievements");
+box.replaceChildren();
+[
+[state.games>=1,"🎮 First Voyage"],
+[state.wins>=5,"⭐ Rising Star"],
+[state.points>=500,"🏅 500 XP"],
+[state.points>=2000,"🏆 2000 XP"]
+].forEach(([ok,name])=>{
+box.append(create("p",(ok?"✅ ":"🔒 ")+name));
+});
 }
-
-/* =================================
-   NAVIGATION
-================================= */
 
 const icons=[
-  "⚓","🧩","🃏","🎰","🔢",
-  "⚡","🔤","❌","✊","🧠","🏆"
+"⚓","🧩","🃏","🎰","🔢","⚡","🔤",
+"❌","✊","🧠","🚢","🔲","🐍","🎡","🏆"
 ];
 
-function renderHome() {
-  $("language").value=language;
-  $("welcome").textContent=T("welcome");
-  $("description").textContent=T("description");
-  $("saveProfile").textContent=T("save");
-  $("pointsLabel").textContent=T("points");
-  $("coinsLabel").textContent=T("coins");
-  $("levelLabel").textContent=T("level");
-  $("gamesTitle").textContent=T("games");
-  $("backButton").textContent=T("back");
-  $("leaderBack").textContent=T("back");
-  $("playerName").value=state.name;
+function renderHome(){
+$("language").value=language;
+$("welcome").textContent=T("welcome");
+$("description").textContent=T("description");
+$("saveProfile").textContent=T("save");
+$("pointsLabel").textContent=T("points");
+$("coinsLabel").textContent=T("coins");
+$("levelLabel").textContent=T("level");
+$("gamesTitle").textContent=T("games");
+$("backButton").textContent=T("back");
+$("leaderBack").textContent=T("back");
+$("playerName").value=state.name;
 
-  const menu=$("gamesMenu");
-  menu.replaceChildren();
+const menu=$("gamesMenu");
+menu.replaceChildren();
 
-  T("names").forEach((name,index)=>{
-    const b=btn(
-      "",
-      ()=>index===10
-        ? showLeaderboard()
-        : openGame(index),
-      "game"
-    );
+T("names").forEach((name,index)=>{
+const b=btn("",()=>index===14?showLeaderboard():openGame(index),"game");
+b.append(create("span",icons[index],"icon"),create("strong",name));
+menu.append(b);
+});
 
-    b.append(
-      create("span",icons[index],"icon"),
-      create("strong",name)
-    );
-
-    menu.append(b);
-  });
-
-  updateStats();
-  updateAchievements();
+updateStats();
+updateAchievements();
 }
 
-function showScreen(id) {
-  ["home","gameScreen","leaderScreen"]
-    .forEach(section=>{
-      $(section).classList.toggle(
-        "hidden",
-        section!==id
-      );
-    });
+function showScreen(id){
+["home","gameScreen","leaderScreen"].forEach(s=>{
+$(s).classList.toggle("hidden",s!==id);
+});
 }
 
-function clearGame() {
-  cleanup();
-  cleanup=()=>{};
-  $("gameArea").replaceChildren();
+function clearGame(){
+cleanup();
+cleanup=()=>{};
+$("gameArea").replaceChildren();
 }
 
-function home() {
-  clearGame();
-  activeGame=-1;
-  showScreen("home");
-  renderHome();
+function area(){return $("gameArea");}
+
+function home(){
+clearGame();
+activeGame=-1;
+showScreen("home");
+renderHome();
 }
 
-function openGame(index) {
-  clearGame();
-  activeGame=index;
+function openGame(index){
+clearGame();
+activeGame=index;
+state.games++;
+persist();
+showScreen("gameScreen");
+$("gameTitle").textContent=icons[index]+" "+T("names")[index];
 
-  state.games++;
-  persist();
-
-  showScreen("gameScreen");
-
-  $("gameTitle").textContent=
-    icons[index]+" "+T("names")[index];
-
-  const games=[
-    sireGame,
-    riddleGame,
-    memoryGame,
-    casinoGame,
-    numberGame,
-    reactionGame,
-    wordGame,
-    ticGame,
-    rpsGame,
-    game2048
-  ];
-
-  games[index]();
-}
-
-function area() {
-  return $("gameArea");
+const games=[
+sireGame,riddleGame,memoryGame,casinoGame,
+numberGame,reactionGame,wordGame,ticGame,
+rpsGame,game2048,seaBattle,sudokuGame,
+snakeGame,luckyWheel
+];
+games[index]();
 }
 
 $("saveProfile").onclick=()=>{
-  const name=$("playerName").value.trim();
-
-  if(!name)return;
-
-  state.name=name;
-  state.leaderboard[name]=Math.max(
-    Number(state.leaderboard[name])||0,
-    state.points
-  );
-
-  persist();
-
-  $("profileNotice").textContent=T("saved");
+const name=$("playerName").value.trim();
+if(!name)return;
+state.name=name;
+state.leaderboard[name]=Math.max(
+Number(state.leaderboard[name])||0,state.points
+);
+persist();
+$("profileNotice").textContent=T("saved");
 };
 
 $("backButton").onclick=home;
 $("leaderBack").onclick=home;
 
 $("language").onchange=e=>{
-  language=e.target.value;
-  save("TF5_LANG",language);
-
-  if(activeGame>=0) {
-    openGame(activeGame);
-  } else {
-    renderHome();
-  }
+language=e.target.value;
+save("TF6_LANG",language);
+if(activeGame>=0)openGame(activeGame);
+else renderHome();
 };
-
-/* =================================
-   DAILY BONUS
-================================= */
 
 $("dailyBonus").onclick=()=>{
-  const today=new Date().toLocaleDateString("en-CA");
-
-  if(state.bonus===today) {
-    $("bonusMessage").textContent=
-      "Bonusul de astăzi a fost deja primit.";
-    return;
-  }
-
-  state.bonus=today;
-  state.coins+=200;
-  persist();
-
-  $("bonusMessage").textContent=
-    "🎁 +200 monede!";
+const d=new Date();
+const today=[d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
+if(state.bonus===today){
+$("bonusMessage").textContent="Bonusul a fost deja primit.";
+return;
+}
+state.bonus=today;
+state.coins+=200;
+persist();
+$("bonusMessage").textContent="🎁 +200 monede!";
 };
 
-/* =================================
-   LEADERBOARD
-================================= */
+function showLeaderboard(){
+clearGame();
+activeGame=-1;
+showScreen("leaderScreen");
+const box=$("leaderArea");
+box.replaceChildren();
 
-function showLeaderboard() {
-  clearGame();
-  activeGame=-1;
-  showScreen("leaderScreen");
-
-  const box=$("leaderArea");
-  box.replaceChildren();
-
-  const entries=Object.entries(state.leaderboard)
-    .filter(x=>Number.isFinite(Number(x[1])))
-    .sort((a,b)=>b[1]-a[1]);
-
-  if(!entries.length) {
-    box.append(create("p","No scores yet."));
-  }
-
-  entries.forEach(([name,score],index)=>{
-    const row=create("div",undefined,"leader-row");
-
-    row.append(
-      create("span",(index+1)+". "+name),
-      create("strong",String(score),"orange")
-    );
-
-    box.append(row);
-  });
+Object.entries(state.leaderboard)
+.filter(x=>Number.isFinite(Number(x[1])))
+.sort((a,b)=>b[1]-a[1])
+.forEach(([name,score],i)=>{
+const row=create("div",undefined,"leader-row");
+row.append(
+create("span",(i+1)+". "+name),
+create("strong",String(score),"orange")
+);
+box.append(row);
+});
 }
 
-/* =================================
-   SHUFFLE
-================================= */
-
-function shuffle(array) {
-  for(let i=array.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [array[i],array[j]]=[array[j],array[i]];
-  }
-  return array;
+function shuffle(a){
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
 }
 
-/* =================================
-   GAME 1 - SIRE ACADEMY
-================================= */
+function beep(freq=600){
+if(!soundEnabled)return;
+try{
+const C=window.AudioContext||window.webkitAudioContext;
+if(!C)return;
+const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();
+osc.frequency.value=freq;
+gain.gain.value=.04;
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime+.1);
+osc.onended=()=>ctx.close();
+}catch{}
+}
+
+$("soundToggle").onclick=()=>{
+soundEnabled=!soundEnabled;
+$("soundToggle").textContent=soundEnabled?"🔊 Sunet pornit":"🔇 Sunet oprit";
+beep();
+};
+
+$("exportSave").onclick=()=>{
+const blob=new Blob(
+[JSON.stringify(state,null,2)],
+{type:"application/json"}
+);
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="TransFjord_Save.json";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+$("importSave").onchange=async e=>{
+const file=e.target.files[0];
+if(!file)return;
+try{
+const data=JSON.parse(await file.text());
+if(!data||typeof data!=="object")throw Error();
+for(const key of ["points","coins","games","wins"]){
+if(!Number.isSafeInteger(data[key])||data[key]<0)throw Error();
+}
+if(typeof data.name!=="string"||data.name.length>32)throw Error();
+if(!data.leaderboard||typeof data.leaderboard!=="object")throw Error();
+state=data;
+persist();
+renderHome();
+$("profileNotice").textContent="Progres importat!";
+}catch{
+$("profileNotice").textContent="Fișier invalid.";
+}
+e.target.value="";
+};
+
+/* SIRE ACADEMY */
 
 const sireQuestions=[
-  ["What does PPE stand for?",
-   "Personal Protective Equipment",
-   "Portable Pump Engine",
-   "Primary Personnel Entry",
-   "Pressure Protection Equipment"],
-
-  ["What does SMS stand for?",
-   "Safety Management System",
-   "Ship Maintenance Schedule",
-   "Sea Monitoring Service",
-   "Safety Manual System"],
-
-  ["What does SOPEP relate to?",
-   "Oil pollution emergency response",
-   "Engine speed",
-   "Crew accommodation",
-   "Cargo heating"],
-
-  ["What is a near miss?",
-   "An event that could have caused harm",
-   "A completed repair",
-   "A routine inspection",
-   "A cargo document"],
-
-  ["What is the purpose of a toolbox talk?",
-   "Discuss work hazards and controls",
-   "Discuss salaries",
-   "Choose meals",
-   "Check entertainment"],
-
-  ["What is required before enclosed-space entry?",
-   "Permit, testing and safety precautions",
-   "Only a flashlight",
-   "Only gloves",
-   "Nothing"],
-
-  ["Why isolate machinery before maintenance?",
-   "To control hazardous energy",
-   "To increase RPM",
-   "To reduce paperwork",
-   "To avoid inspections"],
-
-  ["What is the purpose of a fire drill?",
-   "Practice emergency duties",
-   "Clean the deck",
-   "Test Wi-Fi",
-   "Check food"],
-
-  ["What does ISM stand for?",
-   "International Safety Management",
-   "Internal Ship Maintenance",
-   "International Sea Monitoring",
-   "Inspection Safety Manual"],
-
-  ["What should you do after discovering an oil leak?",
-   "Report and respond safely",
-   "Ignore it",
-   "Wash it overboard",
-   "Wait until port"],
-
-  ["What does MARPOL address?",
-   "Prevention of pollution from ships",
-   "Crew salaries",
-   "Shipbuilding costs",
-   "Port tourism"],
-
-  ["What does SOLAS address?",
-   "Safety of life at sea",
-   "Cargo prices",
-   "Crew uniforms",
-   "Port fees"],
-
-  ["What is the purpose of risk assessment?",
-   "Identify hazards and controls",
-   "Replace all training",
-   "Predict salaries",
-   "Choose meals"],
-
-  ["What is a muster list?",
-   "A list of emergency duties",
-   "A menu",
-   "A payroll document",
-   "A cargo invoice"],
-
-  ["What is the purpose of a lifeboat drill?",
-   "Practice emergency response",
-   "Test internet",
-   "Inspect paint",
-   "Heat cargo"],
-
-  ["What does LOTO mean?",
-   "Lockout/Tagout",
-   "Load On Tank Only",
-   "Low Oil Temperature",
-   "Local Operation Test"],
-
-  ["What should you do with defective PPE?",
-   "Report or replace it",
-   "Use it anyway",
-   "Hide it",
-   "Ignore it"],
-
-  ["Why keep escape routes clear?",
-   "For safe evacuation",
-   "For decoration",
-   "For cargo storage",
-   "To reduce noise"],
-
-  ["What should happen if permit conditions change?",
-   "Stop and reassess",
-   "Continue normally",
-   "Ignore changes",
-   "Remove warning signs"],
-
-  ["What is the purpose of a purifier?",
-   "Separate contaminants from oil",
-   "Increase engine speed",
-   "Test radios",
-   "Paint tanks"],
-
-  ["Before starting a pump, what should be checked?",
-   "Correct system line-up",
-   "Crew meal time",
-   "Cabin lights",
-   "Paint color"],
-
-  ["What is the purpose of a lookout?",
-   "Observe and report hazards",
-   "Monitor payroll",
-   "Check cabins",
-   "Inspect meals"],
-
-  ["What is a passage plan used for?",
-   "Planning safe navigation",
-   "Scheduling meals",
-   "Ordering uniforms",
-   "Testing pumps"],
-
-  ["What is the bridge watch responsible for?",
-   "Safe navigation and watchkeeping",
-   "Cabin cleaning",
-   "Food supplies",
-   "Painting"],
-
-  ["What should you do when an alarm sounds?",
-   "Follow emergency procedures",
-   "Ignore it",
-   "Disable it",
-   "Wait until tomorrow"],
-
-  ["What is a safe response to a spill?",
-   "Report and follow response procedures",
-   "Wash it into the sea",
-   "Ignore it",
-   "Hide it"],
-
-  ["What should be checked before hot work?",
-   "Authorization and fire precautions",
-   "Only the weather",
-   "Only the calendar",
-   "Nothing"],
-
-  ["Why test the atmosphere of an enclosed space?",
-   "To identify hazardous conditions",
-   "To measure ship speed",
-   "To check internet",
-   "To measure noise"],
-
-  ["What should you do with unsafe conditions?",
-   "Report them promptly",
-   "Ignore them",
-   "Hide them",
-   "Wait until next year"],
-
-  ["What is the purpose of emergency drills?",
-   "Improve emergency readiness",
-   "Replace maintenance",
-   "Increase cargo capacity",
-   "Reduce paperwork"]
+["What does PPE stand for?","Personal Protective Equipment","Portable Pump Engine","Primary Personnel Entry","Pressure Protection Equipment"],
+["What does SMS stand for?","Safety Management System","Ship Maintenance Schedule","Sea Monitoring Service","Safety Manual System"],
+["What does SOPEP relate to?","Oil pollution emergency response","Engine speed","Crew accommodation","Cargo heating"],
+["What is a near miss?","An event that could have caused harm","A completed repair","A routine inspection","A cargo document"],
+["What is the purpose of a toolbox talk?","Discuss work hazards and controls","Discuss salaries","Choose meals","Check entertainment"],
+["What is required before enclosed-space entry?","Permit, testing and safety precautions","Only a flashlight","Only gloves","Nothing"],
+["Why isolate machinery before maintenance?","To control hazardous energy","To increase RPM","To reduce paperwork","To avoid inspections"],
+["What is the purpose of a fire drill?","Practice emergency duties","Clean the deck","Test Wi-Fi","Check food"],
+["What does ISM stand for?","International Safety Management","Internal Ship Maintenance","International Sea Monitoring","Inspection Safety Manual"],
+["What should you do after discovering an oil leak?","Report and respond safely","Ignore it","Wash it overboard","Wait until port"],
+["What does MARPOL address?","Prevention of pollution from ships","Crew salaries","Shipbuilding costs","Port tourism"],
+["What does SOLAS address?","Safety of life at sea","Cargo prices","Crew uniforms","Port fees"],
+["What is the purpose of risk assessment?","Identify hazards and controls","Replace all training","Predict salaries","Choose meals"],
+["What is a muster list?","A list of emergency duties","A menu","A payroll document","A cargo invoice"],
+["What is the purpose of a lifeboat drill?","Practice emergency response","Test internet","Inspect paint","Heat cargo"],
+["What does LOTO mean?","Lockout/Tagout","Load On Tank Only","Low Oil Temperature","Local Operation Test"],
+["What should you do with defective PPE?","Report or replace it","Use it anyway","Hide it","Ignore it"],
+["Why keep escape routes clear?","For safe evacuation","For decoration","For cargo storage","To reduce noise"],
+["What should happen if permit conditions change?","Stop and reassess","Continue normally","Ignore changes","Remove warning signs"],
+["What is the purpose of a purifier?","Separate contaminants from oil","Increase engine speed","Test radios","Paint tanks"],
+["Before starting a pump, what should be checked?","Correct system line-up","Crew meal time","Cabin lights","Paint color"],
+["What is the purpose of a lookout?","Observe and report hazards","Monitor payroll","Check cabins","Inspect meals"],
+["What is a passage plan used for?","Planning safe navigation","Scheduling meals","Ordering uniforms","Testing pumps"],
+["What is the bridge watch responsible for?","Safe navigation and watchkeeping","Cabin cleaning","Food supplies","Painting"],
+["What should you do when an alarm sounds?","Follow emergency procedures","Ignore it","Disable it","Wait until tomorrow"],
+["What is a safe response to a spill?","Report and follow response procedures","Wash it into the sea","Ignore it","Hide it"],
+["What should be checked before hot work?","Authorization and fire precautions","Only the weather","Only the calendar","Nothing"],
+["Why test the atmosphere of an enclosed space?","To identify hazardous conditions","To measure ship speed","To check internet","To measure noise"],
+["What should you do with unsafe conditions?","Report them promptly","Ignore them","Hide them","Wait until next year"],
+["What is the purpose of emergency drills?","Improve emergency readiness","Replace maintenance","Increase cargo capacity","Reduce paperwork"]
 ];
 
-function sireGame() {
-  const questions=shuffle([...sireQuestions]);
+function sireGame(){
+const questions=shuffle([...sireQuestions]);
+let index=0,score=0;
 
-  let index=0;
-  let score=0;
+function show(){
+const q=questions[index];
+let answered=false;
+area().replaceChildren();
 
-  function showQuestion() {
-    const q=questions[index];
-    let answered=false;
+const progress=create("div",undefined,"progress");
+const fill=create("div");
+fill.style.width=(index/questions.length*100)+"%";
+progress.append(fill);
 
-    area().replaceChildren();
+const answers=create("div",undefined,"answers");
+const feedback=create("div");
 
-    area().append(
-      create(
-        "p",
-        `Question ${index+1} / ${questions.length}`,
-        "small"
-      )
-    );
+area().append(
+create("p",`Question ${index+1}/${questions.length}`,"small"),
+progress,create("h3",q[0]),answers,feedback
+);
 
-    const progress=create("div",undefined,"progress");
-    const fill=create("div");
+const options=shuffle(q.slice(1).map((answer,i)=>({
+answer,correct:i===0
+})));
 
-    fill.style.width=
-      (index/questions.length*100)+"%";
+options.forEach(option=>{
+const b=btn(option.answer,()=>{
+if(answered)return;
+answered=true;
 
-    progress.append(fill);
+[...answers.children].forEach(x=>x.disabled=true);
+options.forEach((o,i)=>{
+if(o.correct)answers.children[i].classList.add("correct");
+});
 
-    const answers=create("div",undefined,"answers");
-    const feedback=create("div");
-
-    area().append(
-      progress,
-      create("h3",q[0]),
-      answers,
-      feedback
-    );
-
-    const options=shuffle(
-      q.slice(1).map((answer,i)=>({
-        answer,
-        correct:i===0
-      }))
-    );
-
-    options.forEach(option=>{
-      const b=btn(
-        option.answer,
-        ()=>{
-          if(answered)return;
-          answered=true;
-
-          [...answers.children].forEach(x=>{
-            x.disabled=true;
-          });
-
-          options.forEach((o,i)=>{
-            if(o.correct) {
-              answers.children[i]
-                .classList.add("correct");
-            }
-          });
-
-          if(option.correct) {
-            score+=10;
-            reward(10,3);
-            feedback.textContent=T("correct");
-          } else {
-            b.classList.add("wrong");
-            feedback.textContent=T("wrong");
-          }
-
-          feedback.className="feedback";
-
-          area().append(
-            btn(
-              T("next"),
-              ()=>{
-                index++;
-
-                if(index>=questions.length) {
-                  area().replaceChildren(
-                    create("h2",T("done")),
-                    create(
-                      "h3",
-                      `Score: ${score}/${questions.length*10}`
-                    ),
-                    btn(
-                      T("restart"),
-                      sireGame,
-                      "btn primary wide"
-                    )
-                  );
-                } else {
-                  showQuestion();
-                }
-              },
-              "btn primary wide"
-            )
-          );
-        },
-        "answer"
-      );
-
-      answers.append(b);
-    });
-  }
-
-  showQuestion();
+if(option.correct){
+score+=10;
+reward(10,3);
+feedback.textContent=T("correct");
+beep(750);
+}else{
+b.classList.add("wrong");
+feedback.textContent=T("wrong");
 }
 
-/* =================================
-   GAME 2 - RIDDLES
-================================= */
+feedback.className="feedback";
+
+area().append(btn(T("next"),()=>{
+index++;
+if(index>=questions.length){
+area().replaceChildren(
+create("h2",T("done")),
+create("h3",`Score: ${score}/${questions.length*10}`),
+btn(T("restart"),sireGame,"btn primary wide")
+);
+}else show();
+},"btn primary wide"));
+},"answer");
+answers.append(b);
+});
+}
+show();
+}
+
+/* RIDDLES */
 
 const riddles=[
-  ["What has keys but cannot open locks?","keyboard"],
-  ["What gets wetter as it dries?","towel"],
-  ["What has hands but cannot clap?","clock"],
-  ["What has teeth but cannot bite?","comb"],
-  ["What goes up but never comes down?","age"],
-  ["What has one eye but cannot see?","needle"],
-  ["What has cities but no houses?","map"],
-  ["What has a neck but no head?","bottle"],
-  ["What has legs but cannot walk?","table"],
-  ["What has words but never speaks?","book"],
-  ["What runs but never walks?","river"],
-  ["What is full of holes but holds water?","sponge"],
-  ["What can be broken without being touched?","promise"],
-  ["What has a spine but no bones?","book"],
-  ["What has a tongue but cannot talk?","shoe"],
-  ["What gets bigger the more you take away?","hole"],
-  ["What can fly without wings?","time"],
-  ["What has a head and tail but no body?","coin"],
-  ["What has a thumb and four fingers?","glove"],
-  ["What belongs to you but others use more?","name"]
+["What has keys but cannot open locks?","keyboard"],
+["What gets wetter as it dries?","towel"],
+["What has hands but cannot clap?","clock"],
+["What has teeth but cannot bite?","comb"],
+["What goes up but never comes down?","age"],
+["What has one eye but cannot see?","needle"],
+["What has cities but no houses?","map"],
+["What has a neck but no head?","bottle"],
+["What has legs but cannot walk?","table"],
+["What has words but never speaks?","book"],
+["What runs but never walks?","river"],
+["What is full of holes but holds water?","sponge"],
+["What can be broken without being touched?","promise"],
+["What has a spine but no bones?","book"],
+["What has a tongue but cannot talk?","shoe"],
+["What gets bigger the more you take away?","hole"],
+["What can fly without wings?","time"],
+["What has a head and tail but no body?","coin"],
+["What has a thumb and four fingers?","glove"],
+["What belongs to you but others use more?","name"]
 ];
 
-function riddleGame() {
-  const deck=shuffle([...riddles]);
-  let index=0;
+function riddleGame(){
+const deck=shuffle([...riddles]);
+let index=0;
 
-  function nextQuestion() {
-    const q=deck[index];
-    let completed=false;
+function show(){
+const q=deck[index];
+let done=false;
+const input=create("input");
+input.placeholder=T("answer");
+const feedback=create("div");
 
-    const input=create("input");
-    input.placeholder=T("answer");
+const check=btn(T("check"),()=>{
+if(done)return;
+const answer=input.value.trim().toLowerCase()
+.replace(/^(a|an|the)\s+/,"");
 
-    const feedback=create("div");
+if(answer===q[1]){
+done=true;
+reward(10,2);
+feedback.textContent=T("correct")+" +10 XP";
+check.disabled=true;
+}else feedback.textContent=T("wrong");
 
-    const check=btn(
-      T("check"),
-      ()=>{
-        if(completed)return;
+feedback.className="feedback";
+},"btn primary wide");
 
-        const answer=input.value.trim()
-          .toLowerCase()
-          .replace(/^(a|an|the)\s+/,"");
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter")check.click();
+});
 
-        if(answer===q[1]) {
-          completed=true;
-          reward(10,2);
-          feedback.textContent=T("correct")+" +10 XP";
-          check.disabled=true;
-        } else {
-          feedback.textContent=T("wrong");
-        }
-
-        feedback.className="feedback";
-      },
-      "btn primary wide"
-    );
-
-    input.addEventListener("keydown",e=>{
-      if(e.key==="Enter")check.click();
-    });
-
-    area().replaceChildren(
-      create("p",`${index+1}/${deck.length}`,"small"),
-      create("h3",q[0]),
-      input,
-      check,
-      feedback,
-      btn(T("next"),()=>{
-        index=(index+1)%deck.length;
-        nextQuestion();
-      },"btn wide")
-    );
-  }
-
-  nextQuestion();
+area().replaceChildren(
+create("p",`${index+1}/${deck.length}`,"small"),
+create("h3",q[0]),input,check,feedback,
+btn(T("next"),()=>{
+index=(index+1)%deck.length;
+show();
+},"btn wide")
+);
+}
+show();
 }
 
-/* =================================
-   GAME 3 - MEMORY
-================================= */
+/* MEMORY */
 
-function memoryGame() {
-  const symbols=[
-    "⚓","🚢","🛟","🌊",
-    "🧭","🚨","🐬","⚙️"
-  ];
+function memoryGame(){
+const symbols=["⚓","🚢","🛟","🌊","🧭","🚨","🐬","⚙️"];
+const deck=shuffle([...symbols,...symbols]);
+let first=null,locked=false,matched=0,moves=0,timer=null;
 
-  const deck=shuffle([...symbols,...symbols]);
+cleanup=()=>clearTimeout(timer);
+const info=create("p","Moves: 0");
+const grid=create("div",undefined,"grid4");
 
-  let first=null;
-  let locked=false;
-  let matched=0;
-  let moves=0;
-  let timer=null;
+area().append(info,grid,btn(T("restart"),()=>openGame(2),"btn wide"));
 
-  cleanup=()=>clearTimeout(timer);
+deck.forEach(symbol=>{
+const card=btn("?",()=>{
+if(locked||card.disabled||card===first)return;
+card.textContent=symbol;
 
-  const info=create("p","Moves: 0");
-  const grid=create("div",undefined,"grid4");
+if(!first){first=card;return;}
 
-  area().append(
-    info,
-    grid,
-    btn(T("restart"),()=>openGame(2),"btn wide")
-  );
+moves++;
+info.textContent="Moves: "+moves;
+const previous=first;
+first=null;
 
-  deck.forEach(symbol=>{
-    const card=btn(
-      "?",
-      ()=>{
-        if(locked || card.disabled || card===first)return;
-
-        card.textContent=symbol;
-
-        if(!first) {
-          first=card;
-          return;
-        }
-
-        moves++;
-        info.textContent="Moves: "+moves;
-
-        const previous=first;
-        first=null;
-
-        if(previous.textContent===card.textContent) {
-          previous.disabled=true;
-          card.disabled=true;
-          matched+=2;
-
-          if(matched===deck.length) {
-            info.textContent=T("win")+" +50 XP";
-            reward(50,30);
-          }
-        } else {
-          locked=true;
-
-          timer=setTimeout(()=>{
-            previous.textContent="?";
-            card.textContent="?";
-            locked=false;
-          },700);
-        }
-      },
-      "tile"
-    );
-
-    grid.append(card);
-  });
+if(previous.textContent===card.textContent){
+previous.disabled=true;
+card.disabled=true;
+matched+=2;
+if(matched===deck.length){
+info.textContent=T("win")+" +50 XP";
+reward(50,30);
+beep(800);
+}
+}else{
+locked=true;
+timer=setTimeout(()=>{
+previous.textContent="?";
+card.textContent="?";
+locked=false;
+},700);
+}
+},"tile");
+grid.append(card);
+});
 }
 
-/* =================================
-   GAME 4 - CASINO DELUXE
-================================= */
+/* CASINO DELUXE */
 
-function casinoGame() {
-  let bet=10;
-  let spinning=false;
-  let spins=0;
-  let timer=null;
+function casinoGame(){
+let bet=10,spinning=false,spins=0,timer=null;
+cleanup=()=>clearInterval(timer);
 
-  cleanup=()=>clearInterval(timer);
+const symbols=["🍒","🍋","🔔","⭐","💎","7️⃣"];
+const balance=create("h3");
+const betInfo=create("p");
+const spinInfo=create("p");
+const reels=Array.from({length:3},()=>create("div","🎰","reel"));
+const reelBox=create("div",undefined,"reels");
+reelBox.append(...reels);
 
-  const symbols=[
-    "🍒","🍋","🔔","⭐","💎","7️⃣"
-  ];
+const betSelect=create("select");
+[5,10,25,50,100,250].forEach(n=>{
+const o=create("option",n+" coins");
+o.value=n;
+betSelect.append(o);
+});
+betSelect.value="10";
+betSelect.onchange=()=>{bet=Number(betSelect.value);update();};
 
-  const balance=create("h3");
-  const betInfo=create("p");
-  const spinInfo=create("p");
+const result=create("div");
 
-  const reels=Array.from(
-    {length:3},
-    ()=>create("div","🎰","reel")
-  );
-
-  const reelBox=create("div",undefined,"reels");
-  reelBox.append(...reels);
-
-  const betSelect=create("select");
-
-  [5,10,25,50,100,250].forEach(n=>{
-    const option=create("option",n+" coins");
-    option.value=n;
-    betSelect.append(option);
-  });
-
-  betSelect.value="10";
-
-  betSelect.onchange=()=>{
-    bet=Number(betSelect.value);
-    update();
-  };
-
-  const result=create("div");
-
-  function update() {
-    balance.textContent="🪙 Balance: "+state.coins;
-    betInfo.textContent="🎯 Bet: "+bet;
-    spinInfo.textContent="🎰 Spins: "+spins;
-  }
-
-  const spinButton=btn(
-    "🎰 SPIN",
-    ()=>{
-      if(spinning)return;
-
-      if(!spend(bet)) {
-        result.textContent=
-          "Not enough coins. Claim your daily bonus.";
-        result.className="feedback";
-        return;
-      }
-
-      spinning=true;
-      spinButton.disabled=true;
-      betSelect.disabled=true;
-
-      result.textContent="Spinning...";
-      result.className="feedback";
-
-      reels.forEach(r=>{
-        r.classList.add("spinning");
-      });
-
-      let ticks=0;
-
-      timer=setInterval(()=>{
-        reels.forEach(r=>{
-          r.textContent=symbols[
-            Math.floor(Math.random()*symbols.length)
-          ];
-        });
-
-        ticks++;
-
-        if(ticks>=15) {
-          clearInterval(timer);
-          timer=null;
-
-          const values=Array.from(
-            {length:3},
-            ()=>symbols[
-              Math.floor(Math.random()*symbols.length)
-            ]
-          );
-
-          reels.forEach((r,i)=>{
-            r.textContent=values[i];
-            r.classList.remove("spinning");
-          });
-
-          let prize=0;
-
-          if(values.every(x=>x===values[0])) {
-            if(values[0]==="7️⃣") {
-              prize=bet*25;
-            } else if(values[0]==="💎") {
-              prize=bet*15;
-            } else {
-              prize=bet*10;
-            }
-          } else if(new Set(values).size===2) {
-            prize=bet*2;
-          }
-
-          state.coins+=prize;
-
-          if(prize>0) {
-            reward(5);
-          } else {
-            persist();
-          }
-
-          spins++;
-
-          result.textContent=prize
-            ? "🎉 WIN! +"+prize+" COINS"
-            : "No win this time!";
-
-          spinning=false;
-          spinButton.disabled=false;
-          betSelect.disabled=false;
-
-          update();
-        }
-      },75);
-    },
-    "btn primary wide"
-  );
-
-  const paytable=create("div",undefined,"paytable");
-
-  [
-    "7️⃣ 7️⃣ 7️⃣ = x25",
-    "💎 💎 💎 = x15",
-    "🍒 🍒 🍒 = x10",
-    "Any 3 equal = x10",
-    "Any 2 equal = x2",
-    "No match = x0"
-  ].forEach(item=>{
-    paytable.append(create("div",item));
-  });
-
-  area().append(
-    create(
-      "p",
-      "CASINO DELUXE • Virtual coins only",
-      "small"
-    ),
-    balance,
-    betInfo,
-    spinInfo,
-    reelBox,
-    create("p","Choose your bet"),
-    betSelect,
-    spinButton,
-    result,
-    create("h3","PAYTABLE"),
-    paytable
-  );
-
-  update();
+function update(){
+balance.textContent="🪙 Balance: "+state.coins;
+betInfo.textContent="🎯 Bet: "+bet;
+spinInfo.textContent="🎰 Spins: "+spins;
 }
 
-/* =================================
-   GAME 5 - NUMBER CHALLENGE
-================================= */
+const spinButton=btn("🎰 SPIN",()=>{
+if(spinning)return;
 
-function numberGame() {
-  const target=Math.floor(Math.random()*100)+1;
-
-  let attempts=0;
-  let completed=false;
-
-  const input=create("input");
-  input.type="number";
-  input.min=1;
-  input.max=100;
-  input.placeholder="1 - 100";
-
-  const feedback=create("div");
-
-  const check=btn(
-    T("check"),
-    ()=>{
-      if(completed)return;
-
-      const n=Number(input.value);
-
-      if(
-        !input.value.trim() ||
-        !Number.isInteger(n) ||
-        n<1 ||
-        n>100
-      ) {
-        feedback.textContent="Enter 1 - 100";
-        return;
-      }
-
-      attempts++;
-
-      if(n===target) {
-        completed=true;
-        reward(30,10);
-        feedback.textContent=
-          T("win")+" Attempts: "+attempts;
-        check.disabled=true;
-      } else {
-        feedback.textContent=
-          n<target?T("low"):T("high");
-      }
-
-      feedback.className="feedback";
-    },
-    "btn primary wide"
-  );
-
-  input.addEventListener("keydown",e=>{
-    if(e.key==="Enter")check.click();
-  });
-
-  area().append(
-    create("h3","Guess a number between 1 and 100"),
-    input,
-    check,
-    feedback,
-    btn(T("restart"),()=>openGame(4),"btn wide")
-  );
+if(!spend(bet)){
+result.textContent="Not enough coins. Claim your daily bonus.";
+result.className="feedback";
+return;
 }
 
-/* =================================
-   GAME 6 - REACTION PRO
-================================= */
+spinning=true;
+spinButton.disabled=true;
+betSelect.disabled=true;
+result.textContent="Spinning...";
+result.className="feedback";
 
-function reactionGame() {
-  let status="idle";
-  let timer=null;
-  let startTime=0;
+reels.forEach(r=>r.classList.add("spinning"));
+let ticks=0;
 
-  cleanup=()=>clearTimeout(timer);
+timer=setInterval(()=>{
+reels.forEach(r=>{
+r.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+});
+ticks++;
 
-  const info=create("p",T("start"));
+if(ticks>=15){
+clearInterval(timer);
+timer=null;
 
-  const reactionButton=btn(
-    T("start"),
-    ()=>{
-      if(status==="wait") {
-        clearTimeout(timer);
-        status="idle";
-        reactionButton.textContent=T("start");
-        reactionButton.style.background="";
-        info.textContent=T("early");
-        return;
-      }
+const values=Array.from({length:3},
+()=>symbols[Math.floor(Math.random()*symbols.length)]);
 
-      if(status==="ready") {
-        const ms=Math.round(
-          performance.now()-startTime
-        );
+reels.forEach((r,i)=>{
+r.textContent=values[i];
+r.classList.remove("spinning");
+});
 
-        status="done";
-        reactionButton.textContent=ms+" ms";
-        info.textContent="Reaction: "+ms+" ms";
-
-        reward(ms<300?30:10,5);
-        return;
-      }
-
-      status="wait";
-      reactionButton.textContent=T("wait");
-      reactionButton.style.background="#963c45";
-      info.textContent=T("wait");
-
-      timer=setTimeout(()=>{
-        status="ready";
-        reactionButton.textContent=T("tap");
-        reactionButton.style.background="#168a57";
-        startTime=performance.now();
-      },1500+Math.random()*3000);
-    },
-    "btn primary wide"
-  );
-
-  reactionButton.style.height="150px";
-  reactionButton.style.fontSize="24px";
-
-  area().append(
-    info,
-    reactionButton,
-    btn(T("restart"),()=>openGame(5),"btn wide")
-  );
+let prize=0;
+if(values.every(x=>x===values[0])){
+prize=bet*(values[0]==="7️⃣"?25:values[0]==="💎"?15:10);
+}else if(new Set(values).size===2){
+prize=bet*2;
 }
 
-/* =================================
-   GAME 7 - WORD SCRAMBLE
-================================= */
+state.coins+=prize;
+if(prize>0){reward(5);beep(850);}
+else persist();
+
+spins++;
+result.textContent=prize
+?"🎉 WIN! +"+prize+" COINS"
+:"No win this time!";
+
+spinning=false;
+spinButton.disabled=false;
+betSelect.disabled=false;
+update();
+}
+},75);
+},"btn primary wide");
+
+const paytable=create("div",undefined,"paytable");
+[
+"7️⃣ 7️⃣ 7️⃣ = x25",
+"💎 💎 💎 = x15",
+"🍒 🍒 🍒 = x10",
+"Any 3 equal = x10",
+"Any 2 equal = x2",
+"No match = x0"
+].forEach(x=>paytable.append(create("div",x)));
+
+area().append(
+create("p","CASINO DELUXE • Virtual coins only","small"),
+balance,betInfo,spinInfo,reelBox,
+create("p","Choose your bet"),
+betSelect,spinButton,result,
+create("h3","PAYTABLE"),paytable
+);
+update();
+}
+
+/* NUMBER GAME */
+
+function numberGame(){
+const target=Math.floor(Math.random()*100)+1;
+let attempts=0,done=false;
+const input=create("input");
+input.type="number";
+input.min=1;
+input.max=100;
+input.placeholder="1 - 100";
+const feedback=create("div");
+
+const check=btn(T("check"),()=>{
+if(done)return;
+const n=Number(input.value);
+if(!input.value.trim()||!Number.isInteger(n)||n<1||n>100){
+feedback.textContent="Enter 1 - 100";
+return;
+}
+attempts++;
+if(n===target){
+done=true;
+reward(30,10);
+feedback.textContent=T("win")+" Attempts: "+attempts;
+check.disabled=true;
+}else feedback.textContent=n<target?T("low"):T("high");
+feedback.className="feedback";
+},"btn primary wide");
+
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter")check.click();
+});
+
+area().append(
+create("h3","Guess a number between 1 and 100"),
+input,check,feedback,
+btn(T("restart"),()=>openGame(4),"btn wide")
+);
+}
+
+/* REACTION PRO */
+
+function reactionGame(){
+let status="idle",timer=null,startTime=0;
+cleanup=()=>clearTimeout(timer);
+const info=create("p",T("start"));
+
+const reactionButton=btn(T("start"),()=>{
+if(status==="wait"){
+clearTimeout(timer);
+status="idle";
+reactionButton.textContent=T("start");
+reactionButton.style.background="";
+info.textContent=T("early");
+return;
+}
+if(status==="ready"){
+const ms=Math.round(performance.now()-startTime);
+status="done";
+reactionButton.textContent=ms+" ms";
+info.textContent="Reaction: "+ms+" ms";
+reward(ms<300?30:10,5);
+return;
+}
+status="wait";
+reactionButton.textContent=T("wait");
+reactionButton.style.background="#963c45";
+info.textContent=T("wait");
+timer=setTimeout(()=>{
+status="ready";
+reactionButton.textContent=T("tap");
+reactionButton.style.background="#168a57";
+startTime=performance.now();
+},1500+Math.random()*3000);
+},"btn primary wide");
+
+reactionButton.style.height="150px";
+reactionButton.style.fontSize="24px";
+area().append(
+info,reactionButton,
+btn(T("restart"),()=>openGame(5),"btn wide")
+);
+}
+
+/* WORD SCRAMBLE */
 
 const words=[
-  "CAPTAIN","ENGINE","ANCHOR","VESSEL",
-  "CARGO","SAFETY","MARINE","OCEAN",
-  "PILOT","TANKER","PUMP","BOILER",
-  "VALVE","BRIDGE","DECK","RADAR",
-  "PORT","STARBOARD","LIFEBOAT","COMPASS"
+"CAPTAIN","ENGINE","ANCHOR","VESSEL","CARGO",
+"SAFETY","MARINE","OCEAN","PILOT","TANKER",
+"PUMP","BOILER","VALVE","BRIDGE","DECK",
+"RADAR","PORT","STARBOARD","LIFEBOAT","COMPASS"
 ];
 
-function wordGame() {
-  const word=words[
-    Math.floor(Math.random()*words.length)
-  ];
+function wordGame(){
+const word=words[Math.floor(Math.random()*words.length)];
+let scrambled=word;
+for(let i=0;i<20&&scrambled===word;i++){
+scrambled=shuffle(word.split("")).join("");
+}
+let done=false;
+const input=create("input");
+input.placeholder=T("answer");
+const feedback=create("div");
 
-  let scrambled=word;
+const check=btn(T("check"),()=>{
+if(done)return;
+if(input.value.trim().toUpperCase()===word){
+done=true;
+reward(15,5);
+feedback.textContent=T("correct")+" +15 XP";
+check.disabled=true;
+}else feedback.textContent=T("wrong");
+feedback.className="feedback";
+},"btn primary wide");
 
-  for(let i=0;i<20 && scrambled===word;i++) {
-    scrambled=shuffle(word.split("")).join("");
-  }
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter")check.click();
+});
 
-  let completed=false;
-
-  const input=create("input");
-  input.placeholder=T("answer");
-
-  const feedback=create("div");
-
-  const check=btn(
-    T("check"),
-    ()=>{
-      if(completed)return;
-
-      if(input.value.trim().toUpperCase()===word) {
-        completed=true;
-        reward(15,5);
-        feedback.textContent=T("correct")+" +15 XP";
-        check.disabled=true;
-      } else {
-        feedback.textContent=T("wrong");
-      }
-
-      feedback.className="feedback";
-    },
-    "btn primary wide"
-  );
-
-  input.addEventListener("keydown",e=>{
-    if(e.key==="Enter")check.click();
-  });
-
-  area().replaceChildren(
-    create("h2",scrambled,"orange"),
-    input,
-    check,
-    feedback,
-    btn(T("next"),wordGame,"btn wide")
-  );
+area().replaceChildren(
+create("h2",scrambled,"orange"),
+input,check,feedback,
+btn(T("next"),wordGame,"btn wide")
+);
 }
 
-/* =================================
-   GAME 8 - TIC TAC TOE
-================================= */
+/* TIC TAC TOE */
 
-function ticGame() {
-  const board=Array(9).fill("");
+function ticGame(){
+const board=Array(9).fill("");
+let turn="X",done=false;
+const info=create("h3","Turn: X");
+const grid=create("div",undefined,"grid3");
+const lines=[
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
 
-  let turn="X";
-  let completed=false;
+board.forEach((_,index)=>{
+const tile=btn("",()=>{
+if(done||board[index])return;
+board[index]=turn;
+tile.textContent=turn;
+tile.disabled=true;
 
-  const info=create("h3","Turn: X");
-  const grid=create("div",undefined,"grid3");
+if(lines.some(line=>line.every(i=>board[i]===turn))){
+done=true;
+info.textContent=T("win")+" "+turn;
+reward(20,5);
+return;
+}
+if(board.every(Boolean)){
+done=true;
+info.textContent=T("draw");
+return;
+}
+turn=turn==="X"?"O":"X";
+info.textContent="Turn: "+turn;
+},"tile");
+grid.append(tile);
+});
 
-  const winningLines=[
-    [0,1,2],[3,4,5],[6,7,8],
-    [0,3,6],[1,4,7],[2,5,8],
-    [0,4,8],[2,4,6]
-  ];
-
-  board.forEach((_,index)=>{
-    const tile=btn(
-      "",
-      ()=>{
-        if(completed || board[index])return;
-
-        board[index]=turn;
-        tile.textContent=turn;
-        tile.disabled=true;
-
-        const winner=winningLines.some(line=>
-          line.every(i=>board[i]===turn)
-        );
-
-        if(winner) {
-          completed=true;
-          info.textContent=T("win")+" "+turn;
-          reward(20,5);
-          return;
-        }
-
-        if(board.every(Boolean)) {
-          completed=true;
-          info.textContent=T("draw");
-          return;
-        }
-
-        turn=turn==="X"?"O":"X";
-        info.textContent="Turn: "+turn;
-      },
-      "tile"
-    );
-
-    grid.append(tile);
-  });
-
-  area().append(
-    info,
-    grid,
-    btn(T("restart"),()=>openGame(7),"btn wide")
-  );
+area().append(info,grid,
+btn(T("restart"),()=>openGame(7),"btn wide"));
 }
 
-/* =================================
-   GAME 9 - ROCK PAPER SCISSORS
-================================= */
+/* ROCK PAPER SCISSORS */
 
-function rpsGame() {
-  const symbols=["✊","✋","✌️"];
+function rpsGame(){
+const symbols=["✊","✋","✌️"];
+const info=create("h3","Choose your move");
+const grid=create("div",undefined,"grid3");
 
-  const info=create("h3","Choose your move");
-  const grid=create("div",undefined,"grid3");
-
-  symbols.forEach((symbol,index)=>{
-    grid.append(
-      btn(
-        symbol,
-        ()=>{
-          const computer=
-            Math.floor(Math.random()*3);
-
-          const draw=index===computer;
-
-          const win=!draw &&
-            (index-computer+3)%3===1;
-
-          const result=draw
-            ? T("draw")
-            : win?T("win"):T("lose");
-
-          info.textContent=
-            symbols[index]+" vs "+
-            symbols[computer]+" - "+result;
-
-          if(win)reward(10,3);
-        },
-        "tile"
-      )
-    );
-  });
-
-  area().append(info,grid);
+symbols.forEach((symbol,index)=>{
+grid.append(btn(symbol,()=>{
+const computer=Math.floor(Math.random()*3);
+const draw=index===computer;
+const win=!draw&&(index-computer+3)%3===1;
+info.textContent=
+symbols[index]+" vs "+symbols[computer]+" - "+
+(draw?T("draw"):win?T("win"):T("lose"));
+if(win)reward(10,3);
+},"tile"));
+});
+area().append(info,grid);
 }
 
-/* =================================
-   GAME 10 - 2048
-================================= */
+/* 2048 */
 
-function game2048() {
-  const board=Array(16).fill(0);
+function game2048(){
+const board=Array(16).fill(0);
+let done=false,reached=false;
+const grid=create("div",undefined,"grid4");
+const info=create("p","Use arrows or buttons");
+const controls=create("div",undefined,"grid4");
 
-  let completed=false;
-  let reached2048=false;
-
-  const grid=create("div",undefined,"grid4");
-  const info=create("p","Use arrows or buttons");
-  const controls=create("div",undefined,"grid4");
-
-  function spawn() {
-    const empty=board
-      .map((v,i)=>v===0?i:-1)
-      .filter(i=>i>=0);
-
-    if(!empty.length)return;
-
-    const index=empty[
-      Math.floor(Math.random()*empty.length)
-    ];
-
-    board[index]=Math.random()<.9?2:4;
-  }
-
-  function canMove() {
-    if(board.includes(0))return true;
-
-    for(let i=0;i<16;i++) {
-      if(
-        (i%4<3 && board[i]===board[i+1]) ||
-        (i<12 && board[i]===board[i+4])
-      ) return true;
-    }
-
-    return false;
-  }
-
-  function draw() {
-    grid.replaceChildren();
-
-    board.forEach(value=>{
-      const tile=create(
-        "div",
-        value?String(value):"",
-        "tile"
-      );
-
-      tile.style.background=value
-        ? "#ff982f"
-        : "#235474";
-
-      tile.style.color=value
-        ? "#14263b"
-        : "white";
-
-      tile.style.fontSize="clamp(13px,4vw,24px)";
-
-      grid.append(tile);
-    });
-
-    if(
-      !reached2048 &&
-      board.some(v=>v>=2048)
-    ) {
-      reached2048=true;
-      reward(200,100);
-      info.textContent="🏆 2048!";
-    }
-
-    if(!canMove()) {
-      completed=true;
-      info.textContent="GAME OVER";
-    }
-  }
-
-  function move(direction) {
-    if(completed)return;
-
-    const oldBoard=board.join(",");
-
-    for(let i=0;i<4;i++) {
-      let ids;
-
-      if(direction===1) {
-        ids=[0,1,2,3].map(x=>i*4+x);
-      } else if(direction===2) {
-        ids=[3,2,1,0].map(x=>i*4+x);
-      } else if(direction===0) {
-        ids=[0,1,2,3].map(x=>x*4+i);
-      } else {
-        ids=[3,2,1,0].map(x=>x*4+i);
-      }
-
-      const values=ids
-        .map(id=>board[id])
-        .filter(Boolean);
-
-      const merged=[];
-
-      for(let j=0;j<values.length;j++) {
-        if(values[j]===values[j+1]) {
-          const value=values[j]*2;
-          merged.push(value);
-          reward(value);
-          j++;
-        } else {
-          merged.push(values[j]);
-        }
-      }
-
-      while(merged.length<4) {
-        merged.push(0);
-      }
-
-      ids.forEach((id,j)=>{
-        board[id]=merged[j];
-      });
-    }
-
-    if(board.join(",")!==oldBoard) {
-      spawn();
-    }
-
-    draw();
-  }
-
-  [
-    ["⬆️",0],
-    ["⬅️",1],
-    ["➡️",2],
-    ["⬇️",3]
-  ].forEach(([symbol,direction])=>{
-    controls.append(
-      btn(symbol,()=>move(direction),"btn")
-    );
-  });
-
-  function onKey(e) {
-    const directions={
-      ArrowUp:0,
-      ArrowLeft:1,
-      ArrowRight:2,
-      ArrowDown:3
-    };
-
-    const direction=directions[e.key];
-
-    if(
-      direction!==undefined &&
-      activeGame===9
-    ) {
-      e.preventDefault();
-      move(direction);
-    }
-  }
-
-  document.addEventListener("keydown",onKey);
-
-  cleanup=()=>{
-    document.removeEventListener("keydown",onKey);
-  };
-
-  area().append(
-    grid,
-    info,
-    controls,
-    btn(T("restart"),()=>openGame(9),"btn wide")
-  );
-
-  spawn();
-  spawn();
-  draw();
+function spawn(){
+const empty=board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+if(!empty.length)return;
+board[empty[Math.floor(Math.random()*empty.length)]]=
+Math.random()<.9?2:4;
 }
 
-/* =================================
-   START APPLICATION
-================================= */
+function canMove(){
+if(board.includes(0))return true;
+for(let i=0;i<16;i++){
+if((i%4<3&&board[i]===board[i+1])||
+(i<12&&board[i]===board[i+4]))return true;
+}
+return false;
+}
+
+function draw(){
+grid.replaceChildren();
+board.forEach(value=>{
+const tile=create("div",value?String(value):"","tile");
+tile.style.background=value?"#ff982f":"#235474";
+tile.style.color=value?"#14263b":"white";
+tile.style.fontSize="clamp(13px,4vw,24px)";
+grid.append(tile);
+});
+if(!reached&&board.some(v=>v>=2048)){
+reached=true;
+reward(200,100);
+info.textContent="🏆 2048!";
+}
+if(!canMove()){done=true;info.textContent="GAME OVER";}
+}
+
+function move(direction){
+if(done)return;
+const old=board.join(",");
+
+for(let i=0;i<4;i++){
+let ids;
+if(direction===1)ids=[0,1,2,3].map(x=>i*4+x);
+else if(direction===2)ids=[3,2,1,0].map(x=>i*4+x);
+else if(direction===0)ids=[0,1,2,3].map(x=>x*4+i);
+else ids=[3,2,1,0].map(x=>x*4+i);
+
+const values=ids.map(id=>board[id]).filter(Boolean);
+const merged=[];
+
+for(let j=0;j<values.length;j++){
+if(values[j]===values[j+1]){
+const value=values[j]*2;
+merged.push(value);
+reward(value);
+j++;
+}else merged.push(values[j]);
+}
+while(merged.length<4)merged.push(0);
+ids.forEach((id,j)=>board[id]=merged[j]);
+}
+
+if(board.join(",")!==old)spawn();
+draw();
+}
+
+[
+["⬆️",0],["⬅️",1],["➡️",2],["⬇️",3]
+].forEach(([symbol,d])=>{
+controls.append(btn(symbol,()=>move(d),"btn"));
+});
+
+function onKey(e){
+const directions={
+ArrowUp:0,ArrowLeft:1,ArrowRight:2,ArrowDown:3
+};
+const d=directions[e.key];
+if(d!==undefined&&activeGame===9){
+e.preventDefault();
+move(d);
+}
+}
+
+document.addEventListener("keydown",onKey);
+cleanup=()=>document.removeEventListener("keydown",onKey);
+
+area().append(grid,info,controls,
+btn(T("restart"),()=>openGame(9),"btn wide"));
+spawn();
+spawn();
+draw();
+}
+
+/* SEA BATTLE */
+
+function seaBattle(){
+const ships=new Set();
+while(ships.size<5)ships.add(Math.floor(Math.random()*25));
+
+let shots=0,hits=0;
+const grid=create("div",undefined,"grid4");
+grid.style.gridTemplateColumns="repeat(5,minmax(0,1fr))";
+const info=create("p","Find 5 hidden ships in 15 shots.");
+
+for(let i=0;i<25;i++){
+const cell=btn("🌊",()=>{
+if(cell.disabled)return;
+cell.disabled=true;
+shots++;
+
+if(ships.has(i)){
+hits++;
+cell.textContent="🚢";
+cell.classList.add("correct");
+beep(750);
+}else cell.textContent="💦";
+
+info.textContent=`Ships: ${hits}/5 | Shots: ${shots}/15`;
+
+if(hits===5||shots>=15){
+grid.querySelectorAll("button").forEach(b=>b.disabled=true);
+info.textContent=hits===5?"🏆 Fleet found! +60 XP":"Mission over!";
+if(hits===5)reward(60,30);
+}
+},"tile");
+grid.append(cell);
+}
+
+area().append(info,grid,
+btn(T("restart"),()=>openGame(10),"btn wide"));
+}
+
+/* SUDOKU 4x4 */
+
+function sudokuGame(){
+const base=[
+[1,2,3,4],
+[3,4,1,2],
+[2,1,4,3],
+[4,3,2,1]
+];
+
+const digits=shuffle([1,2,3,4]);
+const solution=base.map(row=>row.map(v=>digits[v-1]));
+const puzzle=solution.map(row=>[...row]);
+
+shuffle([...Array(16).keys()]).slice(0,8).forEach(i=>{
+puzzle[Math.floor(i/4)][i%4]=0;
+});
+
+const grid=create("div",undefined,"grid4");
+const info=create("p","Completează cu numere de la 1 la 4.");
+const inputs=[];
+
+for(let r=0;r<4;r++){
+for(let c=0;c<4;c++){
+const value=puzzle[r][c];
+const input=create("input");
+input.type="number";
+input.min=1;
+input.max=4;
+input.value=value||"";
+input.disabled=!!value;
+input.style.textAlign="center";
+input.style.margin="0";
+input.style.padding="8px";
+input.style.aspectRatio="1";
+grid.append(input);
+inputs.push(input);
+}
+}
+
+const check=btn(T("check"),()=>{
+const values=inputs.map(x=>Number(x.value));
+const correct=values.every((v,i)=>
+v===solution[Math.floor(i/4)][i%4]
+);
+
+if(correct){
+info.textContent="🏆 Sudoku solved! +50 XP";
+reward(50,20);
+check.disabled=true;
+}else info.textContent=T("wrong");
+},"btn primary wide");
+
+area().append(info,grid,check,
+btn(T("restart"),()=>openGame(11),"btn wide"));
+}
+
+/* SNAKE OCEAN */
+
+function snakeGame(){
+let body=[42,41,40];
+let food=60,dir=1,next=1,alive=true,score=0,timer=null;
+
+const grid=create("div",undefined,"grid4");
+grid.style.gridTemplateColumns="repeat(10,minmax(0,1fr))";
+grid.style.gap="3px";
+
+const info=create("p","Eat the oranges!");
+const controls=create("div",undefined,"grid4");
+
+function spawnFood(){
+const empty=[...Array(100).keys()].filter(i=>!body.includes(i));
+food=empty.length?empty[Math.floor(Math.random()*empty.length)]:-1;
+}
+
+function draw(){
+grid.replaceChildren();
+for(let i=0;i<100;i++){
+const cell=create(
+"div",
+i===food?"🍊":body.includes(i)?"🟦":"",
+"tile"
+);
+cell.style.fontSize="clamp(7px,2vw,15px)";
+cell.style.borderRadius="4px";
+cell.style.background=body.includes(i)?"#ff982f":"#123753";
+grid.append(cell);
+}
+}
+
+function step(){
+if(!alive)return;
+dir=next;
+
+const head=body[0];
+const r=Math.floor(head/10),c=head%10;
+const nr=r+(dir===10?1:dir===-10?-1:0);
+const nc=c+(dir===1?1:dir===-1?-1:0);
+const newHead=nr*10+nc;
+const eat=newHead===food;
+
+if(nr<0||nr>9||nc<0||nc>9||
+body.slice(0,eat?undefined:-1).includes(newHead)){
+alive=false;
+clearInterval(timer);
+info.textContent="Game over! Score: "+score;
+return;
+}
+
+body.unshift(newHead);
+if(eat){
+score++;
+reward(5,2);
+spawnFood();
+beep(650);
+}else body.pop();
+
+info.textContent="🍊 Score: "+score;
+draw();
+}
+
+function setDirection(d){
+if(d!==-dir)next=d;
+}
+
+[
+["⬆️",-10],["⬅️",-1],["➡️",1],["⬇️",10]
+].forEach(([symbol,d])=>{
+controls.append(btn(symbol,()=>setDirection(d),"btn"));
+});
+
+function onKey(e){
+const directions={
+ArrowUp:-10,ArrowDown:10,ArrowLeft:-1,ArrowRight:1
+};
+const d=directions[e.key];
+if(d!==undefined){
+e.preventDefault();
+setDirection(d);
+}
+}
+
+document.addEventListener("keydown",onKey);
+cleanup=()=>{
+clearInterval(timer);
+document.removeEventListener("keydown",onKey);
+};
+
+area().append(info,grid,controls,
+btn(T("restart"),()=>openGame(12),"btn wide"));
+
+spawnFood();
+draw();
+timer=setInterval(step,250);
+}
+
+/* LUCKY WHEEL */
+
+function luckyWheel(){
+const prizes=[0,10,20,30,50,100,200,500];
+let used=false,timer=null;
+
+cleanup=()=>clearInterval(timer);
+
+const display=create("div","🎡","reel");
+const info=create("p","Spin the virtual prize wheel.");
+
+const spin=btn("🎡 SPIN",()=>{
+if(used)return;
+used=true;
+spin.disabled=true;
+
+let ticks=0;
+timer=setInterval(()=>{
+display.textContent="🪙 "+
+prizes[Math.floor(Math.random()*prizes.length)];
+
+ticks++;
+
+if(ticks>=18){
+clearInterval(timer);
+const prize=prizes[Math.floor(Math.random()*prizes.length)];
+display.textContent="🪙 "+prize;
+state.coins+=prize;
+persist();
+info.textContent=prize
+?"You won "+prize+" virtual coins!"
+:"No prize this spin.";
+beep(850);
+}
+},75);
+},"btn primary wide");
+
+area().append(
+display,info,spin,
+btn(T("restart"),()=>openGame(13),"btn wide")
+);
+}
+
+/* START */
 
 renderHome();
 
