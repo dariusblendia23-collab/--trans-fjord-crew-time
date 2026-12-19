@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Trans Fjord Crew Time</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b2c;color:white;font-family:Arial,sans-serif}
+header{text-align:center;background:#09243d;padding:22px 12px}
+h1{color:#f5ca67;margin:0}
+main{max-width:650px;margin:auto;padding:12px}
+.card{background:white;color:#18334b;border-radius:16px;padding:17px;margin:12px 0}
+.stats{display:flex;justify-content:space-around;text-align:center}
+.stats strong{display:block;color:#14558a;font-size:22px}
+select,input{padding:12px;border:1px solid #ccd7e2;border-radius:9px;font-size:16px;max-width:100%}
+button{border:0;border-radius:10px;padding:14px;background:#14558a;color:white;font-size:16px;margin:4px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid button{min-height:90px}
+.grid span{display:block;font-size:28px}
+.hidden{display:none!important}
+.option{display:block;width:100%;text-align:left;background:#e8eff6;color:#173b5b}
+.secondary{background:#e5edf5;color:#173b5b}
+.gold{background:#d99b24;color:#172d40}
+.small{font-size:12px;color:#64788b}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tile{font-size:26px;width:100%;height:65px;margin:0;padding:5px}
+.casino{background:#211335;color:white;text-align:center;border:3px solid #e8bb53}
+.casino h2{color:#ffdc79}
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0}
+.symbol{height:58px;background:#f8e9c6;border:2px solid #b98a39;border-radius:8px;display:grid;place-items:center;font-size:27px}
+.win{background:#fff0a5!important}
+.spin{background:#f4bd42;color:#402400;font-size:22px;padding:17px 38px}
+#message{min-height:35px;color:#ffe47c;font-weight:bold}
+footer{text-align:center;color:#aab8ca;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>⚓ TRANS FJORD</h1>
+<p>CREW TIME · OFFLINE APP</p>
+<select id="language">
+<option value="en">🇬🇧 English</option>
+<option value="ro">🇷🇴 Română</option>
+<option value="tl">🇵🇭 Filipino</option>
+<option value="hr">🇭🇷 Hrvatski</option>
+</select>
+</header>
+<main>
+<section class="card stats">
+<div>🏆<strong id="points">0</strong>Points</div>
+<div>🎮<strong id="games">0</strong>Games</div>
+<div>🪙<strong id="credits">1000</strong>Credits</div>
+</section>
+<section class="card" id="menu">
+<h2 id="welcome">Welcome aboard!</h2>
+<p id="intro">Choose your free-time activity.</p>
+<div class="grid">
+<button data-open="quiz"><span>🧠</span>Quiz</button>
+<button data-open="riddles"><span>🧩</span>Riddles</button>
+<button data-open="memory"><span>🃏</span>Memory Cards</button>
+<button data-open="casino"><span>🎰</span>Royal Casino</button>
+<button data-open="leaderboard"><span>🏆</span>Leaderboard</button>
+<button data-open="rules"><span>📋</span>Rules</button>
+</div>
+<p class="small">Offline-ready after the first successful visit.</p>
+</section>
+
+<section class="card hidden" id="game">
+<h2 id="gameTitle"></h2>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button class="gold hidden" id="next">Next</button>
+<button class="secondary home">Home</button>
+</section>
+
+<section class="card hidden" id="memory">
+<h2>🃏 Memory Cards</h2>
+<div class="tiles" id="tiles"></div>
+<p id="memoryResult"></p>
+<button class="gold" id="restart">Restart</button>
+<button class="secondary home">Home</button>
+</section>
+
+<section class="card casino hidden" id="casino">
+<h2>👑 ROYAL CROWN 👑</h2>
+<p>ROYAL JACKPOT</p>
+<h2 id="jackpot">5000</h2>
+<div class="reels" id="reels"></div>
+<p id="message">GOOD LUCK!</p>
+<p>Credits: <b id="casinoCredits">1000</b></p>
+<p>Bet</p>
+<select id="bet">
+<option value="10">10</option>
+<option value="20">20</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select><br>
+<button class="spin" id="spin">SPIN</button>
+<hr>
+<button id="dice">🎲 Dice</button>
+<button id="coin">🪙 Coin</button>
+<button class="secondary home">Home</button>
+<p class="small">Virtual credits only. No real money.</p>
+</section>
+
+<section class="card hidden" id="info">
+<h2 id="infoTitle"></h2>
+<div id="infoBody"></div>
+<button class="secondary home">Home</button>
+</section>
+</main>
+<footer>TRANS FJORD CREW TIME · V1</footer>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+let data={points:0,games:0,credits:1000,jackpot:5000,board:[]};
+try{
+const old=JSON.parse(localStorage.getItem("tfcrew-app")||"null");
+if(old)data={...data,...old};
+}catch(e){}
+function save(){
+try{localStorage.setItem("tfcrew-app",JSON.stringify(data))}catch(e){}
+update();
+}
+function update(){
+$("points").textContent=data.points;
+$("games").textContent=data.games;
+$("credits").textContent=data.credits;
+$("casinoCredits").textContent=data.credits;
+$("jackpot").textContent=data.jackpot.toLocaleString();
+}
+function show(id){
+["menu","game","memory","casino","info"].forEach(x=>$(x).classList.add("hidden"));
+$(id).classList.remove("hidden");
+}
+function home(){show("menu")}
+document.querySelectorAll(".home").forEach(b=>b.onclick=home);
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>open(b.dataset.open));
+
+const words={
+en:["Welcome aboard!","Choose your free-time activity.","Correct! +10 points","Wrong answer. Correct: "],
+ro:["Bine ai venit la bord!","Alege o activitate.","Corect! +10 puncte","Greșit. Răspuns corect: "],
+tl:["Maligayang pagdating!","Pumili ng libangan.","Tama! +10 puntos","Mali. Tamang sagot: "],
+hr:["Dobrodošli!","Odaberite aktivnost.","Točno! +10 bodova","Netočno. Točan odgovor: "]
+};
+$("language").onchange=()=>{
+const w=words[$("language").value];
+$("welcome").textContent=w[0];$("intro").textContent=w[1];
+};
+
+const quiz=[
+["How many days in a week?",["5","6","7","8"],2],
+["Capital of France?",["Rome","Paris","Madrid","Berlin"],1],
+["Which planet do we live on?",["Mars","Earth","Venus","Jupiter"],1],
+["Largest ocean?",["Atlantic","Indian","Pacific","Arctic"],2],
+["What is H2O?",["Salt","Water","Oxygen","Sugar"],1],
+["Which animal barks?",["Cat","Dog","Cow","Horse"],1],
+["How many hours in a day?",["12","18","24","36"],2],
+["Chemical symbol for gold?",["Ag","Au","Fe","Go"],1],
+["Capital of Canada?",["Toronto","Vancouver","Ottawa","Montreal"],2],
+["Which star is closest to Earth?",["Sirius","The Sun","Polaris","Vega"],1]
+];
+const riddles=[
+["What has keys but cannot open locks?","A piano."],
+["What gets wetter as it dries?","A towel."],
+["What has a face and two hands but no arms?","A clock."],
+["What has a neck but no head?","A bottle."],
+["What travels around the world in one corner?","A stamp."]
+];
+let questions=[],index=0,score=0,kind="",answered=false;
+function open(page){
+if(page==="quiz"||page==="riddles"){
+kind=page;
+questions=(page==="quiz"?quiz:riddles).slice().sort(()=>Math.random()-.5);
+index=0;score=0;
+$("gameTitle").textContent=page==="quiz"?"Daily Quiz":"Riddle Room";
+show("game");renderQuestion();
+}
+if(page==="memory")startMemory();
+if(page==="casino")startCasino();
+if(page==="leaderboard")leaderboard();
+if(page==="rules"){
+$("infoTitle").textContent="Rules & Safety";
+$("infoBody").textContent="Games are voluntary. Never play during watchkeeping, duties or rest hours. Virtual credits have no monetary value. Do not connect this app to ship operational or navigation systems.";
+show("info");
+}
+}
+function renderQuestion(){
+answered=false;
+const q=questions[index];
+$("progress").textContent=(index+1)+" / "+questions.length;
+$("question").textContent=q[0];
+$("answers").innerHTML="";$("feedback").textContent="";
+$("next").classList.add("hidden");
+if(kind==="quiz"){
+q[1].forEach((a,i)=>{
+const b=document.createElement("button");b.className="option";b.textContent=a;
+b.onclick=()=>answer(i);$("answers").appendChild(b);
+});
+}else{
+const b=document.createElement("button");b.textContent="Reveal Answer";
+b.onclick=()=>{if(answered)return;answered=true;$("feedback").textContent=q[1];$("next").classList.remove("hidden")};
+$("answers").appendChild(b);
+}
+}
+function answer(i){
+if(answered)return;answered=true;
+const q=questions[index],w=words[$("language").value];
+if(i===q[2]){score+=10;data.points+=10;$("feedback").textContent=w[2]}
+else $("feedback").textContent=w[3]+q[1][q[2]];
+$("answers").querySelectorAll("button").forEach(b=>b.disabled=true);
+save();$("next").classList.remove("hidden");
+}
+$("next").onclick=()=>{
+index++;
+if(index<questions.length){renderQuestion();return}
+data.games++;save();
+$("question").textContent="ROUND COMPLETE!";
+$("answers").innerHTML="";$("progress").textContent="Score: "+score;
+$("feedback").textContent="Well played!";$("next").classList.add("hidden");
+};
+
+let cards=[],first=null,lock=false;
+function startMemory(){
+show("memory");
+const faces=["⚓","🚢","🌊","🧭","🐬","🌍","⭐","🔧"];
+cards=[...faces,...faces].sort(()=>Math.random()-.5).map(f=>({f,open:false,done:false}));
+first=null;lock=false;$("memoryResult").textContent="";drawCards();
+}
+function drawCards(){
+$("tiles").innerHTML="";
+cards.forEach((c,i)=>{
+const b=document.createElement("button");b.className="tile";
+b.textContent=c.open||c.done?c.f:"❔";
+if(c.done)b.style.background="#d4efdc";
+b.onclick=()=>flip(i);$("tiles").appendChild(b);
+});
+}
+function flip(i){
+if(lock||cards[i].done||cards[i].open)return;
+cards[i].open=true;drawCards();
+if(first===null){first=i;return}
+if(cards[first].f===cards[i].f){
+cards[first].done=true;cards[i].done=true;first=null;drawCards();
+if(cards.every(c=>c.done)){
+data.points+=30;data.games++;save();
+$("memoryResult").textContent="YOU WON! +30 POINTS";
+}
+}else{
+lock=true;const prev=first;
+setTimeout(()=>{
+cards[prev].open=false;cards[i].open=false;first=null;lock=false;drawCards();
+},750);
+}
+}
+$("restart").onclick=startMemory;
+
+const symbols=["👑","💎","7️⃣","🔔","🍒","🍋","🍇"];
+let reels=[],busy=false;
+function drawReels(){
+$("reels").innerHTML="";
+for(let c=0;c<5;c++){
+const col=document.createElement("div");col.className="reel";
+for(let r=0;r<3;r++){
+const el=document.createElement("div");el.className="symbol";
+el.id="slot"+r+"_"+c;el.textContent=symbols[reels[r][c]];
+col.appendChild(el);
+}
+$("reels").appendChild(col);
+}
+update();
+}
+function startCasino(){
+show("casino");
+reels=Array.from({length:3},()=>Array.from({length:5},()=>Math.floor(Math.random()*7)));
+drawReels();$("message").textContent="GOOD LUCK!";
+}
+function spin(){
+if(busy)return;
+const bet=Number($("bet").value);
+if(data.credits<bet){$("message").textContent="NOT ENOUGH CREDITS";return}
+busy=true;$("spin").disabled=true;
+data.credits-=bet;data.jackpot+=Math.max(1,Math.floor(bet*.1));
+reels=Array.from({length:3},()=>Array.from({length:5},()=>Math.floor(Math.random()*7)));
+drawReels();$("message").textContent="SPINNING...";
+let ticks=0;
+const timer=setInterval(()=>{
+for(let r=0;r<3;r++)for(let c=0;c<5;c++){
+const el=$("slot"+r+"_"+c);if(el)el.textContent=symbols[Math.floor(Math.random()*7)];
+}
+ticks++;
+if(ticks===12){
+clearInterval(timer);drawReels();calculate(bet);
+busy=false;$("spin").disabled=false;
+}
+},90);
+}
+function calculate(bet){
+let winnings=0,lines=[];
+for(let r=0;r<3;r++){
+const s=reels[r][0];let count=1;
+while(count<5&&reels[r][count]===s)count++;
+if(count>=3){
+const multiplier=count===3?.1:count===4?.4:1;
+const prize=Math.round(bet*[100,50,30,20,10,5,5][s]*multiplier);
+winnings+=prize;lines.push(symbols[s]+" x"+count);
+for(let c=0;c<count;c++)$("slot"+r+"_"+c).classList.add("win");
+}
+}
+if(reels.every(row=>row.every(x=>x===0))){
+winnings+=data.jackpot;data.jackpot=5000;lines.push("JACKPOT!");
+}
+data.credits+=winnings;save();drawReels();
+$("message").textContent=winnings?"WIN! +"+winnings+" credits · "+lines.join(" / "):"NO WIN — TRY AGAIN!";
+}
+$("spin").onclick=spin;
+
+function casinoOther(type){
+const bet=Number($("bet").value);
+if(data.credits<bet){$("message").textContent="NOT ENOUGH CREDITS";return}
+data.credits-=bet;
+let win=false,result="";
+if(type==="dice"){let n=1+Math.floor(Math.random()*6);win=n>=4;result="Dice: "+n}
+if(type==="coin"){win=Math.random()<.5;result="Coin: "+(win?"Heads":"Tails")}
+if(win)data.credits+=bet*2;
+save();$("message").textContent=result+(win?" — WIN!":" — TRY AGAIN");
+}
+$("dice").onclick=()=>casinoOther("dice");
+$("coin").onclick=()=>casinoOther("coin");
+
+function leaderboard(){
+show("info");$("infoTitle").textContent="🏆 Local Leaderboard";$("infoBody").innerHTML="";
+const input=document.createElement("input");input.placeholder="Crew member name";
+const btn=document.createElement("button");btn.textContent="Save Score";
+btn.onclick=()=>{
+if(!input.value.trim())return;
+data.board.push({name:input.value.trim(),score:data.points});
+data.board.sort((a,b)=>b.score-a.score);data.board=data.board.slice(0,20);save();leaderboard();
+};
+$("infoBody").appendChild(input);$("infoBody").appendChild(btn);
+const note=document.createElement("p");note.className="small";
+note.textContent="This leaderboard is saved only on this device. A shared crew leaderboard needs a server.";
+$("infoBody").appendChild(note);
+const ol=document.createElement("ol");
+data.board.forEach(item=>{const li=document.createElement("li");li.textContent=item.name+" — "+item.score;ol.appendChild(li)});
+$("infoBody").appendChild(ol);
+}
+update();
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+})();
+</script>
+</body>
+</html>
