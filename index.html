@@ -2,267 +2,341 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081827">
-<title>Trans Fjord Crew Time 3.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b32">
+<title>TRANS FJORD | Crew Time 4.0</title>
 
 <style>
 :root {
-  --bg:#081827;
-  --card:#112b40;
-  --card2:#193b52;
-  --gold:#f3c15c;
-  --white:#f5f7fa;
-  --muted:#a9bdca;
-  --green:#43ce91;
-  --red:#ed7777;
+  --navy: #071b32;
+  --blue: #103457;
+  --blue2: #17466b;
+  --orange: #ff922b;
+  --orange2: #ffb15e;
+  --white: #f5f9ff;
+  --muted: #b0c3d4;
+  --green: #28c98b;
+  --red: #f36f70;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
+  margin: 0;
+  background: var(--navy);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--orange2);
 }
 
 header {
-  padding:24px 18px 18px;
-  background:linear-gradient(130deg,#102e43,#081827);
-  border-bottom:1px solid #28465a;
+  background: linear-gradient(135deg, #16476c, #071b32);
+  padding: 24px 18px;
+  border-bottom: 2px solid var(--orange);
 }
 
-.top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
+.header-inner {
+  max-width: 720px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.logo {
-  font-size:21px;
-  font-weight:900;
-  color:var(--gold);
+.brand {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--orange);
 }
 
-.sub {
-  font-size:11px;
-  color:var(--muted);
-  letter-spacing:2px;
-  margin-top:5px;
-}
-
-select,input {
-  background:#071827;
-  color:white;
-  border:1px solid #35566d;
-  padding:12px;
-  border-radius:11px;
-  width:100%;
-  margin:7px 0;
-  font-size:16px;
-}
-
-#language {
-  width:125px;
-  margin:0;
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 6px;
 }
 
 main {
-  max-width:650px;
-  margin:auto;
-  padding:16px;
+  max-width: 720px;
+  margin: auto;
+  padding: 18px;
 }
 
 .card {
-  background:var(--card);
-  border:1px solid #29485d;
-  border-radius:18px;
-  padding:17px;
-  margin-bottom:14px;
+  background: linear-gradient(145deg, #123957, #0c2944);
+  border: 1px solid #285579;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 17px;
+  box-shadow: 0 8px 25px #0002;
 }
 
 h2 {
-  font-size:20px;
-  margin:0 0 12px;
+  margin: 0 0 14px;
+  font-size: 21px;
 }
 
-h3 { font-size:17px; }
-
-p { line-height:1.5; }
-
-.small {
-  font-size:12px;
-  color:var(--muted);
+h3 {
+  font-size: 18px;
+  line-height: 1.5;
 }
 
-.gold { color:var(--gold); }
-
-.menu {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
+p {
+  line-height: 1.6;
 }
 
-.game {
-  background:linear-gradient(145deg,#193c53,#10283b);
-  border:1px solid #31546b;
-  border-radius:16px;
-  padding:15px;
-  min-height:103px;
-  text-align:left;
-  color:white;
+.muted {
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.game .emoji {
-  font-size:27px;
-  display:block;
-  margin-bottom:10px;
+.orange {
+  color: var(--orange);
 }
 
-.game b { font-size:14px; }
-
-button {
-  border:0;
-  border-radius:12px;
-  padding:13px;
-  background:var(--card2);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  touch-action:manipulation;
+input, select {
+  width: 100%;
+  background: #061a2e;
+  color: white;
+  border: 1px solid #426987;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 7px 0;
+  font-size: 16px;
 }
 
-button:active { transform:scale(.97); }
-
-button:disabled {
-  opacity:.65;
-  cursor:default;
+#language {
+  width: 125px;
+  margin: 0;
 }
 
-.primary {
-  background:var(--gold);
-  color:#142637;
+.btn {
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue2);
+  color: white;
+  padding: 14px;
+  font-weight: 700;
 }
 
-.back {
-  background:#24455c;
-  margin-bottom:12px;
+.btn-primary {
+  background: var(--orange);
+  color: #10243a;
 }
 
-.wide {
-  width:100%;
-  margin-top:10px;
+.btn-wide {
+  width: 100%;
+  margin-top: 10px;
 }
 
-.hidden { display:none!important; }
+.btn-back {
+  margin-bottom: 16px;
+  background: #244b6a;
+}
+
+.btn:active,
+.game-card:active {
+  transform: scale(.98);
+}
 
 .stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .stat {
-  background:#081c2c;
-  padding:12px 5px;
-  text-align:center;
-  border-radius:12px;
-  font-size:12px;
-  color:var(--muted);
+  background: #071e35;
+  border-radius: 14px;
+  padding: 15px 5px;
+  text-align: center;
 }
 
-.stat strong {
-  display:block;
-  color:var(--gold);
-  font-size:20px;
-  margin-top:5px;
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--orange);
+  margin-top: 8px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.game-card {
+  background: linear-gradient(145deg, #1b4d70, #10314e);
+  border: 1px solid #326080;
+  border-radius: 17px;
+  padding: 18px 12px;
+  color: white;
+  text-align: left;
+  min-height: 115px;
+}
+
+.game-icon {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.game-name {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .answers {
-  display:grid;
-  gap:9px;
-  margin-top:16px;
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.answers button { text-align:left; }
+.answer {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #315d7c;
+  background: #173e5d;
+  color: white;
+  border-radius: 12px;
+  text-align: left;
+}
 
-.correct { background:#176443!important; }
-.wrong { background:#743a3a!important; }
+.correct {
+  background: #16704c !important;
+}
+
+.wrong {
+  background: #963c45 !important;
+}
 
 .feedback {
-  padding:13px;
-  border-radius:12px;
-  margin-top:13px;
-  background:#193b52;
-  line-height:1.5;
+  background: #08233d;
+  border-left: 4px solid var(--orange);
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 15px;
+  line-height: 1.5;
 }
 
-.progress {
-  height:7px;
-  background:#29485d;
-  border-radius:9px;
-  margin:12px 0;
-  overflow:hidden;
-}
-
-.progress div {
-  height:100%;
-  background:var(--gold);
-}
-
-.big {
-  font-size:38px;
-  text-align:center;
-  margin:20px;
-}
-
-.grid3 {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 15px 0;
 }
 
 .tile {
-  aspect-ratio:1;
-  font-size:28px;
-  background:#24455c;
-  display:grid;
-  place-items:center;
-  min-width:0;
+  aspect-ratio: 1;
+  background: #1b4b6d;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
 }
 
-.memory {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.memory button {
-  aspect-ratio:1;
-  font-size:26px;
-  padding:5px;
+.memory-card {
+  aspect-ratio: 1;
+  background: #19486b;
+  border: 1px solid #38688a;
+  border-radius: 12px;
+  color: white;
+  font-size: 27px;
 }
 
-.list {
-  padding:12px 4px;
-  border-bottom:1px solid #29485d;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
+.slot {
+  text-align: center;
+  font-size: 45px;
+  padding: 25px 0;
+  background: #061c31;
+  border-radius: 16px;
+  margin: 15px 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.progress {
+  height: 8px;
+  background: #294a63;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--orange);
+  transition: width .2s;
+}
+
+.leader-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 5px;
+  border-bottom: 1px solid #31526c;
+}
+
+.notice {
+  color: var(--green);
+  font-size: 13px;
+  min-height: 18px;
 }
 
 footer {
-  text-align:center;
-  color:#70899a;
-  font-size:11px;
-  padding:25px;
+  padding: 30px;
+  text-align: center;
+  font-size: 11px;
+  color: #819bae;
 }
 
-@media(max-width:360px) {
-  .logo { font-size:17px; }
-  .game { padding:10px; }
+@media(max-width: 360px) {
+  .brand { font-size: 18px; }
+  .game-card { padding: 13px 10px; }
+  .memory-card { font-size: 22px; }
 }
 </style>
 </head>
@@ -270,13 +344,13 @@ footer {
 <body>
 
 <header>
-  <div class="top">
+  <div class="header-inner">
     <div>
-      <div class="logo">⚓ TRANS FJORD</div>
-      <div class="sub">CREW TIME 3.0</div>
+      <div class="brand">⚓ TRANS FJORD</div>
+      <div class="subtitle">CREW TIME 4.0</div>
     </div>
 
-    <select id="language" onchange="setLang(this.value)">
+    <select id="language" aria-label="Language">
       <option value="en">🇬🇧 English</option>
       <option value="ro">🇷🇴 Română</option>
       <option value="tl">🇵🇭 Filipino</option>
@@ -289,79 +363,99 @@ footer {
 <main>
 
 <section id="home">
+
   <div class="card">
-    <h2 id="welcomeTitle"></h2>
-    <p class="small" id="welcomeText"></p>
-    <input id="player" maxlength="40" placeholder="Your name">
-    <button class="primary wide" onclick="savePlayer()" id="saveBtn"></button>
-    <p id="saveMessage" class="small"></p>
+    <h2 id="welcome"></h2>
+    <p class="muted" id="description"></p>
+
+    <input id="playerName" maxlength="40">
+
+    <button class="btn btn-primary btn-wide"
+            id="saveProfile">
+    </button>
+
+    <p id="profileNotice" class="notice"></p>
   </div>
 
   <div class="card">
     <div class="stats">
       <div class="stat">
-        <span id="pointsLabel"></span>
-        <strong id="points">0</strong>
+        <div id="pointsLabel" class="stat-label"></div>
+        <div id="points" class="stat-value">0</div>
       </div>
+
       <div class="stat">
-        <span id="coinsLabel"></span>
-        <strong id="coins">100</strong>
+        <div id="coinsLabel" class="stat-label"></div>
+        <div id="coins" class="stat-value">100</div>
       </div>
+
       <div class="stat">
-        <span id="levelLabel"></span>
-        <strong id="level">1</strong>
+        <div id="levelLabel" class="stat-label"></div>
+        <div id="level" class="stat-value">1</div>
       </div>
     </div>
   </div>
 
-  <h2 id="gamesTitle"></h2>
-  <div class="menu" id="menu"></div>
+  <h2 id="gamesHeading"></h2>
+  <div class="games" id="gamesMenu"></div>
+
 </section>
 
-<section id="game" class="hidden">
-  <button class="back" onclick="home()" id="backBtn"></button>
+<section id="gameScreen" class="hidden">
+
+  <button class="btn btn-back" id="backButton"></button>
+
   <div class="card">
     <h2 id="gameTitle"></h2>
-    <div id="gameContent"></div>
+    <div id="gameArea"></div>
   </div>
+
 </section>
 
-<section id="leaderboard" class="hidden">
-  <button class="back" onclick="home()" id="leaderBack"></button>
+<section id="leaderScreen" class="hidden">
+
+  <button class="btn btn-back" id="leaderBack"></button>
+
   <div class="card">
     <h2 id="leaderTitle"></h2>
-    <div id="leaderContent"></div>
-    <p class="small" id="leaderNote"></p>
+    <div id="leaderArea"></div>
+    <p class="muted" id="leaderNote"></p>
   </div>
+
 </section>
 
 </main>
 
-<footer>TRANS FJORD CREW TIME • 2026</footer>
+<footer>TRANS FJORD CREW TIME 4.0 • 2026</footer>
 
 <script>
 "use strict";
 
-/* TRANSLATIONS */
+/* =====================================
+   TRANSLATIONS
+===================================== */
 
-const translations = {
+const languages = {
   en: {
     welcome:"Welcome aboard!",
-    welcomeText:"Your entertainment center at sea.",
+    description:"Your entertainment center at sea.",
     save:"Save profile",
+    saved:"Profile saved!",
+    enter:"Enter your name.",
     points:"POINTS",
     coins:"COINS",
     level:"LEVEL",
     games:"Choose your game",
     back:"← Home",
     leader:"🏆 Leaderboard",
-    leaderNote:"Scores saved on this device.",
+    leaderNote:"Scores are stored on this device.",
+    empty:"No scores yet.",
     names:[
       "SIRE 2.0 Training",
-      "Riddles & Puzzles",
+      "Riddles",
       "Memory Cards",
       "Royal Casino",
-      "Number Challenge",
+      "Guess the Number",
       "Reaction Test",
       "Word Scramble",
       "Tic-Tac-Toe",
@@ -370,39 +464,43 @@ const translations = {
       "Leaderboard"
     ],
     next:"Next",
-    check:"Check answer",
+    check:"Check",
     correct:"Correct!",
-    wrong:"Not quite. Try again!",
-    won:"You won!",
-    lost:"Try again!",
-    score:"Score",
+    wrong:"Try again!",
+    win:"You won!",
+    lose:"You lost!",
+    draw:"Draw!",
     restart:"Restart",
     answer:"Your answer",
-    guess:"Guess a number from 1 to 100",
     submit:"Submit",
     start:"Start",
     wait:"Wait for green!",
     tap:"TAP NOW!",
-    tooSoon:"Too soon! Try again.",
+    early:"Too early!",
     moves:"Moves",
     bet:"Bet",
     spin:"SPIN",
     balance:"Balance",
     done:"Completed!",
     question:"Question",
-    of:"of",
-    draw:"It's a draw!",
-    win:"Winner!",
+    score:"Score",
     low:"Too low!",
     high:"Too high!",
     invalid:"Enter a number from 1 to 100.",
-    rules:"Practice material only. Always follow the vessel's SMS."
+    turn:"Turn",
+    controls:"Use the buttons or arrow keys.",
+    gameOver:"Game over!",
+    rules:"Training only. Always follow the vessel's SMS.",
+    reaction:"Reaction time",
+    again:"Play again"
   },
 
   ro: {
     welcome:"Bine ai venit la bord!",
-    welcomeText:"Centrul tău de divertisment pe mare.",
+    description:"Centrul tău de divertisment pe mare.",
     save:"Salvează profilul",
+    saved:"Profil salvat!",
+    enter:"Introdu numele.",
     points:"PUNCTE",
     coins:"MONEDE",
     level:"NIVEL",
@@ -410,9 +508,10 @@ const translations = {
     back:"← Acasă",
     leader:"🏆 Clasament",
     leaderNote:"Scorurile sunt salvate pe acest dispozitiv.",
+    empty:"Nu există scoruri.",
     names:[
       "Antrenament SIRE 2.0",
-      "Ghicitori și puzzle-uri",
+      "Ghicitori",
       "Cărți de memorie",
       "Royal Casino",
       "Ghicește numărul",
@@ -424,39 +523,43 @@ const translations = {
       "Clasament"
     ],
     next:"Următorul",
-    check:"Verifică răspunsul",
+    check:"Verifică",
     correct:"Corect!",
-    wrong:"Nu chiar. Mai încearcă!",
-    won:"Ai câștigat!",
-    lost:"Mai încearcă!",
-    score:"Scor",
+    wrong:"Mai încearcă!",
+    win:"Ai câștigat!",
+    lose:"Ai pierdut!",
+    draw:"Egalitate!",
     restart:"Reîncepe",
     answer:"Răspunsul tău",
-    guess:"Ghicește un număr între 1 și 100",
     submit:"Trimite",
     start:"Start",
-    wait:"Așteaptă culoarea verde!",
+    wait:"Așteaptă verde!",
     tap:"APASĂ ACUM!",
-    tooSoon:"Prea devreme! Încearcă din nou.",
+    early:"Prea devreme!",
     moves:"Mutări",
     bet:"Pariu",
     spin:"ÎNVÂRTE",
     balance:"Sold",
     done:"Terminat!",
     question:"Întrebarea",
-    of:"din",
-    draw:"Egalitate!",
-    win:"Câștigător!",
+    score:"Scor",
     low:"Prea mic!",
     high:"Prea mare!",
     invalid:"Introdu un număr între 1 și 100.",
-    rules:"Material de pregătire. Respectă întotdeauna SMS-ul navei."
+    turn:"Rândul",
+    controls:"Folosește butoanele sau săgețile.",
+    gameOver:"Joc terminat!",
+    rules:"Doar pentru pregătire. Respectă SMS-ul navei.",
+    reaction:"Timp de reacție",
+    again:"Joacă din nou"
   },
 
   tl: {
     welcome:"Maligayang pagdating!",
-    welcomeText:"Entertainment center mo sa barko.",
+    description:"Entertainment center mo sa barko.",
     save:"I-save ang profile",
+    saved:"Na-save ang profile!",
+    enter:"Ilagay ang pangalan.",
     points:"PUNTOS",
     coins:"BARYA",
     level:"LEVEL",
@@ -464,9 +567,10 @@ const translations = {
     back:"← Home",
     leader:"🏆 Leaderboard",
     leaderNote:"Naka-save ang scores sa device.",
+    empty:"Wala pang scores.",
     names:[
       "SIRE 2.0 Training",
-      "Mga Bugtong at Puzzle",
+      "Mga Bugtong",
       "Memory Cards",
       "Royal Casino",
       "Hulaan ang Numero",
@@ -478,46 +582,54 @@ const translations = {
       "Leaderboard"
     ],
     next:"Susunod",
-    check:"Suriin ang sagot",
+    check:"Suriin",
     correct:"Tama!",
     wrong:"Subukan muli!",
-    won:"Panalo ka!",
-    lost:"Subukan muli!",
-    score:"Score",
+    win:"Panalo ka!",
+    lose:"Talo ka!",
+    draw:"Tabla!",
     restart:"Ulitin",
     answer:"Iyong sagot",
-    guess:"Hulaan ang numero mula 1 hanggang 100",
     submit:"Isumite",
     start:"Simulan",
     wait:"Hintayin ang berde!",
-    tap:"PINDUTIN NGAYON!",
-    tooSoon:"Masyadong maaga!",
+    tap:"PINDUTIN!",
+    early:"Masyadong maaga!",
     moves:"Galaw",
     bet:"Taya",
     spin:"IKOT",
     balance:"Balanse",
     done:"Tapos na!",
     question:"Tanong",
-    of:"sa",
-    draw:"Tabla!",
-    win:"Panalo!",
-    rules:"Practice material lamang. Sundin ang SMS ng barko."
+    score:"Score",
+    low:"Masyadong mababa!",
+    high:"Masyadong mataas!",
+    invalid:"Maglagay ng numero mula 1 hanggang 100.",
+    turn:"Turn",
+    controls:"Gamitin ang buttons o arrow keys.",
+    gameOver:"Tapos ang laro!",
+    rules:"Para sa practice lamang. Sundin ang SMS ng barko.",
+    reaction:"Reaction time",
+    again:"Maglaro muli"
   },
 
   hr: {
     welcome:"Dobro došli na brod!",
-    welcomeText:"Vaš centar zabave na moru.",
+    description:"Vaš centar zabave na moru.",
     save:"Spremi profil",
+    saved:"Profil spremljen!",
+    enter:"Unesite ime.",
     points:"BODOVI",
     coins:"NOVČIĆI",
     level:"RAZINA",
     games:"Odaberite igru",
     back:"← Početna",
     leader:"🏆 Poredak",
-    leaderNote:"Rezultati su spremljeni na ovom uređaju.",
+    leaderNote:"Rezultati su spremljeni na uređaju.",
+    empty:"Nema rezultata.",
     names:[
       "SIRE 2.0 obuka",
-      "Zagonetke i mozgalice",
+      "Zagonetke",
       "Igra pamćenja",
       "Royal Casino",
       "Pogodi broj",
@@ -529,46 +641,54 @@ const translations = {
       "Poredak"
     ],
     next:"Sljedeće",
-    check:"Provjeri odgovor",
+    check:"Provjeri",
     correct:"Točno!",
     wrong:"Pokušaj ponovno!",
-    won:"Pobijedili ste!",
-    lost:"Pokušaj ponovno!",
-    score:"Rezultat",
+    win:"Pobjeda!",
+    lose:"Poraz!",
+    draw:"Neriješeno!",
     restart:"Ponovno",
     answer:"Vaš odgovor",
-    guess:"Pogodi broj od 1 do 100",
     submit:"Pošalji",
     start:"Počni",
     wait:"Pričekaj zeleno!",
-    tap:"PRITISNI SADA!",
-    tooSoon:"Prerano!",
+    tap:"PRITISNI!",
+    early:"Prerano!",
     moves:"Potezi",
     bet:"Ulog",
     spin:"ZAVRTI",
     balance:"Stanje",
     done:"Završeno!",
     question:"Pitanje",
-    of:"od",
-    draw:"Neriješeno!",
-    win:"Pobjednik!",
-    rules:"Materijal za vježbu. Uvijek slijedite brodski SMS."
+    score:"Rezultat",
+    low:"Prenisko!",
+    high:"Previsoko!",
+    invalid:"Unesite broj od 1 do 100.",
+    turn:"Potez",
+    controls:"Koristite tipke ili strelice.",
+    gameOver:"Kraj igre!",
+    rules:"Samo za vježbu. Slijedite brodski SMS.",
+    reaction:"Vrijeme reakcije",
+    again:"Igraj ponovno"
   },
 
   pl: {
     welcome:"Witamy na pokładzie!",
-    welcomeText:"Twoje centrum rozrywki na morzu.",
+    description:"Twoje centrum rozrywki na morzu.",
     save:"Zapisz profil",
+    saved:"Profil zapisany!",
+    enter:"Wpisz imię.",
     points:"PUNKTY",
     coins:"MONETY",
     level:"POZIOM",
     games:"Wybierz grę",
     back:"← Strona główna",
     leader:"🏆 Ranking",
-    leaderNote:"Wyniki zapisane na tym urządzeniu.",
+    leaderNote:"Wyniki zapisane na urządzeniu.",
+    empty:"Brak wyników.",
     names:[
       "Szkolenie SIRE 2.0",
-      "Zagadki i łamigłówki",
+      "Zagadki",
       "Karty pamięciowe",
       "Royal Casino",
       "Zgadnij liczbę",
@@ -580,135 +700,134 @@ const translations = {
       "Ranking"
     ],
     next:"Dalej",
-    check:"Sprawdź odpowiedź",
+    check:"Sprawdź",
     correct:"Dobrze!",
     wrong:"Spróbuj ponownie!",
-    won:"Wygrana!",
-    lost:"Spróbuj ponownie!",
-    score:"Wynik",
-    restart:"Zacznij od nowa",
+    win:"Wygrana!",
+    lose:"Przegrana!",
+    draw:"Remis!",
+    restart:"Od nowa",
     answer:"Twoja odpowiedź",
-    guess:"Zgadnij liczbę od 1 do 100",
     submit:"Zatwierdź",
     start:"Start",
     wait:"Poczekaj na zielony!",
-    tap:"KLIKNIJ TERAZ!",
-    tooSoon:"Za wcześnie!",
+    tap:"KLIKNIJ!",
+    early:"Za wcześnie!",
     moves:"Ruchy",
     bet:"Zakład",
     spin:"ZAKRĘĆ",
     balance:"Saldo",
     done:"Ukończono!",
     question:"Pytanie",
-    of:"z",
-    draw:"Remis!",
-    win:"Zwycięzca!",
-    rules:"Materiał szkoleniowy. Zawsze przestrzegaj SMS statku."
+    score:"Wynik",
+    low:"Za mało!",
+    high:"Za dużo!",
+    invalid:"Wpisz liczbę od 1 do 100.",
+    turn:"Ruch",
+    controls:"Użyj przycisków lub strzałek.",
+    gameOver:"Koniec gry!",
+    rules:"Tylko do ćwiczeń. Przestrzegaj SMS statku.",
+    reaction:"Czas reakcji",
+    again:"Zagraj ponownie"
   }
 };
 
-/* STORAGE AND PROFILE */
+/* =====================================
+   STORAGE AND STATE
+===================================== */
 
 const $ = id => document.getElementById(id);
 
-function getStore(key, fallback) {
+function load(key, fallback) {
   try {
-    return localStorage.getItem(key) ?? fallback;
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : value;
   } catch {
     return fallback;
   }
 }
 
-function setStore(key, value) {
+function save(key, value) {
   try {
     localStorage.setItem(key, String(value));
   } catch {}
 }
 
-function getBoard() {
+function loadBoard() {
   try {
-    return JSON.parse(getStore("tf_board", "{}")) || {};
-  } catch {
-    return {};
-  }
+    const data = JSON.parse(load("tf4_board", "{}"));
+
+    if (
+      data &&
+      typeof data === "object" &&
+      !Array.isArray(data)
+    ) {
+      return data;
+    }
+  } catch {}
+
+  return {};
 }
 
-let lang = getStore("tf_lang", "en");
-if (!translations[lang]) lang = "en";
+let lang = load("tf4_lang", "en");
 
-let player = getStore("tf_player", "");
-let points = Math.max(0, Number(getStore("tf_points", 0)) || 0);
-let coins = Math.max(0, Number(getStore("tf_coins", 100)) || 0);
+if (!languages[lang]) {
+  lang = "en";
+}
+
+let player = load("tf4_player", "");
+let points = Math.max(
+  0,
+  Number(load("tf4_points", "0")) || 0
+);
+
+let coins = Math.max(
+  0,
+  Number(load("tf4_coins", "100")) || 0
+);
 
 let currentGame = -1;
-let cleanupGame = () => {};
+let cleanup = () => {};
 
-const t = () => ({
-  ...translations.en,
-  ...translations[lang]
-});
-
-const icons = [
-  "⚓","🧩","🃏","🎰","🔢",
-  "⚡","🔤","❌","✊","🧠","🏆"
-];
-
-function setLang(value) {
-  lang = value;
-  setStore("tf_lang", lang);
-  renderHome();
-
-  if (currentGame >= 0) {
-    openGame(currentGame);
-  } else if (!$("leaderboard").classList.contains("hidden")) {
-    showLeaderboard();
-  }
+function text(key) {
+  return languages[lang][key] ?? languages.en[key];
 }
 
-function renderHome() {
-  $("language").value = lang;
+function create(tag, value, className) {
+  const node = document.createElement(tag);
 
-  const labels = {
-    welcomeTitle:"welcome",
-    welcomeText:"welcomeText",
-    saveBtn:"save",
-    pointsLabel:"points",
-    coinsLabel:"coins",
-    levelLabel:"level",
-    gamesTitle:"games",
-    backBtn:"back",
-    leaderBack:"back",
-    leaderTitle:"leader",
-    leaderNote:"leaderNote"
-  };
+  if (value !== undefined) {
+    node.textContent = value;
+  }
 
-  Object.entries(labels).forEach(([id,key]) => {
-    $(id).textContent = t()[key];
+  if (className) {
+    node.className = className;
+  }
+
+  return node;
+}
+
+function makeButton(label, action, className = "btn") {
+  const b = create("button", label, className);
+  b.type = "button";
+  b.addEventListener("click", action);
+  return b;
+}
+
+function area() {
+  return $("gameArea");
+}
+
+function clearGame() {
+  cleanup();
+  cleanup = () => {};
+  area().replaceChildren();
+}
+
+function showScreen(id) {
+  ["home", "gameScreen", "leaderScreen"].forEach(name => {
+    $(name).classList.toggle("hidden", name !== id);
   });
-
-  $("player").value = player;
-  $("menu").replaceChildren();
-
-  t().names.forEach((name,i) => {
-    const button = document.createElement("button");
-    button.className = "game";
-
-    const icon = document.createElement("span");
-    icon.className = "emoji";
-    icon.textContent = icons[i];
-
-    const title = document.createElement("b");
-    title.textContent = name;
-
-    button.append(icon,title);
-    button.onclick = () => i === 10
-      ? showLeaderboard()
-      : openGame(i);
-
-    $("menu").append(button);
-  });
-
-  updateStats();
 }
 
 function updateStats() {
@@ -717,952 +836,1165 @@ function updateStats() {
   $("level").textContent = Math.floor(points / 100) + 1;
 }
 
-function savePlayer() {
-  const name = $("player").value.trim();
-
-  if (!name) {
-    $("saveMessage").textContent = "Enter your name.";
+function addPoints(amount) {
+  if (!Number.isFinite(amount) || amount <= 0) {
     return;
   }
 
-  player = name;
-  setStore("tf_player", player);
-
-  const board = getBoard();
-  board[player] = Math.max(Number(board[player]) || 0, points);
-  setStore("tf_board", JSON.stringify(board));
-
-  $("saveMessage").textContent = "✓ Profile saved!";
-}
-
-function addPoints(amount) {
-  if (!Number.isFinite(amount) || amount <= 0) return;
-
   points += amount;
-  setStore("tf_points", points);
+  save("tf4_points", points);
 
-  const board = getBoard();
+  const board = loadBoard();
   const name = player || "Crew member";
 
   board[name] = Math.max(Number(board[name]) || 0, points);
 
-  setStore("tf_board", JSON.stringify(board));
+  save("tf4_board", JSON.stringify(board));
   updateStats();
 }
 
-function clearGame() {
-  cleanupGame();
-  cleanupGame = () => {};
-  $("gameContent").replaceChildren();
+function changeCoins(amount) {
+  coins = Math.max(0, coins + amount);
+  save("tf4_coins", coins);
+  updateStats();
+}
+
+/* =====================================
+   HOME AND NAVIGATION
+===================================== */
+
+const gameIcons = [
+  "⚓","🧩","🃏","🎰","🔢",
+  "⚡","🔤","❌","✊","🧠","🏆"
+];
+
+function renderHome() {
+  $("language").value = lang;
+  document.documentElement.lang = lang;
+
+  const labels = {
+    welcome:"welcome",
+    description:"description",
+    saveProfile:"save",
+    pointsLabel:"points",
+    coinsLabel:"coins",
+    levelLabel:"level",
+    gamesHeading:"games",
+    backButton:"back",
+    leaderBack:"back",
+    leaderTitle:"leader",
+    leaderNote:"leaderNote"
+  };
+
+  Object.entries(labels).forEach(([id,key]) => {
+    $(id).textContent = text(key);
+  });
+
+  $("playerName").placeholder = text("enter");
+  $("playerName").value = player;
+
+  const menu = $("gamesMenu");
+  menu.replaceChildren();
+
+  text("names").forEach((name,index) => {
+    const card = makeButton(
+      "",
+      () => {
+        if (index === 10) {
+          showLeaderboard();
+        } else {
+          openGame(index);
+        }
+      },
+      "game-card"
+    );
+
+    card.append(
+      create("span", gameIcons[index], "game-icon"),
+      create("span", name, "game-name")
+    );
+
+    menu.append(card);
+  });
+
+  updateStats();
+}
+
+function saveProfile() {
+  const name = $("playerName").value.trim();
+
+  if (!name) {
+    $("profileNotice").textContent = text("enter");
+    return;
+  }
+
+  player = name;
+  save("tf4_player", player);
+
+  const board = loadBoard();
+  board[player] = Math.max(Number(board[player]) || 0, points);
+
+  save("tf4_board", JSON.stringify(board));
+
+  $("profileNotice").textContent = text("saved");
 }
 
 function home() {
   clearGame();
   currentGame = -1;
-
-  $("game").classList.add("hidden");
-  $("leaderboard").classList.add("hidden");
-  $("home").classList.remove("hidden");
-
+  showScreen("home");
   renderHome();
 }
 
 function openGame(index) {
   clearGame();
+
   currentGame = index;
+  showScreen("gameScreen");
 
-  $("home").classList.add("hidden");
-  $("leaderboard").classList.add("hidden");
-  $("game").classList.remove("hidden");
-
-  $("gameTitle").textContent = t().names[index];
+  $("gameTitle").textContent = text("names")[index];
 
   const games = [
-    sire,
-    riddles,
-    memory,
-    casino,
+    sireGame,
+    riddleGame,
+    memoryGame,
+    casinoGame,
     numberGame,
-    reaction,
+    reactionGame,
     wordGame,
-    tic,
-    rps,
+    ticGame,
+    rpsGame,
     game2048
   ];
 
-  if (games[index]) games[index]();
+  if (games[index]) {
+    games[index]();
+  }
 }
 
 function showLeaderboard() {
   clearGame();
   currentGame = -1;
 
-  $("home").classList.add("hidden");
-  $("game").classList.add("hidden");
-  $("leaderboard").classList.remove("hidden");
+  showScreen("leaderScreen");
 
-  const board = getBoard();
-  const container = $("leaderContent");
-
-  container.replaceChildren();
-
-  const scores = Object.entries(board)
+  const entries = Object.entries(loadBoard())
+    .filter(item => Number.isFinite(Number(item[1])))
     .sort((a,b) => Number(b[1]) - Number(a[1]));
 
-  if (!scores.length) {
-    container.textContent = "No scores yet.";
+  const container = $("leaderArea");
+  container.replaceChildren();
+
+  if (!entries.length) {
+    container.append(create("p", text("empty")));
     return;
   }
 
-  scores.forEach(([name,score],index) => {
-    const row = document.createElement("div");
-    row.className = "list";
+  entries.forEach(([name,score],index) => {
+    const row = create("div", undefined, "leader-row");
 
-    const label = document.createElement("span");
-    label.textContent = `${index + 1}. ${name}`;
+    row.append(
+      create("span", `${index+1}. ${name}`),
+      create("strong", String(score), "orange")
+    );
 
-    const value = document.createElement("b");
-    value.className = "gold";
-    value.textContent = score;
-
-    row.append(label,value);
     container.append(row);
   });
 }
 
-/* GAME 1: SIRE TRAINING */
+$("language").addEventListener("change", event => {
+  lang = event.target.value;
+  save("tf4_lang", lang);
 
-const sireQuestions = [
-  [
-    "What is the purpose of a pre-transfer meeting?",
-    ["Discuss procedures and risks","Discuss salaries","Check entertainment","Choose meals"],
-    0,
-    "Everyone must understand the operation, risks and responsibilities."
-  ],
-  [
-    "What is required before enclosed-space entry?",
-    ["Permission and atmosphere testing","Only gloves","A flashlight only","Nothing"],
-    0,
-    "Follow the enclosed-space entry procedure, including testing and rescue arrangements."
-  ],
-  [
-    "What does PPE mean?",
-    ["Personal Protective Equipment","Portable Pump Engine","Primary Personnel Entry","Pressure Protection Equipment"],
-    0,
-    "PPE protects personnel from workplace hazards."
-  ],
-  [
-    "What should happen before machinery maintenance?",
-    ["Safe isolation","Start the machine","Remove guards","Ignore warning signs"],
-    0,
-    "Isolate energy sources and follow the vessel's procedures."
-  ],
-  [
-    "What is the purpose of SOPEP?",
-    ["Oil pollution emergency response","Crew entertainment","Cargo heating","Engine starting"],
-    0,
-    "SOPEP describes shipboard response to oil pollution incidents."
-  ],
-  [
-    "What is a near miss?",
-    ["An event that could have caused harm","A completed inspection","A normal operation","A maintenance schedule"],
-    0,
-    "Near misses should be reported to help prevent accidents."
-  ],
-  [
-    "What does a purifier do?",
-    ["Separates water and solids from oil","Increases engine speed","Makes fresh water","Cools exhaust gas"],
-    0,
-    "Centrifugal separation removes contaminants."
-  ],
-  [
-    "What should you do when an alarm sounds?",
-    ["Follow the emergency procedure","Ignore it","Disable it","Wait until next watch"],
-    0,
-    "Respond according to the vessel's emergency procedures."
-  ],
-  [
-    "What is a toolbox talk?",
-    ["A safety discussion before work","A cargo document","An engine alarm","A radio test"],
-    0,
-    "It reviews hazards, responsibilities and control measures."
-  ],
-  [
-    "What is the purpose of an SMS?",
-    ["Manage safety and pollution prevention","Manage entertainment","Replace certificates","Calculate wages"],
-    0,
-    "The Safety Management System provides procedures for safe operations."
-  ],
-  [
-    "What should be checked before starting a pump?",
-    ["Correct system lineup","Crew meal schedule","Paint colour","Cabin temperature"],
-    0,
-    "Verify the correct suction and discharge arrangements."
-  ],
-  [
-    "What should you do if you discover an oil leak?",
-    ["Report and contain it safely","Ignore it","Wash it overboard","Wait until port"],
-    0,
-    "Prompt safe action helps prevent pollution."
-  ],
-  [
-    "What is the purpose of a fire drill?",
-    ["Practice emergency duties","Clean the deck","Test the internet","Check food supplies"],
-    0,
-    "Drills improve emergency readiness."
-  ],
-  [
-    "What does ISM stand for?",
-    ["International Safety Management","Internal Ship Maintenance","International Sea Monitoring","Inspection Safety Manual"],
-    0,
-    "ISM refers to the International Safety Management Code."
-  ],
-  [
-    "What should you do if a permit condition changes?",
-    ["Stop and reassess the work","Continue anyway","Ignore the change","Remove the permit"],
-    0,
-    "Changed conditions require reassessment and authorization."
-  ]
-];
-
-let sireIndex = 0;
-let sireScore = 0;
-
-function sire() {
-  sireIndex = 0;
-  sireScore = 0;
-  showSire();
-}
-
-function showSire() {
-  const container = $("gameContent");
-
-  if (sireIndex >= sireQuestions.length) {
-    container.replaceChildren();
-
-    const title = document.createElement("h3");
-    title.textContent = t().done;
-
-    const result = document.createElement("p");
-    result.textContent =
-      `${t().score}: ${sireScore} / ${sireQuestions.length * 10}`;
-
-    const restart = document.createElement("button");
-    restart.className = "primary wide";
-    restart.textContent = t().restart;
-    restart.onclick = sire;
-
-    container.append(title,result,restart);
-    return;
+  if (currentGame >= 0) {
+    openGame(currentGame);
+  } else if (!$("leaderScreen").classList.contains("hidden")) {
+    showLeaderboard();
   }
 
-  const q = sireQuestions[sireIndex];
-  let answered = false;
+  renderHome();
+});
 
-  container.innerHTML = `
-    <p class="small">
-      ${t().question} ${sireIndex + 1}
-      ${t().of} ${sireQuestions.length}
-    </p>
-    <div class="progress">
-      <div style="width:${sireIndex / sireQuestions.length * 100}%"></div>
-    </div>
-    <h3 id="sireQuestion"></h3>
-    <div class="answers" id="sireAnswers"></div>
-    <div id="sireFeedback"></div>
-  `;
+$("saveProfile").addEventListener("click", saveProfile);
+$("backButton").addEventListener("click", home);
+$("leaderBack").addEventListener("click", home);
 
-  $("sireQuestion").textContent = q[0];
+/* =====================================
+   GAME 1 - SIRE TRAINING
+===================================== */
 
-  q[1].forEach((answer,i) => {
-    const button = document.createElement("button");
-    button.textContent = `${String.fromCharCode(65+i)}. ${answer}`;
+const sireQuestions = [
+  {
+    q:"What does PPE stand for?",
+    a:[
+      "Personal Protective Equipment",
+      "Portable Pump Engine",
+      "Primary Personnel Entry",
+      "Pressure Protection Equipment"
+    ],
+    correct:0,
+    explanation:"PPE helps protect personnel from workplace hazards."
+  },
+  {
+    q:"What is required before enclosed-space entry?",
+    a:[
+      "Only a flashlight",
+      "Permission, atmosphere testing and safety precautions",
+      "Only gloves",
+      "Nothing"
+    ],
+    correct:1,
+    explanation:"Follow the vessel's enclosed-space entry procedure."
+  },
+  {
+    q:"What is the purpose of a toolbox talk?",
+    a:[
+      "Discuss food",
+      "Check salaries",
+      "Review hazards and work controls",
+      "Plan entertainment"
+    ],
+    correct:2,
+    explanation:"A toolbox talk reviews risks and responsibilities."
+  },
+  {
+    q:"What does SOPEP relate to?",
+    a:[
+      "Engine speed",
+      "Cargo temperature",
+      "Crew accommodation",
+      "Oil pollution emergency response"
+    ],
+    correct:3,
+    explanation:"SOPEP covers shipboard oil pollution emergency response."
+  },
+  {
+    q:"What should happen before machinery maintenance?",
+    a:[
+      "Start the equipment",
+      "Isolate energy sources safely",
+      "Remove warning signs",
+      "Ignore alarms"
+    ],
+    correct:1,
+    explanation:"Follow safe isolation and lockout procedures."
+  },
+  {
+    q:"What is a near miss?",
+    a:[
+      "An event that could have caused harm",
+      "A completed inspection",
+      "A normal maintenance job",
+      "A cargo document"
+    ],
+    correct:0,
+    explanation:"Near misses should be reported to prevent accidents."
+  },
+  {
+    q:"What is the purpose of a fire drill?",
+    a:[
+      "Clean the deck",
+      "Check internet",
+      "Practice emergency duties",
+      "Inspect food"
+    ],
+    correct:2,
+    explanation:"Drills improve emergency readiness."
+  },
+  {
+    q:"What is the purpose of the vessel's SMS?",
+    a:[
+      "Calculate wages",
+      "Manage entertainment",
+      "Replace all certificates",
+      "Manage safety and pollution prevention"
+    ],
+    correct:3,
+    explanation:"SMS means Safety Management System."
+  },
+  {
+    q:"What should you do if permit conditions change?",
+    a:[
+      "Stop and reassess the work",
+      "Continue without changes",
+      "Ignore the permit",
+      "Remove the permit"
+    ],
+    correct:0,
+    explanation:"Changed conditions require reassessment and authorization."
+  },
+  {
+    q:"What should you do when an emergency alarm sounds?",
+    a:[
+      "Ignore it",
+      "Follow the vessel's emergency procedures",
+      "Disable it",
+      "Wait until the next watch"
+    ],
+    correct:1,
+    explanation:"Respond according to the alarm and vessel procedures."
+  }
+];
 
-    button.onclick = () => {
-      if (answered) return;
-      answered = true;
+function sireGame() {
+  let index = 0;
+  let score = 0;
 
-      const buttons = [...$("sireAnswers").children];
-      buttons.forEach(b => b.disabled = true);
+  function showQuestion() {
+    const question = sireQuestions[index];
+    let answered = false;
 
-      buttons[q[2]].classList.add("correct");
+    area().replaceChildren();
 
-      if (i === q[2]) {
-        sireScore += 10;
-        addPoints(10);
-      } else {
-        button.classList.add("wrong");
-      }
+    area().append(
+      create(
+        "p",
+        `${text("question")} ${index+1} / ${sireQuestions.length}`,
+        "muted"
+      )
+    );
 
-      const feedback = $("sireFeedback");
-      feedback.className = "feedback";
-      feedback.textContent = q[3];
+    const progress = create("div", undefined, "progress");
+    const fill = create("div", undefined, "progress-fill");
 
-      const next = document.createElement("button");
-      next.className = "primary wide";
-      next.textContent =
-        sireIndex === sireQuestions.length - 1
-          ? t().done
-          : t().next;
+    fill.style.width =
+      `${index / sireQuestions.length * 100}%`;
 
-      next.onclick = () => {
-        sireIndex++;
-        showSire();
-      };
+    progress.append(fill);
 
-      container.append(next);
-    };
+    const answers = create("div", undefined, "answers");
+    const feedback = create("div");
 
-    $("sireAnswers").append(button);
-  });
+    area().append(
+      progress,
+      create("h3", question.q),
+      answers,
+      feedback
+    );
+
+    question.a.forEach((answer,i) => {
+      const b = makeButton(
+        `${String.fromCharCode(65+i)}. ${answer}`,
+        () => {
+          if (answered) return;
+
+          answered = true;
+
+          [...answers.children].forEach(item => {
+            item.disabled = true;
+          });
+
+          answers.children[question.correct]
+            .classList.add("correct");
+
+          if (i === question.correct) {
+            score += 10;
+            addPoints(10);
+          } else {
+            b.classList.add("wrong");
+          }
+
+          feedback.className = "feedback";
+          feedback.textContent = question.explanation;
+
+          area().append(
+            makeButton(
+              index === sireQuestions.length - 1
+                ? text("done")
+                : text("next"),
+              () => {
+                index++;
+
+                if (index >= sireQuestions.length) {
+                  area().replaceChildren(
+                    create("h2", text("done")),
+                    create(
+                      "h3",
+                      `${text("score")}: ${score} / ${sireQuestions.length * 10}`
+                    ),
+                    create("p", text("rules"), "muted"),
+                    makeButton(
+                      text("restart"),
+                      sireGame,
+                      "btn btn-primary btn-wide"
+                    )
+                  );
+                } else {
+                  showQuestion();
+                }
+              },
+              "btn btn-primary btn-wide"
+            )
+          );
+        },
+        "answer"
+      );
+
+      answers.append(b);
+    });
+
+    area().append(
+      create("p", text("rules"), "muted")
+    );
+  }
+
+  showQuestion();
 }
 
-/* GAME 2: RIDDLES */
+/* =====================================
+   GAME 2 - RIDDLES
+===================================== */
 
-const riddleData = [
+const riddles = [
   ["What has keys but cannot open locks?","keyboard"],
   ["What gets wetter as it dries?","towel"],
-  ["What has a face and hands but no arms?","clock"],
+  ["What has hands but cannot clap?","clock"],
   ["What has teeth but cannot bite?","comb"],
   ["What goes up but never comes down?","age"],
   ["What has one eye but cannot see?","needle"],
-  ["What travels around the world in one corner?","stamp"],
-  ["What has a neck but no head?","bottle"],
   ["What has cities but no houses?","map"],
+  ["What has a neck but no head?","bottle"],
   ["What belongs to you but others use it more?","name"],
   ["What has legs but cannot walk?","table"],
-  ["What has a ring but no finger?","telephone"],
-  ["What can you catch but not throw?","cold"],
   ["What has words but never speaks?","book"],
   ["What runs but never walks?","river"],
-  ["What has a head and a tail but no body?","coin"],
-  ["What goes through glass without breaking it?","light"],
-  ["What has branches but no leaves?","bank"],
+  ["What has a head and tail but no body?","coin"],
   ["What is full of holes but holds water?","sponge"],
-  ["What has four wheels and flies?","garbage truck"],
-  ["What is always in front of you but cannot be seen?","future"],
-  ["What has many needles but does not sew?","pine tree"],
-  ["What can fill a room but takes no space?","light"],
-  ["What has a thumb and four fingers but is not alive?","glove"],
-  ["What gets bigger the more you take away?","hole"],
-  ["What has an end but no beginning?","stick"],
-  ["What has a bed but never sleeps?","river"],
   ["What can be broken without being touched?","promise"],
-  ["What has ears but cannot hear?","corn"],
-  ["What has a spine but no bones?","book"],
-  ["What is easy to lift but hard to throw?","feather"],
-  ["What has a bottom at the top?","leg"],
-  ["What has a tongue but cannot talk?","shoe"],
-  ["What comes once in a minute, twice in a moment?","m"],
-  ["What has no life but can die?","battery"],
-  ["What can you serve but never eat?","tennis ball"],
-  ["What has a crown but is not a king?","tooth"],
-  ["What has a bark but no bite?","tree"],
-  ["What is black when clean and white when dirty?","blackboard"],
-  ["What has a heart that doesn't beat?","artichoke"],
-  ["What has a mouth but cannot eat?","river"],
-  ["What has a lock but no key?","hair"],
   ["What can fly without wings?","time"],
-  ["What has a foot but no legs?","ruler"],
-  ["What can you hear but not touch?","sound"],
-  ["What has a shell but no body?","egg"],
-  ["What goes up and down but stays in place?","stairs"],
-  ["What has no beginning, middle or end?","circle"],
-  ["What can be cracked, made, told and played?","joke"],
-  ["What has one head, one foot and four legs?","bed"]
+  ["What has a spine but no bones?","book"],
+  ["What has a tongue but cannot talk?","shoe"],
+  ["What gets bigger the more you take away?","hole"],
+  ["What has four fingers and a thumb but is not alive?","glove"]
 ];
 
 let riddleIndex = 0;
-let riddleAnswered = false;
 
-function riddles() {
-  riddleAnswered = false;
+function riddleGame() {
+  const question = riddles[riddleIndex % riddles.length];
+  let completed = false;
 
-  const q = riddleData[riddleIndex % riddleData.length];
+  const input = create("input");
+  input.placeholder = text("answer");
 
-  $("gameContent").innerHTML = `
-    <p class="small">
-      ${t().question} ${riddleIndex % riddleData.length + 1}
-      / ${riddleData.length}
-    </p>
-    <h3 id="riddleQuestion"></h3>
-    <input id="riddleAnswer">
-    <button class="primary wide" id="riddleCheck"
-      onclick="checkRiddle()">${t().check}</button>
-    <div id="riddleFeedback" class="feedback hidden"></div>
-    <button class="wide" onclick="nextRiddle()">${t().next}</button>
-  `;
+  const feedback = create("div", undefined, "feedback hidden");
 
-  $("riddleQuestion").textContent = q[0];
-  $("riddleAnswer").placeholder = t().answer;
+  const check = makeButton(
+    text("check"),
+    () => {
+      if (completed) return;
 
-  $("riddleAnswer").onkeydown = e => {
-    if (e.key === "Enter") checkRiddle();
-  };
+      const answer = input.value.trim()
+        .toLowerCase()
+        .replace(/^(a|an|the)\s+/, "");
+
+      feedback.classList.remove("hidden");
+
+      if (answer === question[1]) {
+        completed = true;
+        feedback.textContent = text("correct") + " +10";
+        addPoints(10);
+        check.disabled = true;
+      } else {
+        feedback.textContent = text("wrong");
+      }
+    },
+    "btn btn-primary btn-wide"
+  );
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") check.click();
+  });
+
+  area().replaceChildren(
+    create(
+      "p",
+      `${text("question")} ${riddleIndex % riddles.length + 1} / ${riddles.length}`,
+      "muted"
+    ),
+    create("h3", question[0]),
+    input,
+    check,
+    feedback,
+    makeButton(
+      text("next"),
+      () => {
+        riddleIndex++;
+        riddleGame();
+      },
+      "btn btn-wide"
+    )
+  );
 }
 
-function checkRiddle() {
-  if (riddleAnswered) return;
-
-  const q = riddleData[riddleIndex % riddleData.length];
-  const answer = $("riddleAnswer").value.trim().toLowerCase();
-
-  const feedback = $("riddleFeedback");
-  feedback.classList.remove("hidden");
-
-  if (answer === q[1]) {
-    riddleAnswered = true;
-    feedback.textContent = t().correct + " +10";
-    $("riddleCheck").disabled = true;
-    addPoints(10);
-  } else {
-    feedback.textContent = t().wrong;
-  }
-}
-
-function nextRiddle() {
-  riddleIndex++;
-  riddles();
-}
-
-/* GAME 3: MEMORY */
+/* =====================================
+   GAME 3 - MEMORY
+===================================== */
 
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [array[i],array[j]] = [array[j],array[i]];
+    [array[i], array[j]] = [array[j], array[i]];
   }
+
   return array;
 }
 
-function memory() {
-  const symbols = ["⚓","🚢","🔥","🛟","⚙️","🌊","🧭","🚨"];
+function memoryGame() {
+  const symbols = [
+    "⚓","🚢","🛟","🔥",
+    "⚙️","🌊","🧭","🚨"
+  ];
+
   const cards = shuffle([...symbols,...symbols]);
 
   let first = null;
   let locked = false;
-  let moves = 0;
   let matched = 0;
+  let moves = 0;
   let timer = null;
 
-  cleanupGame = () => clearTimeout(timer);
+  cleanup = () => clearTimeout(timer);
 
-  $("gameContent").innerHTML = `
-    <p id="memoryMoves">${t().moves}: 0</p>
-    <div class="memory" id="memoryGrid"></div>
-    <button class="wide" onclick="openGame(2)">${t().restart}</button>
-  `;
+  const info = create("p", `${text("moves")}: 0`);
+  const grid = create("div", undefined, "memory-board");
+
+  area().append(
+    info,
+    grid,
+    makeButton(
+      text("restart"),
+      () => openGame(2),
+      "btn btn-wide"
+    )
+  );
 
   cards.forEach(symbol => {
-    const button = document.createElement("button");
-    button.textContent = "❔";
-
-    button.onclick = () => {
-      if (locked || button.disabled || button === first) return;
-
-      button.textContent = symbol;
-
-      if (!first) {
-        first = button;
-        return;
-      }
-
-      moves++;
-      $("memoryMoves").textContent = `${t().moves}: ${moves}`;
-
-      const previous = first;
-      first = null;
-
-      if (previous.textContent === button.textContent) {
-        previous.disabled = true;
-        button.disabled = true;
-        matched += 2;
-
-        if (matched === 16) {
-          $("memoryMoves").textContent = t().done + " +30";
-          addPoints(30);
+    const card = makeButton(
+      "❔",
+      () => {
+        if (locked || card.disabled || card === first) {
+          return;
         }
-      } else {
-        locked = true;
 
-        timer = setTimeout(() => {
-          previous.textContent = "❔";
-          button.textContent = "❔";
-          locked = false;
-        },700);
-      }
-    };
+        card.textContent = symbol;
 
-    $("memoryGrid").append(button);
+        if (!first) {
+          first = card;
+          return;
+        }
+
+        moves++;
+        info.textContent = `${text("moves")}: ${moves}`;
+
+        const previous = first;
+        first = null;
+
+        if (previous.textContent === card.textContent) {
+          previous.disabled = true;
+          card.disabled = true;
+          matched += 2;
+
+          if (matched === cards.length) {
+            info.textContent = text("done") + " +30";
+            addPoints(30);
+          }
+        } else {
+          locked = true;
+
+          timer = setTimeout(() => {
+            previous.textContent = "❔";
+            card.textContent = "❔";
+            locked = false;
+          }, 750);
+        }
+      },
+      "memory-card"
+    );
+
+    grid.append(card);
   });
 }
 
-/* GAME 4: CASINO */
+/* =====================================
+   GAME 4 - CASINO
+===================================== */
 
-function casino() {
-  $("gameContent").innerHTML = `
-    <p>${t().balance}: <b class="gold" id="casinoBalance"></b></p>
-    <p>${t().bet}</p>
-    <select id="bet">
-      <option value="5">5</option>
-      <option value="10">10</option>
-      <option value="20">20</option>
-    </select>
-    <div class="big" id="slot">🍒 🍋 ⭐</div>
-    <button class="primary wide" onclick="spin()">${t().spin}</button>
-    <p id="casinoResult"></p>
-  `;
-
-  $("casinoBalance").textContent = coins;
-}
-
-function spin() {
-  const bet = Number($("bet").value);
-
-  if (coins < bet) {
-    $("casinoResult").textContent = t().lost;
-    return;
-  }
-
-  coins -= bet;
-
-  const symbols = ["🍒","🍋","⭐","🔔","7️⃣","💎"];
-  const result = Array.from(
-    {length:3},
-    () => symbols[Math.floor(Math.random() * symbols.length)]
+function casinoGame() {
+  const balance = create(
+    "h3",
+    `${text("balance")}: ${coins}`
   );
 
-  $("slot").textContent = result.join(" ");
+  const select = create("select");
 
-  let win = 0;
+  [5,10,20].forEach(amount => {
+    const option = create("option", String(amount));
+    option.value = amount;
+    select.append(option);
+  });
 
-  if (result.every(x => x === result[0])) {
-    win = bet * 8;
-  } else if (new Set(result).size === 2) {
-    win = bet * 2;
-  }
+  const slot = create("div", "🍒 🍋 ⭐", "slot");
+  const result = create("p");
 
-  coins += win;
-  setStore("tf_coins", coins);
+  const spin = makeButton(
+    text("spin"),
+    () => {
+      const bet = Number(select.value);
 
-  $("casinoBalance").textContent = coins;
-  $("casinoResult").textContent =
-    win ? `${t().won} +${win}` : t().lost;
+      if (coins < bet) {
+        result.textContent = text("lose");
+        return;
+      }
 
-  updateStats();
+      changeCoins(-bet);
+
+      const symbols = ["🍒","🍋","⭐","🔔","💎","7️⃣"];
+
+      const reels = Array.from(
+        {length:3},
+        () => symbols[Math.floor(Math.random() * symbols.length)]
+      );
+
+      slot.textContent = reels.join(" ");
+
+      let prize = 0;
+
+      if (reels.every(x => x === reels[0])) {
+        prize = bet * 8;
+      } else if (new Set(reels).size === 2) {
+        prize = bet * 2;
+      }
+
+      if (prize) {
+        changeCoins(prize);
+      }
+
+      balance.textContent = `${text("balance")}: ${coins}`;
+
+      result.textContent = prize
+        ? `${text("win")} +${prize}`
+        : text("lose");
+    },
+    "btn btn-primary btn-wide"
+  );
+
+  area().append(
+    balance,
+    create("p", text("bet")),
+    select,
+    slot,
+    spin,
+    result
+  );
 }
 
-/* GAME 5: NUMBER CHALLENGE */
-
-let numberTarget = 0;
-let numberCompleted = false;
+/* =====================================
+   GAME 5 - GUESS NUMBER
+===================================== */
 
 function numberGame() {
-  numberTarget = Math.floor(Math.random() * 100) + 1;
-  numberCompleted = false;
+  const target = Math.floor(Math.random() * 100) + 1;
+  let completed = false;
 
-  $("gameContent").innerHTML = `
-    <p>${t().guess}</p>
-    <input id="numberGuess" type="number" min="1" max="100">
-    <button class="primary wide" id="numberSubmit"
-      onclick="checkNumber()">${t().submit}</button>
-    <div id="numberFeedback" class="feedback"></div>
-    <button class="wide" onclick="numberGame()">${t().restart}</button>
-  `;
+  const input = create("input");
+  input.type = "number";
+  input.min = "1";
+  input.max = "100";
+  input.step = "1";
 
-  $("numberGuess").onkeydown = e => {
-    if (e.key === "Enter") checkNumber();
-  };
-}
+  const feedback = create("div", undefined, "feedback");
 
-function checkNumber() {
-  if (numberCompleted) return;
+  const check = makeButton(
+    text("submit"),
+    () => {
+      if (completed) return;
 
-  const input = $("numberGuess").value;
-  const number = Number(input);
+      const value = Number(input.value);
 
-  if (!input.trim() || !Number.isInteger(number) ||
-      number < 1 || number > 100) {
-    $("numberFeedback").textContent = t().invalid;
-    return;
-  }
+      if (
+        !input.value.trim() ||
+        !Number.isInteger(value) ||
+        value < 1 ||
+        value > 100
+      ) {
+        feedback.textContent = text("invalid");
+        return;
+      }
 
-  if (number === numberTarget) {
-    numberCompleted = true;
-    $("numberFeedback").textContent = t().won + " +20";
-    $("numberSubmit").disabled = true;
-    addPoints(20);
-  } else {
-    $("numberFeedback").textContent =
-      number < numberTarget ? t().low : t().high;
-  }
-}
-
-/* GAME 6: REACTION TEST */
-
-let reactionTimer = null;
-let reactionStart = 0;
-let reactionState = "idle";
-
-function reaction() {
-  clearTimeout(reactionTimer);
-  reactionState = "idle";
-
-  cleanupGame = () => clearTimeout(reactionTimer);
-
-  $("gameContent").innerHTML = `
-    <p id="reactionInfo">${t().start}</p>
-    <button id="reactionButton" class="wide"
-      style="height:150px;background:#24455c;font-size:22px"
-      onclick="reactionClick()">${t().start}</button>
-    <button class="wide" onclick="openGame(5)">${t().restart}</button>
-  `;
-}
-
-function reactionClick() {
-  const button = $("reactionButton");
-  const info = $("reactionInfo");
-
-  if (reactionState === "wait") {
-    clearTimeout(reactionTimer);
-    reactionState = "idle";
-    button.style.background = "#24455c";
-    button.textContent = t().start;
-    info.textContent = t().tooSoon;
-    return;
-  }
-
-  if (reactionState === "ready") {
-    const ms = Math.round(performance.now() - reactionStart);
-
-    reactionState = "done";
-    button.textContent = ms + " ms";
-    info.textContent = "Reaction time: " + ms + " ms";
-
-    addPoints(ms < 300 ? 20 : 5);
-    return;
-  }
-
-  reactionState = "wait";
-  button.style.background = "#a13b3b";
-  button.textContent = t().wait;
-  info.textContent = t().wait;
-
-  reactionTimer = setTimeout(() => {
-    reactionState = "ready";
-    button.style.background = "#16814e";
-    button.textContent = t().tap;
-    reactionStart = performance.now();
-  },1500 + Math.random() * 3000);
-}
-
-/* GAME 7: WORD SCRAMBLE */
-
-const words = [
-  "CAPTAIN","ENGINE","ANCHOR","VESSEL","CARGO",
-  "SAFETY","MARINE","OCEAN","PILOT","TANKER",
-  "PUMP","BOILER","VALVE","BRIDGE","DECK"
-];
-
-let currentWord = "";
-let wordCompleted = false;
-
-function wordGame() {
-  currentWord = words[Math.floor(Math.random() * words.length)];
-  wordCompleted = false;
-
-  let mixed = currentWord;
-
-  for (let i = 0; i < 15 && mixed === currentWord; i++) {
-    mixed = shuffle(currentWord.split("")).join("");
-  }
-
-  $("gameContent").innerHTML = `
-    <h3 id="mixedWord"></h3>
-    <input id="wordAnswer">
-    <button class="primary wide" id="wordCheck"
-      onclick="checkWord()">${t().check}</button>
-    <div id="wordFeedback" class="feedback hidden"></div>
-    <button class="wide" onclick="wordGame()">${t().next}</button>
-  `;
-
-  $("mixedWord").textContent = mixed;
-  $("wordAnswer").placeholder = t().answer;
-
-  $("wordAnswer").onkeydown = e => {
-    if (e.key === "Enter") checkWord();
-  };
-}
-
-function checkWord() {
-  if (wordCompleted) return;
-
-  const answer = $("wordAnswer").value.trim().toUpperCase();
-  const feedback = $("wordFeedback");
-
-  feedback.classList.remove("hidden");
-
-  if (answer === currentWord) {
-    wordCompleted = true;
-    feedback.textContent = t().correct + " +10";
-    $("wordCheck").disabled = true;
-    addPoints(10);
-  } else {
-    feedback.textContent = t().wrong;
-  }
-}
-
-/* GAME 8: TIC TAC TOE */
-
-let ticBoard = [];
-let ticTurn = "X";
-let ticFinished = false;
-
-const winningLines = [
-  [0,1,2],[3,4,5],[6,7,8],
-  [0,3,6],[1,4,7],[2,5,8],
-  [0,4,8],[2,4,6]
-];
-
-function tic() {
-  ticBoard = Array(9).fill("");
-  ticTurn = "X";
-  ticFinished = false;
-
-  $("gameContent").innerHTML = `
-    <p id="ticInfo">X turn</p>
-    <div class="grid3" id="ticGrid"></div>
-    <button class="wide" onclick="tic()">${t().restart}</button>
-  `;
-
-  for (let i = 0; i < 9; i++) {
-    const button = document.createElement("button");
-    button.className = "tile";
-    button.onclick = () => ticMove(i,button);
-    $("ticGrid").append(button);
-  }
-}
-
-function ticMove(index,button) {
-  if (ticFinished || ticBoard[index]) return;
-
-  ticBoard[index] = ticTurn;
-  button.textContent = ticTurn;
-  button.disabled = true;
-
-  const won = winningLines.some(line =>
-    line.every(index => ticBoard[index] === ticTurn)
+      if (value === target) {
+        completed = true;
+        feedback.textContent = text("win") + " +20";
+        addPoints(20);
+        check.disabled = true;
+      } else {
+        feedback.textContent =
+          value < target ? text("low") : text("high");
+      }
+    },
+    "btn btn-primary btn-wide"
   );
 
-  if (won) {
-    ticFinished = true;
-    $("ticInfo").textContent = `${ticTurn} ${t().win}`;
-    addPoints(10);
-    return;
-  }
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") check.click();
+  });
 
-  if (ticBoard.every(Boolean)) {
-    ticFinished = true;
-    $("ticInfo").textContent = t().draw;
-    return;
-  }
-
-  ticTurn = ticTurn === "X" ? "O" : "X";
-  $("ticInfo").textContent = ticTurn + " turn";
+  area().append(
+    create("h3", "1 - 100"),
+    input,
+    check,
+    feedback,
+    makeButton(
+      text("restart"),
+      () => openGame(4),
+      "btn btn-wide"
+    )
+  );
 }
 
-/* GAME 9: ROCK PAPER SCISSORS */
+/* =====================================
+   GAME 6 - REACTION TEST
+===================================== */
 
-function rps() {
-  $("gameContent").innerHTML = `
-    <p id="rpsResult">✊ ✋ ✌️</p>
-    <div class="menu">
-      <button onclick="playRPS(0)">✊</button>
-      <button onclick="playRPS(1)">✋</button>
-      <button onclick="playRPS(2)">✌️</button>
-    </div>
-  `;
+function reactionGame() {
+  let state = "idle";
+  let timer = null;
+  let startTime = 0;
+
+  cleanup = () => clearTimeout(timer);
+
+  const info = create("p", text("start"));
+
+  const reactionButton = makeButton(
+    text("start"),
+    () => {
+      if (state === "wait") {
+        clearTimeout(timer);
+        state = "idle";
+
+        reactionButton.style.background = "#19486b";
+        reactionButton.textContent = text("start");
+        info.textContent = text("early");
+        return;
+      }
+
+      if (state === "ready") {
+        const milliseconds = Math.round(
+          performance.now() - startTime
+        );
+
+        state = "done";
+
+        reactionButton.textContent =
+          milliseconds + " ms";
+
+        info.textContent =
+          `${text("reaction")}: ${milliseconds} ms`;
+
+        addPoints(milliseconds < 300 ? 20 : 5);
+        return;
+      }
+
+      state = "wait";
+      reactionButton.style.background = "#b63e45";
+      reactionButton.textContent = text("wait");
+      info.textContent = text("wait");
+
+      timer = setTimeout(() => {
+        state = "ready";
+
+        reactionButton.style.background = "#168a57";
+        reactionButton.textContent = text("tap");
+
+        startTime = performance.now();
+      }, 1500 + Math.random() * 3000);
+    },
+    "btn btn-wide"
+  );
+
+  reactionButton.style.height = "160px";
+  reactionButton.style.fontSize = "23px";
+
+  area().append(
+    info,
+    reactionButton,
+    makeButton(
+      text("restart"),
+      () => openGame(5),
+      "btn btn-wide"
+    )
+  );
 }
 
-function playRPS(choice) {
-  const computer = Math.floor(Math.random() * 3);
-  const symbols = ["✊","✋","✌️"];
+/* =====================================
+   GAME 7 - WORD SCRAMBLE
+===================================== */
 
-  let result;
+const wordList = [
+  "CAPTAIN","ENGINE","ANCHOR","VESSEL",
+  "CARGO","SAFETY","MARINE","OCEAN",
+  "PILOT","TANKER","PUMP","BOILER",
+  "VALVE","BRIDGE","DECK"
+];
 
-  if (choice === computer) {
-    result = t().draw;
-  } else if ((choice - computer + 3) % 3 === 1) {
-    result = t().won;
-    addPoints(10);
-  } else {
-    result = t().lost;
+function wordGame() {
+  const word = wordList[
+    Math.floor(Math.random() * wordList.length)
+  ];
+
+  let scrambled = word;
+
+  for (let i = 0; i < 15 && scrambled === word; i++) {
+    scrambled = shuffle(word.split("")).join("");
   }
 
-  $("rpsResult").textContent =
-    `${symbols[choice]} vs ${symbols[computer]} — ${result}`;
+  let completed = false;
+
+  const input = create("input");
+  input.placeholder = text("answer");
+
+  const feedback = create("div", undefined, "feedback hidden");
+
+  const check = makeButton(
+    text("check"),
+    () => {
+      if (completed) return;
+
+      feedback.classList.remove("hidden");
+
+      if (input.value.trim().toUpperCase() === word) {
+        completed = true;
+        feedback.textContent = text("correct") + " +10";
+        addPoints(10);
+        check.disabled = true;
+      } else {
+        feedback.textContent = text("wrong");
+      }
+    },
+    "btn btn-primary btn-wide"
+  );
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") check.click();
+  });
+
+  area().replaceChildren(
+    create("h2", scrambled, "orange"),
+    input,
+    check,
+    feedback,
+    makeButton(
+      text("next"),
+      wordGame,
+      "btn btn-wide"
+    )
+  );
 }
 
-/* GAME 10: 2048 */
+/* =====================================
+   GAME 8 - TIC TAC TOE
+===================================== */
 
-let board2048 = [];
-let game2048Finished = false;
-let game2048Reached = false;
+function ticGame() {
+  const board = Array(9).fill("");
+
+  let turn = "X";
+  let completed = false;
+
+  const info = create("h3", `${text("turn")}: X`);
+  const grid = create("div", undefined, "board");
+
+  const winningLines = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  board.forEach((_,index) => {
+    const tile = makeButton(
+      "",
+      () => {
+        if (completed || board[index]) return;
+
+        board[index] = turn;
+        tile.textContent = turn;
+        tile.disabled = true;
+
+        const winner = winningLines.some(line =>
+          line.every(i => board[i] === turn)
+        );
+
+        if (winner) {
+          completed = true;
+          info.textContent = `${text("win")} ${turn}`;
+          addPoints(10);
+          return;
+        }
+
+        if (board.every(Boolean)) {
+          completed = true;
+          info.textContent = text("draw");
+          return;
+        }
+
+        turn = turn === "X" ? "O" : "X";
+        info.textContent = `${text("turn")}: ${turn}`;
+      },
+      "tile"
+    );
+
+    grid.append(tile);
+  });
+
+  area().append(
+    info,
+    grid,
+    makeButton(
+      text("restart"),
+      () => openGame(7),
+      "btn btn-wide"
+    )
+  );
+}
+
+/* =====================================
+   GAME 9 - ROCK PAPER SCISSORS
+===================================== */
+
+function rpsGame() {
+  const choices = ["✊","✋","✌️"];
+
+  const info = create("h3", "✊ ✋ ✌️");
+  const controls = create("div", undefined, "controls");
+
+  choices.forEach((symbol,playerChoice) => {
+    controls.append(
+      makeButton(
+        symbol,
+        () => {
+          const computer = Math.floor(Math.random() * 3);
+
+          const isDraw = playerChoice === computer;
+
+          const isWin = !isDraw &&
+            (playerChoice - computer + 3) % 3 === 1;
+
+          const result = isDraw
+            ? text("draw")
+            : isWin ? text("win") : text("lose");
+
+          info.textContent =
+            `${choices[playerChoice]} vs ${choices[computer]} — ${result}`;
+
+          if (isWin) {
+            addPoints(10);
+          }
+        },
+        "btn"
+      )
+    );
+  });
+
+  area().append(info, controls);
+}
+
+/* =====================================
+   GAME 10 - 2048
+===================================== */
 
 function game2048() {
-  board2048 = Array(16).fill(0);
-  game2048Finished = false;
-  game2048Reached = false;
+  const board = Array(16).fill(0);
 
-  $("gameContent").innerHTML = `
-    <div class="grid3"
-      style="grid-template-columns:repeat(4,minmax(0,1fr))"
-      id="grid2048"></div>
+  let completed = false;
+  let reached2048 = false;
 
-    <p id="info2048">Use arrow keys or buttons.</p>
+  const grid = create("div", undefined, "board");
+  grid.style.gridTemplateColumns =
+    "repeat(4,minmax(0,1fr))";
 
-    <div class="menu">
-      <button onclick="move2048(0)">⬆️</button>
-      <button onclick="move2048(1)">⬅️</button>
-      <button onclick="move2048(2)">➡️</button>
-      <button onclick="move2048(3)">⬇️</button>
-    </div>
+  const info = create("p", text("controls"));
+  const controls = create("div", undefined, "controls");
 
-    <button class="wide" onclick="openGame(9)">
-      ${t().restart}
-    </button>
-  `;
+  function spawn() {
+    const empty = board
+      .map((value,index) => value === 0 ? index : -1)
+      .filter(index => index >= 0);
 
-  const keyHandler = e => {
-    const directions = {
+    if (!empty.length) return;
+
+    const index = empty[
+      Math.floor(Math.random() * empty.length)
+    ];
+
+    board[index] = Math.random() < .9 ? 2 : 4;
+  }
+
+  function canMove() {
+    if (board.includes(0)) return true;
+
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 4; col++) {
+        const i = row * 4 + col;
+
+        if (col < 3 && board[i] === board[i+1])
+          return true;
+
+        if (row < 3 && board[i] === board[i+4])
+          return true;
+      }
+    }
+
+    return false;
+  }
+
+  function draw() {
+    grid.replaceChildren();
+
+    board.forEach(value => {
+      const tile = create(
+        "div",
+        value ? String(value) : "",
+        "tile"
+      );
+
+      tile.style.cssText =
+        "display:grid;" +
+        "place-items:center;" +
+        "font-size:clamp(13px,4vw,23px);" +
+        "border-radius:12px;" +
+        "background:" +
+        (value ? "#ff922b" : "#19486b") + ";" +
+        "color:" +
+        (value ? "#10243a" : "#ffffff");
+
+      grid.append(tile);
+    });
+
+    if (!reached2048 && board.includes(2048)) {
+      reached2048 = true;
+      info.textContent = text("win") + " 2048!";
+    }
+
+    if (!canMove()) {
+      completed = true;
+      info.textContent = text("gameOver");
+    }
+  }
+
+  function move(direction) {
+    if (completed) return;
+
+    const previousBoard = board.join(",");
+
+    for (let i = 0; i < 4; i++) {
+      let ids;
+
+      if (direction === 1) {
+        ids = [0,1,2,3].map(x => i*4+x);
+      } else if (direction === 2) {
+        ids = [3,2,1,0].map(x => i*4+x);
+      } else if (direction === 0) {
+        ids = [0,1,2,3].map(x => x*4+i);
+      } else {
+        ids = [3,2,1,0].map(x => x*4+i);
+      }
+
+      const values = ids
+        .map(index => board[index])
+        .filter(Boolean);
+
+      const merged = [];
+
+      for (let j = 0; j < values.length; j++) {
+        if (values[j] === values[j+1]) {
+          const newValue = values[j] * 2;
+
+          merged.push(newValue);
+          addPoints(newValue);
+
+          j++;
+        } else {
+          merged.push(values[j]);
+        }
+      }
+
+      while (merged.length < 4) {
+        merged.push(0);
+      }
+
+      ids.forEach((id,j) => {
+        board[id] = merged[j];
+      });
+    }
+
+    if (board.join(",") !== previousBoard) {
+      spawn();
+    }
+
+    draw();
+  }
+
+  const directions = [
+    ["⬆️",0],
+    ["⬅️",1],
+    ["➡️",2],
+    ["⬇️",3]
+  ];
+
+  directions.forEach(([symbol,direction]) => {
+    controls.append(
+      makeButton(
+        symbol,
+        () => move(direction),
+        "btn"
+      )
+    );
+  });
+
+  function onKey(event) {
+    const map = {
       ArrowUp:0,
       ArrowLeft:1,
       ArrowRight:2,
       ArrowDown:3
     };
 
-    if (directions[e.key] !== undefined) {
-      e.preventDefault();
-      move2048(directions[e.key]);
+    const direction = map[event.key];
+
+    if (
+      direction !== undefined &&
+      currentGame === 9
+    ) {
+      event.preventDefault();
+      move(direction);
     }
+  }
+
+  document.addEventListener("keydown", onKey);
+
+  cleanup = () => {
+    document.removeEventListener("keydown", onKey);
   };
 
-  document.addEventListener("keydown",keyHandler);
+  area().append(
+    grid,
+    info,
+    controls,
+    makeButton(
+      text("restart"),
+      () => openGame(9),
+      "btn btn-wide"
+    )
+  );
 
-  cleanupGame = () => {
-    document.removeEventListener("keydown",keyHandler);
-  };
-
-  spawn2048();
-  spawn2048();
-  draw2048();
+  spawn();
+  spawn();
+  draw();
 }
 
-function spawn2048() {
-  const empty = board2048
-    .map((value,index) => value === 0 ? index : -1)
-    .filter(index => index >= 0);
-
-  if (!empty.length) return;
-
-  const index = empty[Math.floor(Math.random() * empty.length)];
-  board2048[index] = Math.random() < 0.9 ? 2 : 4;
-}
-
-function canMove2048() {
-  if (board2048.includes(0)) return true;
-
-  for (let row = 0; row < 4; row++) {
-    for (let col = 0; col < 4; col++) {
-      const i = row * 4 + col;
-
-      if (col < 3 && board2048[i] === board2048[i+1]) {
-        return true;
-      }
-
-      if (row < 3 && board2048[i] === board2048[i+4]) {
-        return true;
-      }
-    }
-  }
-
-  return false;
-}
-
-function draw2048() {
-  const grid = $("grid2048");
-  grid.replaceChildren();
-
-  board2048.forEach(value => {
-    const tile = document.createElement("div");
-    tile.className = "tile";
-    tile.style.fontSize = "clamp(13px,4vw,22px)";
-    tile.style.borderRadius = "12px";
-    tile.textContent = value || "";
-    grid.append(tile);
-  });
-
-  if (!game2048Reached && board2048.includes(2048)) {
-    game2048Reached = true;
-    $("info2048").textContent = t().won + " 2048!";
-  }
-
-  if (!canMove2048()) {
-    game2048Finished = true;
-    $("info2048").textContent = "Game over!";
-  }
-}
-
-function move2048(direction) {
-  if (game2048Finished) return;
-
-  const before = board2048.join(",");
-
-  for (let i = 0; i < 4; i++) {
-    let ids;
-
-    if (direction === 1) {
-      ids = [0,1,2,3].map(x => i*4+x);
-    } else if (direction === 2) {
-      ids = [3,2,1,0].map(x => i*4+x);
-    } else if (direction === 0) {
-      ids = [0,1,2,3].map(x => x*4+i);
-    } else {
-      ids = [3,2,1,0].map(x => x*4+i);
-    }
-
-    const values = ids
-      .map(index => board2048[index])
-      .filter(Boolean);
-
-    const merged = [];
-
-    for (let j = 0; j < values.length; j++) {
-      if (values[j] === values[j+1]) {
-        const newValue = values[j] * 2;
-        merged.push(newValue);
-        addPoints(newValue);
-        j++;
-      } else {
-        merged.push(values[j]);
-      }
-    }
-
-    while (merged.length < 4) merged.push(0);
-
-    ids.forEach((index,j) => {
-      board2048[index] = merged[j];
-    });
-  }
-
-  if (board2048.join(",") !== before) {
-    spawn2048();
-  }
-
-  draw2048();
-}
-
-/* START APPLICATION */
+/* =====================================
+   START APPLICATION
+===================================== */
 
 renderHome();
 
